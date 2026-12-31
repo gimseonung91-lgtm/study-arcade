@@ -256,6 +256,22 @@ button:focus-visible {
 }
 .cartridge.dom-com { background: linear-gradient(180deg, #fff 0%, #eefbff 100%); }
 .cartridge.dom-ind { background: linear-gradient(180deg, #fff 0%, #fff6e8 100%); }
+.cart-scene-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  border: 4px solid var(--ink);
+  overflow: hidden;
+  background: #260d54;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 10px;
+}
+.cart-scene-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 .cart-top {
   display: flex;
   align-items: center;
@@ -546,7 +562,50 @@ button:focus-visible {
   gap: 14px;
 }
 
+.game-prompt-pic {
+  width: 74px;
+  height: 74px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.game-prompt-pic svg {
+  width: 72px;
+  height: 72px;
+  display: block;
+}
 /* Story / Cue Card */
+.story-visual-row {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.story-scene-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.story-token-box {
+  background: #fffbeb;
+  border: 3px dashed #94a3b8;
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.story-token-box svg {
+  width: 86px;
+  height: 86px;
+}
 .story-card {
   background: #fff;
   color: var(--ink);
@@ -616,20 +675,47 @@ button:focus-visible {
 }
 .choice-btn {
   width: 100%;
-  min-height: 68px;
+  min-height: 78px;
   text-align: left;
-  padding: 14px 18px;
+  padding: 10px 14px;
   border-radius: 20px;
   border: 4px solid var(--ink);
   background: #fff;
   color: var(--ink);
   box-shadow: 5px 5px 0 var(--ink);
-  font-size: clamp(20px, 2.8vw, 25px);
-  line-height: 1.35;
+  font-size: clamp(19px, 2.7vw, 24px);
+  line-height: 1.32;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   word-break: keep-all;
+}
+.choice-illu {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+.choice-illu svg {
+  width: 60px;
+  height: 60px;
+  display: block;
+}
+.choice-label-text {
+  flex: 1;
+}
+.mini-tts-btn {
+  min-width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 3px solid var(--ink);
+  background: #e0f2fe;
+  color: var(--ink);
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
 }
 .tv-screen[data-medium="riso"] .choice-btn {
   box-shadow: 6px 6px 0 #ff2e88;
@@ -676,11 +762,20 @@ button:focus-visible {
   color: var(--ink);
   border: 5px solid var(--ink);
   border-radius: 22px;
-  padding: 18px;
+  padding: 14px 18px;
   text-align: center;
-  font-size: clamp(22px, 3.4vw, 30px);
+  font-size: clamp(21px, 3.2vw, 28px);
   box-shadow: var(--shadow);
   word-break: keep-all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.bucket-target-illu svg {
+  width: 78px;
+  height: 78px;
+  display: block;
 }
 .bucket-grid {
   display: grid;
@@ -688,14 +783,23 @@ button:focus-visible {
   gap: 14px;
 }
 .bucket-btn {
-  min-height: 96px;
+  min-height: 106px;
   border-radius: 22px;
   border: 5px solid var(--ink);
   box-shadow: var(--shadow);
-  font-size: clamp(22px, 3.2vw, 28px);
+  font-size: clamp(20px, 3vw, 26px);
   font-weight: 900;
-  padding: 12px;
+  padding: 10px 12px;
   word-break: keep-all;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.bucket-btn svg {
+  width: 52px;
+  height: 52px;
 }
 .bucket-btn.b-left { background: #67e8f9; }
 .bucket-btn.b-right { background: #fda4af; }
@@ -741,16 +845,25 @@ button:focus-visible {
   gap: 10px;
 }
 .step-chip {
-  min-height: 66px;
-  padding: 10px 14px;
+  min-height: 74px;
+  padding: 8px 12px;
   border-radius: 16px;
   border: 4px solid var(--ink);
   background: var(--gold);
   color: var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
   word-break: keep-all;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.step-chip svg, .order-slot svg {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
 }
 .step-chip:disabled {
   opacity: 0.32;
@@ -764,17 +877,27 @@ button:focus-visible {
   gap: 10px;
 }
 .bingo-cell {
-  min-height: 88px;
-  padding: 10px;
+  min-height: 112px;
+  padding: 8px;
   border-radius: 18px;
   border: 4px solid var(--ink);
   background: #fff;
   box-shadow: 4px 4px 0 var(--ink);
-  font-size: clamp(16px, 2.3vw, 20px);
+  font-size: clamp(15px, 2.1vw, 18px);
   font-weight: 800;
-  line-height: 1.3;
+  line-height: 1.25;
   word-break: keep-all;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.bingo-cell svg {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
 }
 .bingo-cell.picked-good {
   background: #86efac;
@@ -802,19 +925,24 @@ button:focus-visible {
 }
 .mission-item {
   width: 100%;
-  min-height: 58px;
+  min-height: 64px;
   margin: 6px 0;
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-radius: 14px;
   border: 3px solid var(--ink);
   background: #f8fafc;
   text-align: left;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+}
+.mission-item svg {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
 }
 .mission-item[aria-pressed="true"] {
   background: #bbf7d0;
@@ -1023,8 +1151,11 @@ button:focus-visible {
   .month-bar { grid-template-columns: repeat(3, 1fr); }
   .cartridge-grid { grid-template-columns: 1fr; }
   .tv-screen { min-height: 430px; padding: 52px 14px 18px; }
+  .story-visual-row { grid-template-columns: 1fr; }
+  .bucket-target-card { flex-direction: column; gap: 8px; }
   .bingo-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .bingo-cell { min-height: 78px; padding: 7px; font-size: 15px; }
+  .bingo-cell { min-height: 104px; padding: 6px; font-size: 14px; }
+  .bingo-cell svg { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -1089,6 +1220,7 @@ button:focus-visible {
             <div class="prompt-sub" id="promptSub">오늘의 활동</div>
             <p class="prompt-main" id="promptMain">문제를 불러오는 중이에요.</p>
           </div>
+          <div class="game-prompt-pic" id="gamePromptPic" aria-hidden="true"></div>
         </div>
 
         <div class="game-body" id="gameBody"></div>
@@ -1137,7 +1269,7 @@ button:focus-visible {
   </footer>
 </div>
 
-<script id="app-data" type="application/json">{"code": "D", "class_label": "6-1", "poses": {"깜짝놀람": "assets/char/wow.webp", "답답함": "assets/char/stuck.webp", "따봉": "assets/char/thumb.webp", "뭐지": "assets/char/hmm.webp", "소중함": "assets/char/precious.webp", "아이디어": "assets/char/idea.webp", "안녕": "assets/char/hello.webp", "안심": "assets/char/calm.webp", "여기봐": "assets/char/look.webp", "프로필 사진": "assets/char/avatar.webp", "해결안됨": "assets/char/oops.webp", "해냈다": "assets/char/cheer.webp"}, "units": [{"id": "D-08-COM", "month": 8, "domain": "의사소통", "title": "부탁 말을 골라요", "student_goal": "나는 어려울 때 도와주세요나 해 주세요를 말할 수 있어요.", "key_rule": "어려운 일을 알아차리고 부탁해요", "routine": [["시작", "내가 오늘 미션 카드를 읽어요."], ["살피기", "내가 어려운 일을 찾아요."], ["고르기", "내가 맞는 말을 골라요."], ["말하기", "내가 선생님께 도움을 청해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "답답함", "sub": "이야기로 배우기 · 어려울 때 하는 말", "prompt": "나는 어려울 때 도와주세요나 해 주세요를 말할 수 있어요.", "lines": ["수업을 하다 어려운 일이 생길 수 있어요.", "준비물을 못 찾을 때도 있어요.", "나는 도움을 받을 수 있어요.", "무엇이 어려운지 모르겠으면 도와주세요라고 해요.", "해 줄 일을 알면 문을 열어 주세요라고 해요.", "말이 어려우면 카드를 보여 줄 수 있어요."], "key_rule": "어려운 일을 알아차리고 부탁해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "어려울 때는 아무 말 없이 기다려요.", "answer": "X", "reasons": ["기다리면 누가 알아주니까", "필요한 도움을 말할 수 있으니까"], "reason_answer": 1, "explain": "필요한 도움을 말할 수 있으니까", "clue": "필요한 도움을 말할 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "두 가지 부탁 말", "prompt": "'도와주세요'와 '해 주세요' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "도와주세요", "right_head": "해 주세요", "rounds": [{"text": "문을 열어 주세요", "side": "right"}, {"text": "무엇부터 할지 몰라요", "side": "left"}, {"text": "풀을 빌려 주세요", "side": "right"}, {"text": "사물함이 안 열려요", "side": "left"}], "key_rule": "막막하면 도와주세요, 할 일을 알면 해 주세요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "풀을 빌리고 싶어요. 어떤 말이 알맞나요?", "choices": ["도와주세요", "풀을 빌려 주세요"], "answer": 1, "explain": "해 줄 일이 분명하면 구체적으로 말해요.", "clue": "해 줄 일이 분명하면 구체적으로 말해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 부탁 말", "prompt": "나라면 문이 안 열릴 때 어떻게 할까요?", "choices": ["문을 세게 차요", "말이나 카드로 부탁해요", "그냥 돌아서요"], "answer": 1, "explain": "부탁 말을 골라 말하거나 카드를 보여 줄 거예요.", "clue": "둘째 문단의 카드를 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "부탁하는 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["알아차리기: 어려움을 봐요", "말 고르기: 맞는 말을 골라요", "부탁하기: 상대에게 말해요"], "key_rule": "말이 막히면 카드를 보여 줘요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 부탁 말 맞추기", "prompt": "'사물함이 안 열려요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["도와주세요", "풀을 빌려 주세요"], "answer": 0, "explain": "'사물함이 안 열려요'일 때는 '도와주세요'라고 표현하거나 행동해요.", "clue": "어려운 일을 알아차리고 부탁해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 부탁 문장 만들기", "prompt": "'문이 안 열려요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["도와주세요", "풀을 빌려 주세요"], "answer": 0, "explain": "'문이 안 열려요'일 때는 '도와주세요'라고 표현하거나 행동해요.", "clue": "어려운 일을 알아차리고 부탁해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교: 사물함 문이 안 열리면 부탁해요", "수업: 풀이 없으면 빌려 달라고 해요", "급식: 수저가 없으면 가져다 달라고 해요"], "checks": ["나는 어려운 때를 찾을 수 있어요.", "나는 두 부탁 말을 구분할 수 있어요.", "나는 말이나 카드로 부탁할 수 있어요."]}]}, {"id": "D-08-IND", "month": 8, "domain": "자립생활", "title": "첫 수업 준비 탐험", "student_goal": "나는 일과표를 보고 준비물 두 가지를 책상에 놓을 수 있어요.", "key_rule": "일과표를 보고 필요한 물건을 찾아요", "routine": [["시작", "내가 오늘 일과표를 읽어요."], ["찾기", "내가 첫 수업을 찾아요."], ["고르기", "내가 준비물 두 가지를 골라요."], ["정돈", "내가 준비물을 책상에 놓아요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 첫 수업 전에", "prompt": "나는 일과표를 보고 준비물 두 가지를 책상에 놓을 수 있어요.", "lines": ["아침에는 오늘 할 수업이 적힌 일과표가 있어요.", "첫 수업에 필요한 물건을 먼저 살펴요.", "그림을 보면 무엇을 챙길지 알 수 있어요.", "사물함 라벨에서 같은 그림을 찾아요.", "준비물 두 가지를 책상에 놓아요.", "책상이 정돈되면 수업을 시작할 수 있어요."], "key_rule": "일과표를 보고 필요한 물건을 찾아요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "수업이 시작한 뒤에 준비물을 찾아요.", "answer": "X", "reasons": ["그때 찾아도 되니까", "시작 전에 준비해야 하니까"], "reason_answer": 1, "explain": "시작 전에 준비해야 하니까", "clue": "시작 전에 준비해야 하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "수업에 맞는 물건", "prompt": "'읽기수업'과 '미술수업' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "읽기수업", "right_head": "미술수업", "rounds": [{"text": "도화지", "side": "right"}, {"text": "읽기 책", "side": "left"}, {"text": "색연필", "side": "right"}, {"text": "필통", "side": "left"}], "key_rule": "첫 수업에 맞는 두 가지를 골라요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "첫 수업이 읽기예요. 먼저 무엇을 볼까요?", "choices": ["급식표", "오늘의 일과표"], "answer": 1, "explain": "일과표에서 첫 수업을 확인해요.", "clue": "일과표에서 첫 수업을 확인해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 첫 수업 준비", "prompt": "나라면 첫 수업 전에 어떻게 할까요?", "choices": ["일과표와 그림을 봐요", "책상을 비워 둬요", "아무 물건이나 꺼내요"], "answer": 0, "explain": "일과표를 보고 준비물 두 가지를 놓을 거예요.", "clue": "둘째 문단을 살펴봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "첫 수업 준비", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["확인하기: 일과표를 봐요", "고르기: 두 가지 골라요", "정돈하기: 책상에 놓아요"], "key_rule": "그림 점검표와 사물함 라벨을 대조해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 준비물 두 칸 찾기", "prompt": "'읽기 수업' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["도화지와 색연필", "읽기 책과 필통"], "answer": 1, "explain": "'읽기 수업'일 때는 '읽기 책과 필통'라고 표현하거나 행동해요.", "clue": "일과표를 보고 필요한 물건을 찾아요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 책상 두 자리", "prompt": "'오늘 일과표' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["실제 준비물 두 가지", "같은 그림의 물건"], "answer": 0, "explain": "'오늘 일과표'일 때는 '실제 준비물 두 가지'라고 표현하거나 행동해요.", "clue": "일과표를 보고 필요한 물건을 찾아요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교: 실제 일과표의 첫 수업을 찾아요", "사물함: 필요한 물건 두 가지를 꺼내요", "교실: 두 물건을 책상에 가지런히 놓아요"], "checks": ["나는 첫 수업을 찾을 수 있어요.", "나는 두 물건을 고를 수 있어요.", "나는 책상에 정돈할 수 있어요."]}]}, {"id": "D-09-COM", "month": 9, "domain": "의사소통", "title": "하루 속 도움 신호", "student_goal": "나는 등교나 수업 중 어려울 때 도움을 청할 수 있어요.", "key_rule": "등교와 수업에서 필요한 도움을 말해요", "routine": [["시작", "내가 오늘 일과를 읽어요."], ["살피기", "내가 어려운 일을 찾아요."], ["찾기", "내가 도움 카드를 찾아요."], ["요청", "내가 필요한 도움을 말해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 등교한 뒤에도 말해요", "prompt": "나는 등교나 수업 중 어려울 때 도움을 청할 수 있어요.", "lines": ["아침에는 챙길 일이 있어요.", "수업 중에도 어려운 일이 생길 수 있어요.", "도움이 필요하면 먼저 무엇이 어려운지 살펴요.", "잘 모르겠으면 도와주세요라고 말해요.", "해 줄 일을 알면 해 주세요라고 말해요.", "카드를 보고 말해도 괜찮아요."], "key_rule": "등교와 수업에서 필요한 도움을 말해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "도움이 필요해도 상대가 먼저 물을 때까지 기다려요.", "answer": "X", "reasons": ["먼저 말하면 안 되니까", "내가 먼저 부탁할 수 있으니까"], "reason_answer": 1, "explain": "내가 먼저 부탁할 수 있으니까", "clue": "내가 먼저 부탁할 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "아침과 수업의 도움", "prompt": "'등교'와 '수업' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "등교", "right_head": "수업", "rounds": [{"text": "글자를 모르겠어요", "side": "right"}, {"text": "지퍼가 걸렸어요", "side": "left"}, {"text": "도구가 모자라요", "side": "right"}, {"text": "준비물이 안 보여요", "side": "left"}], "key_rule": "어려운 때를 찾으면 먼저 말해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "수업 책이 없어요. 먼저 어떤 말을 할까요?", "choices": ["그냥 기다려요", "책을 찾게 도와주세요"], "answer": 1, "explain": "필요한 도움을 먼저 말해요.", "clue": "필요한 도움을 먼저 말해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 먼저 부탁", "prompt": "나라면 지퍼가 걸리면 어떻게 할까요?", "choices": ["억지로 잡아당겨요", "말이나 카드로 도움을 청해요", "가방을 두고 가요"], "answer": 1, "explain": "어려움을 살피고 먼저 도움을 청할 거예요.", "clue": "하늘이의 행동을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "도움 요청 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["살피기: 어려움을 찾아요", "고르기: 말이나 카드 골라요", "요구하기: 먼저 부탁해요"], "key_rule": "도와주세요 또는 해 주세요를 말해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 일과 도움 짝찾기", "prompt": "'가방 지퍼가 걸려요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["풀을 빌려 주세요", "읽는 것을 도와주세요", "도와주세요"], "answer": 2, "explain": "'가방 지퍼가 걸려요'일 때는 '도와주세요'라고 표현하거나 행동해요.", "clue": "등교와 수업에서 필요한 도움을 말해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 먼저 할 말 쓰기", "prompt": "'가방이 안 열려요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["읽는 것을 도와주세요", "도와주세요"], "answer": 1, "explain": "'가방이 안 열려요'일 때는 '도와주세요'라고 표현하거나 행동해요.", "clue": "등교와 수업에서 필요한 도움을 말해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교: 걸린 가방 지퍼를 보고 말해요", "수업: 모르는 글자를 보고 도움을 청해요", "집: 준비물이 안 보이면 먼저 부탁해요"], "checks": ["나는 어려운 때를 알아차릴 수 있어요.", "나는 필요한 도움을 먼저 말할 수 있어요.", "나는 집에서도 부탁할 수 있어요."]}]}, {"id": "D-09-IND", "month": 9, "domain": "자립생활", "title": "물건의 자리 찾기", "student_goal": "나는 수업 물건을 챙기고 책상과 사물함을 정리할 수 있어요.", "key_rule": "다음 수업 물건을 챙기고 제자리에 놓아요", "routine": [["시작", "내가 일과 점검표를 읽어요."], ["챙기기", "내가 수업 물건을 챙겨요."], ["책상", "내가 책상을 정리해요."], ["사물함", "내가 사물함을 정리해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "답답함", "sub": "이야기로 배우기 · 물건의 자리를 찾아요", "prompt": "나는 수업 물건을 챙기고 책상과 사물함을 정리할 수 있어요.", "lines": ["수업에 쓸 물건은 정해진 자리가 있어요.", "일과표를 보면 다음 수업을 알 수 있어요.", "나는 쓸 물건을 먼저 챙겨요.", "쓰지 않는 물건은 자리에 넣어요.", "책상과 사물함이 정돈되면 물건을 찾기 쉬워요.", "집에서도 가방과 책상을 정리할 수 있어요."], "key_rule": "다음 수업 물건을 챙기고 제자리에 놓아요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "수업에 쓰지 않는 물건도 책상에 모두 꺼내요.", "answer": "X", "reasons": ["많을수록 편하니까", "필요한 것만 꺼내야 하니까"], "reason_answer": 1, "explain": "필요한 것만 꺼내야 하니까", "clue": "필요한 것만 꺼내야 하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "물건을 둘 자리", "prompt": "'책상위'와 '사물함' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "책상위", "right_head": "사물함", "rounds": [{"text": "다음 수업 책", "side": "right"}, {"text": "지금 쓸 책", "side": "left"}, {"text": "지금 안 쓸 도구", "side": "right"}, {"text": "필통", "side": "left"}], "key_rule": "지금 쓸 것만 책상에 놓아요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "지금 쓰지 않는 책은 어디에 둘까요?", "choices": ["책상 한가운데", "사물함의 책 자리"], "answer": 1, "explain": "쓰지 않는 책은 표시된 자리에 넣어요.", "clue": "쓰지 않는 책은 표시된 자리에 넣어요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 정돈 시간", "prompt": "나라면 책상이 어지러울 때는?", "choices": ["점검표를 보고 정리해요", "모두 바닥에 내려요", "찾을 때까지 기다려요"], "answer": 0, "explain": "쓸 것을 꺼내고 안 쓸 것은 제자리에 둘 거예요.", "clue": "하늘이의 순서를 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "정리하는 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["일과 보기: 다음 수업 봐요", "챙기기: 쓸 물건 꺼내요", "제자리: 안 쓸 것 넣어요"], "key_rule": "점검표로 책상과 사물함을 확인해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 정리 자리 지도", "prompt": "'지금 쓸 책' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["책상", "사물함"], "answer": 0, "explain": "'지금 쓸 책'일 때는 '책상'라고 표현하거나 행동해요.", "clue": "다음 수업 물건을 챙기고 제자리에 놓아요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 자리 그리기", "prompt": "'책' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["사물함", "수업에 쓰면 책상"], "answer": 1, "explain": "'책'일 때는 '수업에 쓰면 책상'라고 표현하거나 행동해요.", "clue": "다음 수업 물건을 챙기고 제자리에 놓아요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["수업 전: 시간표를 보고 책과 필통을 챙겨요", "수업 뒤: 쓰지 않는 물건을 사물함에 넣어요", "하교 전: 가방과 책상을 스스로 살펴요"], "checks": ["나는 수업 물건을 챙길 수 있어요.", "나는 책상을 정리할 수 있어요.", "나는 사물함을 정리할 수 있어요."]}]}, {"id": "D-10-COM", "month": 10, "domain": "의사소통", "title": "내 선택을 또렷하게", "student_goal": "나는 질문을 듣고 내 생각과 좋아하는 것을 말할 수 있어요.", "key_rule": "좋아요, 싫어요, 더 좋아요를 분명히 말해요", "routine": [["시작", "내가 오늘 미션을 읽어요."], ["듣기", "내가 질문을 들어요."], ["고르기", "내가 내 생각을 골라요."], ["대답", "내가 내 생각을 말해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "아이디어", "sub": "이야기로 배우기 · 내 선택을 알려요", "prompt": "나는 질문을 듣고 내 생각과 좋아하는 것을 말할 수 있어요.", "lines": ["친구가 내게 무엇을 하고 싶은지 물을 수 있어요.", "나는 질문을 끝까지 들어요.", "하고 싶으면 좋아요라고 말할 수 있어요.", "하기 싫으면 지금은 싫어요라고 말할 수 있어요.", "좋아하는 것을 하나 골라도 돼요.", "내 생각을 말하면 친구가 나를 더 잘 알 수 있어요."], "key_rule": "좋아요, 싫어요, 더 좋아요를 분명히 말해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "질문을 들어도 남이 고른 대로 따라가요.", "answer": "X", "reasons": ["내 뜻은 중요하지 않으니까", "내 생각을 말할 수 있으니까"], "reason_answer": 1, "explain": "내 생각을 말할 수 있으니까", "clue": "내 생각을 말할 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "내 뜻을 나타내는 말", "prompt": "'함께해요'와 '다르게해요' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "함께해요", "right_head": "다르게해요", "rounds": [{"text": "지금은 싫어요", "side": "right"}, {"text": "그리기가 좋아요", "side": "left"}, {"text": "다른 것을 할래요", "side": "right"}, {"text": "이 활동을 할래요", "side": "left"}], "key_rule": "좋음, 싫음, 선호를 구분해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "나는 읽기를 더 좋아해요. 어떻게 말할까요?", "choices": ["아무거나요", "읽기를 더 하고 싶어요"], "answer": 1, "explain": "좋아하는 활동을 분명히 말해요.", "clue": "좋아하는 활동을 분명히 말해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 활동 선택", "prompt": "나라면 친구가 좋아하는 활동을 물으면?", "choices": ["내가 고른 것을 말해요", "아무 대답도 안 해요", "친구의 답만 따라 해요"], "answer": 0, "explain": "질문을 듣고 내가 고른 활동을 말할 거예요.", "clue": "하늘이가 한 일을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "대답하는 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["듣기: 질문을 들어요", "고르기: 내 뜻을 골라요", "말하기: 곧바로 말해요"], "key_rule": "질문 뒤 3초 안에 답을 시작해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 세 갈래 대답 찾기", "prompt": "'함께 그릴래요?' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["내 뜻을 말해요", "좋아요 또는 지금은 싫어요", "더 좋은 것을 말해요"], "answer": 1, "explain": "'함께 그릴래요?'일 때는 '좋아요 또는 지금은 싫어요'라고 표현하거나 행동해요.", "clue": "좋아요, 싫어요, 더 좋아요를 분명히 말해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 모둠 의견 쓰기", "prompt": "'그림 그리기' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["좋아요", "더 좋아요"], "answer": 0, "explain": "'그림 그리기'일 때는 '좋아요'라고 표현하거나 행동해요.", "clue": "좋아요, 싫어요, 더 좋아요를 분명히 말해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["수업: 모둠 활동 둘 중 하나를 골라 말해요", "쉬는 시간: 친구의 제안에 내 뜻을 답해요", "집: 식사 메뉴를 고르고 까닭을 말해요"], "checks": ["나는 질문을 듣고 답할 수 있어요.", "나는 싫을 때도 분명히 말할 수 있어요.", "나는 좋아하는 활동을 발표할 수 있어요."]}]}, {"id": "D-10-IND", "month": 10, "domain": "자립생활", "title": "급식 뒤까지 척척", "student_goal": "나는 차례를 지키고 식판을 치운 뒤 손과 이를 닦을 수 있어요.", "key_rule": "차례, 식판 정리, 위생을 이어서 해요", "routine": [["시작", "내가 급식 순서를 읽어요."], ["줄서기", "내가 차례대로 줄을 서요."], ["정리", "내가 식판을 제자리에 놓아요."], ["손씻기", "내가 손을 씻어요."], ["양치", "내가 이를 닦아요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "여기봐", "sub": "이야기로 배우기 · 식사 뒤에도 할 일이 있어요", "prompt": "나는 차례를 지키고 식판을 치운 뒤 손과 이를 닦을 수 있어요.", "lines": ["급식실로 갈 때는 차례를 지켜요.", "줄에서는 앞사람을 밀지 않아요.", "자리에 앉아 식사를 해요.", "식사가 끝나면 식판을 정리해요.", "손을 씻고 이를 닦아요.", "공공장소에서도 차례와 위생을 지켜요."], "key_rule": "차례, 식판 정리, 위생을 이어서 해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "식사를 끝내면 식판을 두고 바로 가요.", "answer": "X", "reasons": ["다 먹었으니까", "정리하고 손과 이를 돌봐야 하니까"], "reason_answer": 1, "explain": "정리하고 손과 이를 돌봐야 하니까", "clue": "정리하고 손과 이를 돌봐야 하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "식사 전후 내가 할 일", "prompt": "'식사할때'와 '식사한뒤' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "식사할때", "right_head": "식사한뒤", "rounds": [{"text": "식판 정리하기", "side": "right"}, {"text": "줄에서 차례 지키기", "side": "left"}, {"text": "손 씻기", "side": "right"}, {"text": "앞사람 밀지 않기", "side": "left"}], "key_rule": "식사 전후 순서를 스스로 지켜요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "식사를 마친 뒤 먼저 할 일은 무엇일까요?", "choices": ["식판을 그대로 둬요", "식판을 정리대에 놓아요"], "answer": 1, "explain": "식판을 치운 뒤 손과 이를 닦아요.", "clue": "식판을 치운 뒤 손과 이를 닦아요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 급식 차례", "prompt": "나라면 급식을 먹은 뒤 어떻게 할까요?", "choices": ["식판을 두고 가요", "순서도대로 정리하고 씻어요", "바로 뛰어가요"], "answer": 1, "explain": "식판을 놓고 손을 씻은 뒤 이를 닦을 거예요.", "clue": "둘째와 셋째 문단을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "식사 뒤 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["식판 정리: 정리대에 놓아요", "손 씻기: 비누로 씻어요", "양치하기: 이를 닦아요"], "key_rule": "순서도를 보고 실제로 실천해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 식사 순서 조각", "prompt": "'급식실에 들어갈 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["식판 정리", "손 씻기와 양치", "줄 서기"], "answer": 2, "explain": "'급식실에 들어갈 때'일 때는 '줄 서기'라고 표현하거나 행동해요.", "clue": "차례, 식판 정리, 위생을 이어서 해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 식후 동선 이어 보기", "prompt": "'정리대' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["손 씻기", "식판 놓기"], "answer": 1, "explain": "'정리대'일 때는 '식판 놓기'라고 표현하거나 행동해요.", "clue": "차례, 식판 정리, 위생을 이어서 해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["이동과 급식: 줄을 서고 앉아 먹어요", "식사 뒤: 실제 식판을 정리대에 놓아요", "세면대: 손을 씻고 이를 닦아요"], "checks": ["나는 차례를 지킬 수 있어요.", "나는 식판을 치울 수 있어요.", "나는 손과 이를 닦을 수 있어요."]}]}, {"id": "D-11-COM", "month": 11, "domain": "의사소통", "title": "내 뜻을 공손하게", "student_goal": "나는 원치 않는 일을 예의 바르게 거절할 수 있어요.", "key_rule": "원하지 않으면 공손히 거절해요", "routine": [["시작", "내가 오늘 미션을 읽어요."], ["생각", "내가 하고 싶은지 생각해요."], ["고르기", "내가 거절할 말을 골라요."], ["말하기", "내가 부드럽게 거절해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "안심", "sub": "이야기로 배우기 · 거절해도 괜찮아요", "prompt": "나는 원치 않는 일을 예의 바르게 거절할 수 있어요.", "lines": ["누군가 내게 같이 하자고 할 수 있어요.", "나는 하고 싶은지 생각할 수 있어요.", "원하지 않으면 거절해도 괜찮아요.", "나는 지금은 어려워요라고 말해요.", "목소리를 부드럽게 내요.", "상대도 내 말을 들을 수 있어요."], "key_rule": "원하지 않으면 공손히 거절해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "싫어도 상대가 권하면 꼭 해야 해요.", "answer": "X", "reasons": ["거절하면 안 되니까", "내 뜻을 공손히 말할 수 있으니까"], "reason_answer": 1, "explain": "내 뜻을 공손히 말할 수 있으니까", "clue": "내 뜻을 공손히 말할 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "내 뜻에 맞는 대답", "prompt": "'하고싶어요'와 '지금어려워요' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "하고싶어요", "right_head": "지금어려워요", "rounds": [{"text": "다른 책을 볼래요", "side": "right"}, {"text": "읽고 싶은 책이에요", "side": "left"}, {"text": "지금은 쉬고 싶어요", "side": "right"}, {"text": "함께 놀고 싶어요", "side": "left"}], "key_rule": "내 뜻을 생각한 뒤 공손하게 말해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "피곤한데 더 놀자고 해요. 뭐라고 할까요?", "choices": ["싫어, 가", "고마워요. 지금은 쉴래요"], "answer": 1, "explain": "뜻을 분명히 말하고 어조를 부드럽게 해요.", "clue": "뜻을 분명히 말하고 어조를 부드럽게 해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 공손한 거절", "prompt": "나라면 원치 않는 놀이를 권하면?", "choices": ["억지로 함께해요", "공손히 내 뜻을 말해요", "소리를 질러요"], "answer": 1, "explain": "고맙다고 말하고 지금은 어렵다고 전할 거예요.", "clue": "하늘이의 거절 말을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "공손히 거절하기", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["뜻 살피기: 원하는지 봐요", "말 고르기: 공손히 말해요", "전달하기: 차분히 말해요"], "key_rule": "고마워요. 지금은 어려워요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 거절 말 온도계", "prompt": "'쉬고 싶을 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["다른 책을 볼래요", "좋아요", "지금은 쉴래요"], "answer": 2, "explain": "'쉬고 싶을 때'일 때는 '지금은 쉴래요'라고 표현하거나 행동해요.", "clue": "원하지 않으면 공손히 거절해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 거절 문장 다듬기", "prompt": "'더 놀자고 할 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["이 책을 볼래요", "고마워요. 지금은 쉴래요"], "answer": 1, "explain": "'더 놀자고 할 때'일 때는 '고마워요. 지금은 쉴래요'라고 표현하거나 행동해요.", "clue": "원하지 않으면 공손히 거절해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["쉬는 시간: 원치 않는 놀이 제안에 답해요", "도서관: 다른 책 제안에 내 뜻을 말해요", "집: 원치 않는 놀이를 공손히 거절해요"], "checks": ["나는 거절이 필요한 때를 알 수 있어요.", "나는 공손한 말을 고를 수 있어요.", "나는 부드럽게 거절할 수 있어요."]}]}, {"id": "D-11-IND", "month": 11, "domain": "자립생활", "title": "멈추고 도움 신호", "student_goal": "나는 위험을 보면 멈추고 선생님께 도움을 청할 수 있어요.", "key_rule": "위험을 보면 멈추고 도움을 청해요", "routine": [["시작", "내가 안전 그림을 읽어요."], ["살피기", "내가 위험한 곳을 살펴요."], ["멈추기", "내가 위험하면 멈춰요."], ["요청", "내가 선생님께 도움을 청해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "깜짝놀람", "sub": "이야기로 배우기 · 위험을 보면 멈춰요", "prompt": "나는 위험을 보면 멈추고 선생님께 도움을 청할 수 있어요.", "lines": ["학교에는 여러 시설과 도구가 있어요.", "안내 그림을 보면 안전한 쓰임을 알 수 있어요.", "바닥이 미끄러우면 가까이 가지 않아요.", "위험하다고 느끼면 먼저 멈춰요.", "혼자 해결하기 어려우면 선생님께 말해요.", "말이 막히면 비상 카드를 보여 줄 수 있어요."], "key_rule": "위험을 보면 멈추고 도움을 청해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "위험한 물건은 혼자 바로 만져서 치워요.", "answer": "X", "reasons": ["빨리 치워야 하니까", "멈추고 교사에게 알려야 하니까"], "reason_answer": 1, "explain": "멈추고 교사에게 알려야 하니까", "clue": "멈추고 교사에게 알려야 하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "안전한 사용과 멈춤", "prompt": "'안전하게'와 '도움청하기' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "안전하게", "right_head": "도움청하기", "rounds": [{"text": "날카로운 물건 발견", "side": "right"}, {"text": "가위 손잡이 잡기", "side": "left"}, {"text": "바닥에 물이 보임", "side": "right"}, {"text": "복도에서 걷기", "side": "left"}], "key_rule": "위험을 보면 거리를 두고 알려요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "복도 바닥이 젖었어요. 어떻게 할까요?", "choices": ["뛰어서 지나가요", "멈추고 교사에게 말해요"], "answer": 1, "explain": "미끄러운 곳을 피하고 도움을 요청해요.", "clue": "미끄러운 곳을 피하고 도움을 요청해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 안전한 멈춤", "prompt": "나라면 젖은 바닥을 보면?", "choices": ["멈추고 교사에게 알려요", "빨리 뛰어가요", "손으로 만져 봐요"], "answer": 0, "explain": "멈춰 물러나고 교사에게 알릴 거예요.", "clue": "둘째와 셋째 문단을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "위험할 때 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["멈추기: 손발을 멈춰요", "떨어지기: 한 걸음 물러나요", "알리기: 교사에게 말해요"], "key_rule": "위험을 보면 10초 안에 도움을 청해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 위험 표지 찾기", "prompt": "'가위를 쓸 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["멈춰요", "교사에게 알려요", "손잡이를 잡아요"], "answer": 2, "explain": "'가위를 쓸 때'일 때는 '손잡이를 잡아요'라고 표현하거나 행동해요.", "clue": "위험을 보면 멈추고 도움을 청해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 안전 행동 고르기", "prompt": "'가위' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["손잡이 잡기", "멈추고 알리기"], "answer": 0, "explain": "'가위'일 때는 '손잡이 잡기'라고 표현하거나 행동해요.", "clue": "위험을 보면 멈추고 도움을 청해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["교실: 가위 손잡이를 잡고 안전하게 써요", "복도: 젖은 바닥 안내를 보고 멈춰요", "이동: 위험 표지를 보면 교사에게 말해요"], "checks": ["나는 도구를 안전하게 쓸 수 있어요.", "나는 위험하면 멈출 수 있어요.", "나는 교사에게 도움을 청할 수 있어요."]}]}, {"id": "D-12-COM", "month": 12, "domain": "의사소통", "title": "새 교실 질문 탐험", "student_goal": "나는 나를 소개하고 궁금한 것을 물을 수 있어요.", "key_rule": "새 환경을 살피고 직접 질문해요", "routine": [["시작", "내가 안내 자료를 읽어요."], ["살피기", "내가 새 교실을 살펴요."], ["소개", "내가 나를 소개해요."], ["질문", "내가 궁금한 것을 물어요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 새 학교에서 물어요", "prompt": "나는 나를 소개하고 궁금한 것을 물을 수 있어요.", "lines": ["새 학교에는 처음 보는 교실이 있어요.", "모르는 곳이 있으면 궁금할 수 있어요.", "나는 먼저 인사하고 나를 소개해요.", "좋아하는 활동을 짧게 말해도 돼요.", "궁금한 곳은 어디에 있는지 물어요.", "질문 카드를 보며 말할 수도 있어요."], "key_rule": "새 환경을 살피고 직접 질문해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "새로운 곳이 궁금해도 묻지 않아요.", "answer": "X", "reasons": ["혼자 알아야 하니까", "질문하면 알 수 있으니까"], "reason_answer": 1, "explain": "질문하면 알 수 있으니까", "clue": "질문하면 알 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "새 학교에서 알아볼 곳", "prompt": "'장소'와 '물어볼말' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "장소", "right_head": "물어볼말", "rounds": [{"text": "이 교실은 어디인가요?", "side": "right"}, {"text": "교실 표지", "side": "left"}, {"text": "급식실은 어디인가요?", "side": "right"}, {"text": "급식실 위치", "side": "left"}], "key_rule": "안내 자료를 보고 궁금한 곳을 정해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "다음 수업 교실이 궁금해요. 어떻게 할까요?", "choices": ["말없이 따라가요", "다음 교실은 어디인가요?"], "answer": 1, "explain": "궁금한 장소를 구체적으로 물어요.", "clue": "궁금한 장소를 구체적으로 물어요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 새 학교 질문", "prompt": "나라면 새 교실이 궁금할 때는?", "choices": ["소개하고 위치를 물어요", "그냥 돌아가요", "아무 교실이나 들어가요"], "answer": 0, "explain": "먼저 인사와 소개를 하고 위치를 물을 거예요.", "clue": "하늘이의 말 순서를 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "소개하고 묻기", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["인사하기: 안녕하세요", "소개하기: 나를 알려요", "질문하기: 궁금한 점 물어요"], "key_rule": "소개한 뒤 질문을 하나 이상 해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 궁금한 곳 질문 릴레이", "prompt": "'교실 표지를 몰라요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["급식실은 어디인가요?", "다음 수업은 무엇인가요?", "이 교실은 어디인가요?"], "answer": 2, "explain": "'교실 표지를 몰라요'일 때는 '이 교실은 어디인가요?'라고 표현하거나 행동해요.", "clue": "새 환경을 살피고 직접 질문해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 소개 뒤 한 가지 묻기", "prompt": "'좋아하는 활동' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["누구에게 물으면 되나요?", "교실은 어디인가요?"], "answer": 1, "explain": "'좋아하는 활동'일 때는 '교실은 어디인가요?'라고 표현하거나 행동해요.", "clue": "새 환경을 살피고 직접 질문해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["수업: 안내 자료에서 궁금한 교실을 찾아요", "방문: 안내자에게 나를 소개해요", "방문: 궁금한 곳을 하나 이상 물어요"], "checks": ["나는 안내 자료를 살필 수 있어요.", "나는 나를 소개할 수 있어요.", "나는 궁금한 점을 물을 수 있어요."]}]}, {"id": "D-12-IND", "month": 12, "domain": "자립생활", "title": "다음 교실 길잡이", "student_goal": "나는 시간표를 보고 교실을 찾아 수업을 준비할 수 있어요.", "key_rule": "시간표와 안내도를 보고 이동해요", "routine": [["시작", "내가 시간표를 읽어요."], ["찾기", "내가 다음 교실을 찾아요."], ["준비", "내가 수업 물건을 챙겨요."], ["이동", "내가 길을 따라 이동해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 다음 교실로 가요", "prompt": "나는 시간표를 보고 교실을 찾아 수업을 준비할 수 있어요.", "lines": ["새 학교에는 여러 교실이 있어요.", "시간표를 보면 다음 수업을 알 수 있어요.", "지도에서 다음 교실의 위치를 찾아요.", "이동할 때는 복도에서 천천히 걸어요.", "교실에 도착하면 수업 물건을 꺼내요.", "길이 헷갈리면 안내 표지를 다시 봐요."], "key_rule": "시간표와 안내도를 보고 이동해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "다음 수업 장소를 모르더라도 바로 뛰어가요.", "answer": "X", "reasons": ["늦으면 안 되니까", "시간표와 표지를 확인해야 하니까"], "reason_answer": 1, "explain": "시간표와 표지를 확인해야 하니까", "clue": "시간표와 표지를 확인해야 하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "이동 전에 볼 것", "prompt": "'시간표'와 '안내도' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "시간표", "right_head": "안내도", "rounds": [{"text": "지금 위치", "side": "right"}, {"text": "다음 수업", "side": "left"}, {"text": "다음 교실", "side": "right"}, {"text": "시작할 때", "side": "left"}], "key_rule": "시간표와 안내도로 길을 정해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "다음 교실이 낯설어요. 먼저 무엇을 볼까요?", "choices": ["친구만 따라가요", "시간표와 안내도를 봐요"], "answer": 1, "explain": "다음 수업과 교실 위치를 확인해요.", "clue": "다음 수업과 교실 위치를 확인해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 새 교실 이동", "prompt": "나라면 새 교실로 갈 때는?", "choices": ["시간표와 지도를 봐요", "무작정 뛰어가요", "친구만 따라가요"], "answer": 0, "explain": "시간표와 지도를 보고 표지를 따라갈 거예요.", "clue": "둘째 문단을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "새 교실로 이동", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["확인하기: 시간표를 봐요", "길 찾기: 표지를 찾아요", "준비하기: 물건을 꺼내요"], "key_rule": "스스로 이동해 수업을 준비해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 시간표 길 잇기", "prompt": "'다음 수업이 궁금해요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["표지 확인", "시간표", "안내도"], "answer": 1, "explain": "'다음 수업이 궁금해요'일 때는 '시간표'라고 표현하거나 행동해요.", "clue": "시간표와 안내도를 보고 이동해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 이동 순서 짜기", "prompt": "'시간표' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["다음 교실", "다음 수업"], "answer": 1, "explain": "'시간표'일 때는 '다음 수업'라고 표현하거나 행동해요.", "clue": "시간표와 안내도를 보고 이동해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["교실: 시간표를 보고 다음 수업을 찾아요", "복도: 표지를 따라 해당 교실로 걸어요", "새 교실: 물건을 꺼내 자리에 앉아요"], "checks": ["나는 다음 수업을 찾을 수 있어요.", "나는 안내도를 보고 이동할 수 있어요.", "나는 교실에서 준비할 수 있어요."]}]}, {"id": "D-01-COM", "month": 1, "domain": "의사소통", "title": "어디서든 내 말로", "student_goal": "나는 집과 학교에서 묻고 답하고 부탁할 수 있어요.", "key_rule": "묻고, 답하고, 거절하고, 요구해요", "routine": [["시작", "내가 오늘 상황을 읽어요."], ["생각", "내가 할 말을 생각해요."], ["표현", "내가 묻거나 답하거나 부탁해요."], ["거절", "싫을 때는 정중히 말해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "소중함", "sub": "이야기로 배우기 · 여러 곳에서 내 말을 써요", "prompt": "나는 집과 학교에서 묻고 답하고 부탁할 수 있어요.", "lines": ["집에서도 학교에서도 말할 일이 있어요.", "필요한 것이 있으면 부탁할 수 있어요.", "누가 물으면 내 생각을 대답해요.", "원하지 않으면 정중히 거절해요.", "모르면 질문할 수 있어요.", "새 학교에서도 같은 말을 쓸 수 있어요."], "key_rule": "묻고, 답하고, 거절하고, 요구해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "장소가 바뀌면 내가 할 말을 기다려야 해요.", "answer": "X", "reasons": ["새 장소에서는 말하기 어려우니까", "어디서나 내 뜻을 말할 수 있으니까"], "reason_answer": 1, "explain": "어디서나 내 뜻을 말할 수 있으니까", "clue": "어디서나 내 뜻을 말할 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "상황에 맞는 내 말", "prompt": "'알아볼때'와 '뜻전할때' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "알아볼때", "right_head": "뜻전할때", "rounds": [{"text": "필요한 도구 부탁", "side": "right"}, {"text": "교실 위치 묻기", "side": "left"}, {"text": "제안에 답하기", "side": "right"}, {"text": "다음 일과 묻기", "side": "left"}], "key_rule": "상황을 보고 내 말을 스스로 골라요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "친구 제안이 싫어요. 어떤 말을 할까요?", "choices": ["그냥 따라가요", "고마워요. 지금은 쉴래요"], "answer": 1, "explain": "원하지 않으면 정중히 거절해요.", "clue": "원하지 않으면 정중히 거절해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 여러 가지 말", "prompt": "나라면 필요한 풀이 없을 때는?", "choices": ["풀을 빌려 달라고 해요", "아무 말 없이 기다려요", "수업을 그만둬요"], "answer": 0, "explain": "필요한 물건을 먼저 부탁할 거예요.", "clue": "첫째 문단을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "내 말 점검하기", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["상황 보기: 무슨 일인지 봐요", "뜻 고르기: 내 뜻을 골라요", "먼저 말하기: 스스로 말해요"], "key_rule": "질문, 거절, 요구를 먼저 해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 네 가지 말 신호등", "prompt": "'도구가 필요해요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["거절", "요구", "질문"], "answer": 1, "explain": "'도구가 필요해요'일 때는 '요구'라고 표현하거나 행동해요.", "clue": "묻고, 답하고, 거절하고, 요구해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 말 네 칸 채우기", "prompt": "'도구가 필요할 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["지금은 어려워요", "도구를 빌려 주세요"], "answer": 1, "explain": "'도구가 필요할 때'일 때는 '도구를 빌려 주세요'라고 표현하거나 행동해요.", "clue": "묻고, 답하고, 거절하고, 요구해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["수업: 도구를 부탁하고 모르는 것을 물어요", "쉬는 시간: 제안에 답하거나 거절해요", "집과 마을: 필요한 말과 질문을 먼저 해요"], "checks": ["나는 필요한 것을 부탁할 수 있어요.", "나는 질문과 대답을 할 수 있어요.", "나는 공손히 거절할 수 있어요."]}]}, {"id": "D-01-IND", "month": 1, "domain": "자립생활", "title": "새 하루 혼자 챙기기", "student_goal": "나는 이동, 식사, 안전 일을 스스로 챙길 수 있어요.", "key_rule": "일과, 이동, 식사, 위생을 스스로 해요", "routine": [["시작", "내가 오늘 일과를 읽어요."], ["준비", "내가 필요한 물건을 챙겨요."], ["이동", "내가 다음 장소로 이동해요."], ["관리", "내가 식사 뒤 자리를 정리해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "따봉", "sub": "이야기로 배우기 · 새 일과도 해 볼 수 있어요", "prompt": "나는 이동, 식사, 안전 일을 스스로 챙길 수 있어요.", "lines": ["하루에는 여러 할 일이 있어요.", "나는 일과표에서 다음 일을 찾아요.", "필요한 물건을 챙겨 이동해요.", "식사 뒤에는 내 자리와 몸을 돌봐요.", "위험한 곳에서는 멈추고 도움을 청해요.", "새 학교에서도 같은 순서를 쓸 수 있어요."], "key_rule": "일과, 이동, 식사, 위생을 스스로 해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "새로운 일과에서는 누가 시킬 때까지 기다려요.", "answer": "X", "reasons": ["혼자 하면 틀릴 수 있으니까", "점검표를 보고 스스로 할 수 있으니까"], "reason_answer": 1, "explain": "점검표를 보고 스스로 할 수 있으니까", "clue": "점검표를 보고 스스로 할 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "하루의 두 가지 점검", "prompt": "'이동전'과 '식사뒤' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "이동전", "right_head": "식사뒤", "rounds": [{"text": "식판 정리", "side": "right"}, {"text": "다음 일과 확인", "side": "left"}, {"text": "손 씻기", "side": "right"}, {"text": "필요한 물건 챙김", "side": "left"}], "key_rule": "각 일과를 스스로 확인하고 실천해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "다음 교실로 갈 때 먼저 무엇을 할까요?", "choices": ["급하게 뛰어요", "시간표와 준비물을 봐요"], "answer": 1, "explain": "일과를 확인하고 안전하게 이동해요.", "clue": "일과를 확인하고 안전하게 이동해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 혼자 챙긴 하루", "prompt": "나라면 젖은 바닥 표지를 보면?", "choices": ["멈추고 안전한 길로 가요", "그 위로 뛰어가요", "표지를 치워요"], "answer": 0, "explain": "멈추고 안전한 길을 찾아갈 거예요.", "clue": "둘째 문단을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "하루 자기 점검", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["일과 보기: 다음 일을 봐요", "스스로 하기: 안전하게 해요", "표시하기: 점검표에 써요"], "key_rule": "촉구 없이 시작하고 실제 수행만 표시해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 하루 순서 연결판", "prompt": "'등교 뒤' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["안전하게 걷기", "식판과 위생 챙기기", "다음 일과 확인"], "answer": 2, "explain": "'등교 뒤'일 때는 '다음 일과 확인'라고 표현하거나 행동해요.", "clue": "일과, 이동, 식사, 위생을 스스로 해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 새 하루 점검표 꾸리기", "prompt": "'등교' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["수업 물건 챙기기", "안전하게 걷기"], "answer": 0, "explain": "'등교'일 때는 '수업 물건 챙기기'라고 표현하거나 행동해요.", "clue": "일과, 이동, 식사, 위생을 스스로 해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교와 수업: 일과를 보고 물건을 챙겨요", "이동: 다음 교실로 안전하게 걸어가요", "급식 뒤: 식판을 치우고 손과 이를 닦아요"], "checks": ["나는 일과를 보고 준비할 수 있어요.", "나는 안전하게 이동할 수 있어요.", "나는 식사 뒤 몸을 돌볼 수 있어요."]}]}]}</script>
+<script id="app-data" type="application/json">{"code": "D", "class_label": "6-1", "tts_base": "assets/tts/", "poses": {"깜짝놀람": "assets/char/wow.webp", "답답함": "assets/char/stuck.webp", "따봉": "assets/char/thumb.webp", "뭐지": "assets/char/hmm.webp", "소중함": "assets/char/precious.webp", "아이디어": "assets/char/idea.webp", "안녕": "assets/char/hello.webp", "안심": "assets/char/calm.webp", "여기봐": "assets/char/look.webp", "프로필 사진": "assets/char/avatar.webp", "해결안됨": "assets/char/oops.webp", "해냈다": "assets/char/cheer.webp"}, "tokens": {"eye_contact": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#e0f7fa\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"28\" cy=\"52\" r=\"15\" fill=\"#ffd6a5\" stroke=\"#1a1030\" stroke-width=\"4\"/><circle cx=\"68\" cy=\"48\" r=\"16\" fill=\"#ffcad4\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M15 44 Q28 30 41 44\" fill=\"#3b2820\" stroke=\"#1a1030\" stroke-width=\"3\"/><path d=\"M53 39 Q68 25 83 39\" fill=\"#2b2d42\" stroke=\"#1a1030\" stroke-width=\"3\"/><circle cx=\"33\" cy=\"51\" r=\"3\" fill=\"#1a1030\"/><circle cx=\"62\" cy=\"47\" r=\"3\" fill=\"#1a1030\"/><path d=\"M38 50 L57 47\" stroke=\"#ff2e88\" stroke-width=\"4\" stroke-dasharray=\"5 4\" stroke-linecap=\"round\"/><polygon points=\"56,42 63,47 55,52\" fill=\"#ff2e88\"/><\/svg>", "look_away": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#f1f5f9\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"54\" y=\"16\" width=\"26\" height=\"26\" rx=\"4\" fill=\"#bae6fd\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><line x1=\"67\" y1=\"16\" x2=\"67\" y2=\"42\" stroke=\"#1a1030\" stroke-width=\"3\"/><circle cx=\"34\" cy=\"54\" r=\"16\" fill=\"#ffd6a5\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M20 45 Q34 31 48 45\" fill=\"#4a3525\" stroke=\"#1a1030\" stroke-width=\"3\"/><circle cx=\"39\" cy=\"60\" r=\"3\" fill=\"#1a1030\"/><circle cx=\"29\" cy=\"60\" r=\"3\" fill=\"#1a1030\"/><path d=\"M36 66 L52 78\" stroke=\"#64748b\" stroke-width=\"3.5\" stroke-dasharray=\"4 4\"/><\/svg>", "doodle_pen": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#fef3c7\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"18\" y=\"54\" width=\"60\" height=\"26\" rx=\"5\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M26 67 Q36 58 44 70 T62 65\" fill=\"none\" stroke=\"#6366f1\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><g transform=\"rotate(-28 54 38)\"><rect x=\"46\" y=\"18\" width=\"12\" height=\"36\" rx=\"2\" fill=\"#fb7185\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><polygon points=\"46,54 58,54 52,65\" fill=\"#fde047\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><\/g><\/svg>", "hourglass_wait": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#ede9fe\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"26\" y=\"16\" width=\"44\" height=\"8\" rx=\"4\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"4\"/><rect x=\"26\" y=\"72\" width=\"44\" height=\"8\" rx=\"4\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M31 24 L65 24 L51 48 L65 72 L31 72 L45 48 Z\" fill=\"#e0f2fe\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linejoin=\"round\"/><polygon points=\"37,33 59,33 48,46\" fill=\"#fb923c\"/><polygon points=\"36,70 60,70 48,56\" fill=\"#fb923c\"/><line x1=\"48\" y1=\"47\" x2=\"48\" y2=\"57\" stroke=\"#fb923c\" stroke-width=\"3.5\" stroke-dasharray=\"3 2\"/><\/svg>", "listen_card": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#dcfce7\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"16\" y=\"20\" width=\"64\" height=\"56\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M44 36 C54 30 62 40 56 52 C53 58 48 60 45 64\" fill=\"none\" stroke=\"#1a1030\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><path d=\"M30 42 Q23 48 30 56\" fill=\"none\" stroke=\"#ff2e88\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M23 36 Q13 48 23 62\" fill=\"none\" stroke=\"#1fd1d1\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/svg>", "mirror_check": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#e0f2fe\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><ellipse cx=\"48\" cy=\"43\" rx=\"22\" ry=\"27\" fill=\"#bae6fd\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"48\" cy=\"46\" r=\"11\" fill=\"#ffd6a5\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><circle cx=\"44\" cy=\"44\" r=\"2.2\" fill=\"#1a1030\"/><circle cx=\"52\" cy=\"44\" r=\"2.2\" fill=\"#1a1030\"/><path d=\"M44 50 Q48 54 52 50\" fill=\"none\" stroke=\"#1a1030\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M30 78 L66 78 M48 70 L48 78\" stroke=\"#1a1030\" stroke-width=\"5\" stroke-linecap=\"round\"/><\/svg>", "question_sign": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#fef9c3\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"44\" y=\"54\" width=\"8\" height=\"26\" rx=\"3\" fill=\"#a16207\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><circle cx=\"48\" cy=\"36\" r=\"22\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><path d=\"M41 30 C41 23 55 23 55 31 C55 36 48 37 48 42\" fill=\"none\" stroke=\"#1a1030\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"48\" cy=\"49\" r=\"3\" fill=\"#1a1030\"/><\/svg>", "aac_board": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#f3e8ff\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"14\" y=\"18\" width=\"68\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"4\"/><rect x=\"21\" y=\"25\" width=\"24\" height=\"20\" rx=\"5\" fill=\"#67e8f9\" stroke=\"#1a1030\" stroke-width=\"3\"/><rect x=\"51\" y=\"25\" width=\"24\" height=\"20\" rx=\"5\" fill=\"#fde047\" stroke=\"#1a1030\" stroke-width=\"3\"/><rect x=\"21\" y=\"51\" width=\"24\" height=\"20\" rx=\"5\" fill=\"#fda4af\" stroke=\"#1a1030\" stroke-width=\"3\"/><rect x=\"51\" y=\"51\" width=\"24\" height=\"20\" rx=\"5\" fill=\"#86efac\" stroke=\"#1a1030\" stroke-width=\"3\"/><\/svg>", "nod_reply": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#dcfce7\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"42\" cy=\"52\" r=\"17\" fill=\"#ffd6a5\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M26 44 Q42 28 58 44\" fill=\"#3b2820\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><circle cx=\"37\" cy=\"51\" r=\"2.5\" fill=\"#1a1030\"/><circle cx=\"48\" cy=\"51\" r=\"2.5\" fill=\"#1a1030\"/><path d=\"M37 58 Q42 63 48 58\" fill=\"none\" stroke=\"#1a1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M64 20 H82 A6 6 0 0 1 88 26 V38 A6 6 0 0 1 82 44 H70 L62 50 V44 H64 A6 6 0 0 1 58 38 V26 A6 6 0 0 1 64 20 Z\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><circle cx=\"73\" cy=\"32\" r=\"5\" fill=\"none\" stroke=\"#1a1030\" stroke-width=\"3.2\"/><\/svg>", "pingpong_talk": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#e0e7ff\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"14\" y=\"20\" width=\"38\" height=\"26\" rx=\"10\" fill=\"#67e8f9\" stroke=\"#1a1030\" stroke-width=\"4\"/><polygon points=\"24,46 32,46 22,54\" fill=\"#67e8f9\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><rect x=\"44\" y=\"48\" width=\"38\" height=\"26\" rx=\"10\" fill=\"#fde047\" stroke=\"#1a1030\" stroke-width=\"4\"/><polygon points=\"66,74 74,74 76,82\" fill=\"#fde047\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><line x1=\"23\" y1=\"33\" x2=\"43\" y2=\"33\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"53\" y1=\"61\" x2=\"73\" y2=\"61\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/svg>", "phone_box": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#ffedd5\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><polygon points=\"48,14 18,36 78,36\" fill=\"#ff5964\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"36\" width=\"48\" height=\"44\" rx=\"6\" fill=\"#fffbeb\" stroke=\"#1a1030\" stroke-width=\"4\"/><rect x=\"36\" y=\"43\" width=\"24\" height=\"32\" rx=\"5\" fill=\"#38bdf8\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><circle cx=\"48\" cy=\"70\" r=\"2.2\" fill=\"#1a1030\"/><\/svg>", "phone_use": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#fee2e2\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"30\" y=\"16\" width=\"36\" height=\"64\" rx=\"8\" fill=\"#1e293b\" stroke=\"#1a1030\" stroke-width=\"4\"/><rect x=\"35\" y=\"23\" width=\"26\" height=\"46\" rx=\"3\" fill=\"#38bdf8\"/><path d=\"M20 34 L26 38 M20 56 L26 52 M76 34 L70 38 M76 56 L70 52\" stroke=\"#ff2e88\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"48\" cy=\"75\" r=\"2.5\" fill=\"#ffffff\"/><\/svg>", "timer_bell": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#fef3c7\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"48\" cy=\"52\" r=\"26\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><path d=\"M48 52 L48 31 A21 21 0 0 1 67 60 Z\" fill=\"#ff4d6d\"/><circle cx=\"48\" cy=\"52\" r=\"3.5\" fill=\"#1a1030\"/><path d=\"M24 24 C18 18 28 12 34 18\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M72 24 C78 18 68 12 62 18\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"4\"/><\/svg>", "checklist_star": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#dcfce7\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"20\" y=\"18\" width=\"56\" height=\"64\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"4\"/><rect x=\"35\" y=\"12\" width=\"26\" height=\"12\" rx=\"5\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><path d=\"M29 38 L34 43 L43 33\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"49\" y1=\"38\" x2=\"67\" y2=\"38\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M29 56 L34 61 L43 51\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"49\" y1=\"56\" x2=\"67\" y2=\"56\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/svg>", "money_wallet": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#fef9c3\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"16\" y=\"34\" width=\"46\" height=\"30\" rx=\"5\" fill=\"#86efac\" stroke=\"#1a1030\" stroke-width=\"4\"/><circle cx=\"39\" cy=\"49\" r=\"8\" fill=\"#bbf7d0\" stroke=\"#1a1030\" stroke-width=\"3\"/><circle cx=\"66\" cy=\"58\" r=\"15\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"4\"/><text x=\"66\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"900\" fill=\"#1a1030\">₩<\/text><\/svg>", "jump_rope": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#d9f99d\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><path d=\"M22 66 C18 18 78 18 74 66\" fill=\"none\" stroke=\"#ff2e88\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"17\" y=\"60\" width=\"10\" height=\"20\" rx=\"4\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><rect x=\"69\" y=\"60\" width=\"10\" height=\"20\" rx=\"4\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><circle cx=\"48\" cy=\"44\" r=\"10\" fill=\"#ffd6a5\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><path d=\"M48 54 L48 70 M38 60 L58 60\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/svg>", "read_book": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#e0f2fe\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><path d=\"M16 28 Q32 24 48 32 Q64 24 80 28 V68 Q64 64 48 72 Q32 64 16 68 Z\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linejoin=\"round\"/><line x1=\"48\" y1=\"32\" x2=\"48\" y2=\"72\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><line x1=\"24\" y1=\"42\" x2=\"41\" y2=\"44\" stroke=\"#38bdf8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"24\" y1=\"52\" x2=\"41\" y2=\"54\" stroke=\"#38bdf8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"44\" x2=\"72\" y2=\"42\" stroke=\"#ff2e88\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><\/svg>", "glasses_clean": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#e0f7fa\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"31\" cy=\"50\" r=\"15\" fill=\"#bae6fd\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"65\" cy=\"50\" r=\"15\" fill=\"#bae6fd\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><path d=\"M46 50 Q48 45 50 50\" fill=\"none\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><path d=\"M16 48 L10 42 M80 48 L86 42\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"31,22 34,29 41,31 34,34 31,41 28,34 21,31 28,29\" fill=\"#ffc928\"/><\/svg>", "glasses_wipe": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#fef3c7\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"31\" cy=\"48\" r=\"14\" fill=\"#cbd5e1\" stroke=\"#1a1030\" stroke-width=\"4\"/><circle cx=\"63\" cy=\"48\" r=\"14\" fill=\"#bae6fd\" stroke=\"#1a1030\" stroke-width=\"4\"/><line x1=\"45\" y1=\"48\" x2=\"49\" y2=\"48\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M26 44 Q31 52 36 45\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"54,54 82,48 76,76 48,72\" fill=\"#ff7eb6\" stroke=\"#1a1030\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><\/svg>", "glasses_hurt": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#ffe4e6\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"31\" cy=\"52\" r=\"14\" fill=\"#e2e8f0\" stroke=\"#1a1030\" stroke-width=\"4\"/><circle cx=\"65\" cy=\"52\" r=\"14\" fill=\"#e2e8f0\" stroke=\"#1a1030\" stroke-width=\"4\"/><line x1=\"45\" y1=\"52\" x2=\"51\" y2=\"52\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M43 22 L48 34 L55 24 M36 30 L45 37\" fill=\"none\" stroke=\"#ff2e88\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/svg>", "glasses_broken": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#fee2e2\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"30\" cy=\"50\" r=\"14\" fill=\"#cbd5e1\" stroke=\"#1a1030\" stroke-width=\"4\"/><g transform=\"rotate(18 65 54)\"><circle cx=\"65\" cy=\"54\" r=\"14\" fill=\"#cbd5e1\" stroke=\"#1a1030\" stroke-width=\"4\"/><\/g><path d=\"M45 45 L51 57\" stroke=\"#ef4444\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><\/svg>", "glasses_case": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#dcfce7\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><ellipse cx=\"48\" cy=\"56\" rx=\"32\" ry=\"18\" fill=\"#1fd1d1\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><ellipse cx=\"48\" cy=\"40\" rx=\"30\" ry=\"14\" fill=\"#67e8f9\" stroke=\"#1a1030\" stroke-width=\"4\"/><circle cx=\"39\" cy=\"54\" r=\"8\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"3\"/><circle cx=\"57\" cy=\"54\" r=\"8\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"3\"/><line x1=\"47\" y1=\"54\" x2=\"49\" y2=\"54\" stroke=\"#1a1030\" stroke-width=\"3\"/><\/svg>", "envelope_bag": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#fef9c3\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"18\" y=\"26\" width=\"60\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"4\"/><polyline points=\"20,28 48,50 76,28\" fill=\"none\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"50\" r=\"8\" fill=\"#ff2e88\" stroke=\"#1a1030\" stroke-width=\"3\"/><\/svg>", "optician_shop": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#e0e7ff\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"18\" y=\"36\" width=\"60\" height=\"44\" rx=\"6\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M14 36 L22 20 H74 L82 36 Z\" fill=\"#ff2e88\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"53\" r=\"8\" fill=\"#bae6fd\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><circle cx=\"57\" cy=\"53\" r=\"8\" fill=\"#bae6fd\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><line x1=\"47\" y1=\"53\" x2=\"49\" y2=\"53\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><\/svg>", "help_card": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#ffe4e6\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"18\" y=\"16\" width=\"60\" height=\"64\" rx=\"10\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><path d=\"M48 30 V54 M37 41 H59\" stroke=\"#1a1030\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"48\" cy=\"42\" r=\"18\" fill=\"none\" stroke=\"#ff2e88\" stroke-width=\"4\"/><rect x=\"28\" y=\"63\" width=\"40\" height=\"9\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"2.5\"/><\/svg>", "friend_pair": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#dcfce7\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"30\" cy=\"44\" r=\"13\" fill=\"#ffd6a5\" stroke=\"#1a1030\" stroke-width=\"4\"/><circle cx=\"66\" cy=\"44\" r=\"13\" fill=\"#fde68a\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M18 76 C18 60 42 60 42 76\" fill=\"#38bdf8\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M54 76 C54 60 78 60 78 76\" fill=\"#fb7185\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M38 64 L58 64\" stroke=\"#1a1030\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><\/svg>", "thank_heart": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#fce7f3\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><path d=\"M48 74 C20 56 16 34 31 24 C40 18 48 27 48 31 C48 27 56 18 65 24 C80 34 76 56 48 74 Z\" fill=\"#ff2e88\" stroke=\"#1a1030\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><circle cx=\"41\" cy=\"43\" r=\"2.8\" fill=\"#ffffff\"/><circle cx=\"55\" cy=\"43\" r=\"2.8\" fill=\"#ffffff\"/><path d=\"M42 51 Q48 56 54 51\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><\/svg>", "schedule_swap": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#ede9fe\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"14\" y=\"24\" width=\"28\" height=\"44\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><rect x=\"54\" y=\"24\" width=\"28\" height=\"44\" rx=\"6\" fill=\"#fde047\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><path d=\"M38 46 H56 M50 39 L58 46 L50 53\" fill=\"none\" stroke=\"#ff2e88\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/svg>", "meal_spoon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#fff7ed\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><path d=\"M20 48 Q48 26 76 48 Z\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M18 48 H78 L70 72 H26 Z\" fill=\"#fb923c\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linejoin=\"round\"/><ellipse cx=\"64\" cy=\"24\" rx=\"11\" ry=\"7\" fill=\"#cbd5e1\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><line x1=\"72\" y1=\"24\" x2=\"84\" y2=\"16\" stroke=\"#1a1030\" stroke-width=\"5\" stroke-linecap=\"round\"/><\/svg>", "tray_clean": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#ecfccb\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"14\" y=\"22\" width=\"68\" height=\"52\" rx=\"10\" fill=\"#e2e8f0\" stroke=\"#1a1030\" stroke-width=\"4\"/><rect x=\"20\" y=\"28\" width=\"17\" height=\"16\" rx=\"4\" fill=\"#fde047\" stroke=\"#1a1030\" stroke-width=\"3\"/><rect x=\"40\" y=\"28\" width=\"17\" height=\"16\" rx=\"4\" fill=\"#86efac\" stroke=\"#1a1030\" stroke-width=\"3\"/><rect x=\"60\" y=\"28\" width=\"16\" height=\"16\" rx=\"4\" fill=\"#fda4af\" stroke=\"#1a1030\" stroke-width=\"3\"/><rect x=\"20\" y=\"48\" width=\"32\" height=\"20\" rx=\"5\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"3\"/><rect x=\"56\" y=\"48\" width=\"20\" height=\"20\" rx=\"5\" fill=\"#fed7aa\" stroke=\"#1a1030\" stroke-width=\"3\"/><\/svg>", "hallway_walk": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#e0f2fe\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><path d=\"M24 80 L40 22 H56 L72 80\" fill=\"#fef3c7\" stroke=\"#1a1030\" stroke-width=\"4\"/><ellipse cx=\"43\" cy=\"64\" rx=\"5\" ry=\"9\" fill=\"#1fd1d1\" stroke=\"#1a1030\" stroke-width=\"3\"/><ellipse cx=\"54\" cy=\"48\" rx=\"5\" ry=\"9\" fill=\"#1fd1d1\" stroke=\"#1a1030\" stroke-width=\"3\"/><ellipse cx=\"45\" cy=\"34\" rx=\"4.5\" ry=\"8\" fill=\"#1fd1d1\" stroke=\"#1a1030\" stroke-width=\"3\"/><\/svg>", "calm_breathe": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#d1fae5\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"38\" cy=\"50\" r=\"18\" fill=\"#ffd6a5\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M31 48 Q35 52 39 48 M43 48 Q47 52 51 48\" fill=\"none\" stroke=\"#1a1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M58 52 Q72 44 80 54 Q72 64 58 58\" fill=\"none\" stroke=\"#06b6d4\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"70\" cy=\"70\" r=\"10\" fill=\"#a7f3d0\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><\/svg>", "polite_refuse": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#fef3c7\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"36\" cy=\"48\" r=\"15\" fill=\"#ffd6a5\" stroke=\"#1a1030\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"46\" r=\"2.3\" fill=\"#1a1030\"/><circle cx=\"41\" cy=\"46\" r=\"2.3\" fill=\"#1a1030\"/><path d=\"M33 54 Q37 57 41 54\" fill=\"none\" stroke=\"#1a1030\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><rect x=\"56\" y=\"34\" width=\"22\" height=\"30\" rx=\"10\" fill=\"#ffd6a5\" stroke=\"#1a1030\" stroke-width=\"4\"/><line x1=\"63\" y1=\"36\" x2=\"63\" y2=\"50\" stroke=\"#1a1030\" stroke-width=\"3\"/><line x1=\"70\" y1=\"36\" x2=\"70\" y2=\"50\" stroke=\"#1a1030\" stroke-width=\"3\"/><\/svg>", "choice_board": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#f3e8ff\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"14\" y=\"24\" width=\"68\" height=\"48\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"4\"/><circle cx=\"30\" cy=\"48\" r=\"9\" fill=\"#4ade80\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><circle cx=\"48\" cy=\"48\" r=\"9\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><circle cx=\"66\" cy=\"48\" r=\"9\" fill=\"#38bdf8\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><path d=\"M48 62 L48 78 M42 68 L48 60 L54 68\" fill=\"none\" stroke=\"#ff2e88\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/svg>", "school_map": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#dbeafe\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"18\" y=\"30\" width=\"60\" height=\"46\" rx=\"6\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"4\"/><polygon points=\"48,14 14,32 82,32\" fill=\"#38bdf8\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"25\" r=\"4\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"2.5\"/><rect x=\"41\" y=\"52\" width=\"14\" height=\"24\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><\/svg>", "desk_bag": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#ffedd5\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"14\" y=\"48\" width=\"68\" height=\"12\" rx=\"4\" fill=\"#d97706\" stroke=\"#1a1030\" stroke-width=\"4\"/><line x1=\"22\" y1=\"60\" x2=\"22\" y2=\"80\" stroke=\"#1a1030\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"74\" y1=\"60\" x2=\"74\" y2=\"80\" stroke=\"#1a1030\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"22\" y=\"24\" width=\"22\" height=\"24\" rx=\"4\" fill=\"#38bdf8\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><rect x=\"52\" y=\"32\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><\/svg>", "backpack_pack": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#fef3c7\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><path d=\"M26 36 C26 20 70 20 70 36 V74 H26 Z\" fill=\"#ff5964\" stroke=\"#1a1030\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><rect x=\"33\" y=\"48\" width=\"30\" height=\"20\" rx=\"6\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><path d=\"M39 22 C39 13 57 13 57 22\" fill=\"none\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><\/svg>", "wash_hands": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#e0f7fa\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><path d=\"M24 24 H48 V36\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"46\" r=\"5\" fill=\"#38bdf8\"/><circle cx=\"40\" cy=\"58\" r=\"6\" fill=\"#38bdf8\"/><circle cx=\"56\" cy=\"60\" r=\"5\" fill=\"#38bdf8\"/><ellipse cx=\"48\" cy=\"74\" rx=\"24\" ry=\"8\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"4\"/><\/svg>", "danger_stop": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#fee2e2\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><polygon points=\"48,16 16,74 80,74\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><line x1=\"48\" y1=\"36\" x2=\"48\" y2=\"54\" stroke=\"#1a1030\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"48\" cy=\"64\" r=\"3.5\" fill=\"#1a1030\"/><\/svg>", "angry_shout": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#ffe4e6\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"42\" cy=\"50\" r=\"17\" fill=\"#fca5a5\" stroke=\"#1a1030\" stroke-width=\"4\"/><line x1=\"33\" y1=\"42\" x2=\"39\" y2=\"46\" stroke=\"#1a1030\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"51\" y1=\"42\" x2=\"45\" y2=\"46\" stroke=\"#1a1030\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><ellipse cx=\"42\" cy=\"57\" rx=\"6\" ry=\"5\" fill=\"#1a1030\"/><path d=\"M64 36 L78 28 M66 48 L82 48 M64 60 L78 68\" stroke=\"#ef4444\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><\/svg>", "teacher_guide": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#e0f2fe\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"44\" y=\"20\" width=\"38\" height=\"30\" rx=\"5\" fill=\"#15803d\" stroke=\"#1a1030\" stroke-width=\"4\"/><circle cx=\"28\" cy=\"48\" r=\"13\" fill=\"#ffd6a5\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M16 78 C16 62 40 62 40 78\" fill=\"#6366f1\" stroke=\"#1a1030\" stroke-width=\"4\"/><line x1=\"38\" y1=\"58\" x2=\"58\" y2=\"38\" stroke=\"#ffc928\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><\/svg>", "home_family": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#ffedd5\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><polygon points=\"48,16 16,42 80,42\" fill=\"#fb7185\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"42\" width=\"48\" height=\"36\" rx=\"5\" fill=\"#fffbeb\" stroke=\"#1a1030\" stroke-width=\"4\"/><rect x=\"42\" y=\"54\" width=\"12\" height=\"24\" fill=\"#ffc928\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><\/svg>", "chalkboard": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#dcfce7\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"14\" y=\"22\" width=\"68\" height=\"48\" rx=\"6\" fill=\"#166534\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><line x1=\"26\" y1=\"38\" x2=\"58\" y2=\"38\" stroke=\"#ffffff\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"26\" y1=\"52\" x2=\"70\" y2=\"52\" stroke=\"#fde047\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><\/svg>", "leave_seat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#f1f5f9\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><rect x=\"16\" y=\"48\" width=\"24\" height=\"26\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><circle cx=\"64\" cy=\"34\" r=\"10\" fill=\"#ffd6a5\" stroke=\"#1a1030\" stroke-width=\"3.5\"/><path d=\"M62 44 L56 60 L46 72 M58 56 L72 72 M52 50 L74 46\" fill=\"none\" stroke=\"#1a1030\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/svg>", "speak_polite": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"20\" fill=\"#e0f7fa\" stroke=\"#1a1030\" stroke-width=\"4.5\"/><circle cx=\"32\" cy=\"54\" r=\"15\" fill=\"#ffd6a5\" stroke=\"#1a1030\" stroke-width=\"4\"/><path d=\"M28 58 Q33 63 38 58\" fill=\"none\" stroke=\"#1a1030\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"48\" y=\"20\" width=\"34\" height=\"26\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a1030\" stroke-width=\"4\"/><circle cx=\"58\" cy=\"33\" r=\"2.5\" fill=\"#ff2e88\"/><circle cx=\"65\" cy=\"33\" r=\"2.5\" fill=\"#ffc928\"/><circle cx=\"72\" cy=\"33\" r=\"2.5\" fill=\"#1fd1d1\"/><\/svg>"}, "units": [{"id": "D-08-COM", "month": 8, "domain": "의사소통", "title": "부탁 말을 골라요", "student_goal": "나는 어려울 때 도와주세요나 해 주세요를 말할 수 있어요.", "key_rule": "어려운 일을 알아차리고 부탁해요", "routine": [["시작", "내가 오늘 미션 카드를 읽어요."], ["살피기", "내가 어려운 일을 찾아요."], ["고르기", "내가 맞는 말을 골라요."], ["말하기", "내가 선생님께 도움을 청해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "답답함", "sub": "이야기로 배우기 · 어려울 때 하는 말", "prompt": "나는 어려울 때 도와주세요나 해 주세요를 말할 수 있어요.", "lines": ["수업을 하다 어려운 일이 생길 수 있어요.", "준비물을 못 찾을 때도 있어요.", "나는 도움을 받을 수 있어요.", "무엇이 어려운지 모르겠으면 도와주세요라고 해요.", "해 줄 일을 알면 문을 열어 주세요라고 해요.", "말이 어려우면 카드를 보여 줄 수 있어요."], "key_rule": "어려운 일을 알아차리고 부탁해요", "ico": "help_card", "line_icos": ["teacher_guide", "desk_bag", "help_card", "help_card", "speak_polite", "help_card"]}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "어려울 때는 아무 말 없이 기다려요.", "answer": "X", "reasons": ["기다리면 누가 알아주니까", "필요한 도움을 말할 수 있으니까"], "reason_answer": 1, "explain": "필요한 도움을 말할 수 있으니까", "clue": "필요한 도움을 말할 수 있으니까", "ico": "help_card", "reason_icos": ["hourglass_wait", "help_card"]}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "두 가지 부탁 말", "prompt": "'도와주세요'와 '해 주세요' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "도와주세요", "right_head": "해 주세요", "rounds": [{"text": "문을 열어 주세요", "side": "right", "ico": "speak_polite"}, {"text": "무엇부터 할지 몰라요", "side": "left", "ico": "speak_polite"}, {"text": "풀을 빌려 주세요", "side": "right", "ico": "speak_polite"}, {"text": "사물함이 안 열려요", "side": "left", "ico": "desk_bag"}], "key_rule": "막막하면 도와주세요, 할 일을 알면 해 주세요", "ico": "help_card", "left_ico": "help_card", "right_ico": "speak_polite"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "풀을 빌리고 싶어요. 어떤 말이 알맞나요?", "choices": ["도와주세요", "풀을 빌려 주세요"], "answer": 1, "explain": "해 줄 일이 분명하면 구체적으로 말해요.", "clue": "해 줄 일이 분명하면 구체적으로 말해요.", "ico": "choice_board", "choice_icos": ["help_card", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 부탁 말", "prompt": "나라면 문이 안 열릴 때 어떻게 할까요?", "choices": ["문을 세게 차요", "말이나 카드로 부탁해요", "그냥 돌아서요"], "answer": 1, "explain": "부탁 말을 골라 말하거나 카드를 보여 줄 거예요.", "clue": "둘째 문단의 카드를 봐요.", "ico": "help_card", "choice_icos": ["angry_shout", "speak_polite", "speak_polite"]}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "부탁하는 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["알아차리기: 어려움을 봐요", "말 고르기: 맞는 말을 골라요", "부탁하기: 상대에게 말해요"], "key_rule": "말이 막히면 카드를 보여 줘요", "ico": "help_card", "step_icos": ["speak_polite", "speak_polite", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 부탁 말 맞추기", "prompt": "'사물함이 안 열려요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["도와주세요", "풀을 빌려 주세요"], "answer": 0, "explain": "'사물함이 안 열려요'일 때는 '도와주세요'라고 표현하거나 행동해요.", "clue": "어려운 일을 알아차리고 부탁해요", "ico": "desk_bag", "choice_icos": ["help_card", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 부탁 문장 만들기", "prompt": "'문이 안 열려요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["도와주세요", "풀을 빌려 주세요"], "answer": 0, "explain": "'문이 안 열려요'일 때는 '도와주세요'라고 표현하거나 행동해요.", "clue": "어려운 일을 알아차리고 부탁해요", "ico": "help_card", "choice_icos": ["help_card", "speak_polite"]}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교: 사물함 문이 안 열리면 부탁해요", "수업: 풀이 없으면 빌려 달라고 해요", "급식: 수저가 없으면 가져다 달라고 해요"], "checks": ["나는 어려운 때를 찾을 수 있어요.", "나는 두 부탁 말을 구분할 수 있어요.", "나는 말이나 카드로 부탁할 수 있어요."], "ico": "home_family", "mission_icos": ["desk_bag", "teacher_guide", "meal_spoon"]}], "scene": "assets/scenes/D-08-COM.webp", "ico": "help_card"}, {"id": "D-08-IND", "month": 8, "domain": "자립생활", "title": "첫 수업 준비 탐험", "student_goal": "나는 일과표를 보고 준비물 두 가지를 책상에 놓을 수 있어요.", "key_rule": "일과표를 보고 필요한 물건을 찾아요", "routine": [["시작", "내가 오늘 일과표를 읽어요."], ["찾기", "내가 첫 수업을 찾아요."], ["고르기", "내가 준비물 두 가지를 골라요."], ["정돈", "내가 준비물을 책상에 놓아요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 첫 수업 전에", "prompt": "나는 일과표를 보고 준비물 두 가지를 책상에 놓을 수 있어요.", "lines": ["아침에는 오늘 할 수업이 적힌 일과표가 있어요.", "첫 수업에 필요한 물건을 먼저 살펴요.", "그림을 보면 무엇을 챙길지 알 수 있어요.", "사물함 라벨에서 같은 그림을 찾아요.", "준비물 두 가지를 책상에 놓아요.", "책상이 정돈되면 수업을 시작할 수 있어요."], "key_rule": "일과표를 보고 필요한 물건을 찾아요", "ico": "desk_bag", "line_icos": ["teacher_guide", "teacher_guide", "speak_polite", "desk_bag", "desk_bag", "desk_bag"]}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "수업이 시작한 뒤에 준비물을 찾아요.", "answer": "X", "reasons": ["그때 찾아도 되니까", "시작 전에 준비해야 하니까"], "reason_answer": 1, "explain": "시작 전에 준비해야 하니까", "clue": "시작 전에 준비해야 하니까", "ico": "desk_bag", "reason_icos": ["speak_polite", "speak_polite"]}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "수업에 맞는 물건", "prompt": "'읽기수업'과 '미술수업' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "읽기수업", "right_head": "미술수업", "rounds": [{"text": "도화지", "side": "right", "ico": "speak_polite"}, {"text": "읽기 책", "side": "left", "ico": "speak_polite"}, {"text": "색연필", "side": "right", "ico": "speak_polite"}, {"text": "필통", "side": "left", "ico": "doodle_pen"}], "key_rule": "첫 수업에 맞는 두 가지를 골라요", "ico": "teacher_guide", "left_ico": "teacher_guide", "right_ico": "teacher_guide"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "첫 수업이 읽기예요. 먼저 무엇을 볼까요?", "choices": ["급식표", "오늘의 일과표"], "answer": 1, "explain": "일과표에서 첫 수업을 확인해요.", "clue": "일과표에서 첫 수업을 확인해요.", "ico": "choice_board", "choice_icos": ["meal_spoon", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 첫 수업 준비", "prompt": "나라면 첫 수업 전에 어떻게 할까요?", "choices": ["일과표와 그림을 봐요", "책상을 비워 둬요", "아무 물건이나 꺼내요"], "answer": 0, "explain": "일과표를 보고 준비물 두 가지를 놓을 거예요.", "clue": "둘째 문단을 살펴봐요.", "ico": "teacher_guide", "choice_icos": ["speak_polite", "desk_bag", "speak_polite"]}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "첫 수업 준비", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["확인하기: 일과표를 봐요", "고르기: 두 가지 골라요", "정돈하기: 책상에 놓아요"], "key_rule": "그림 점검표와 사물함 라벨을 대조해요", "ico": "teacher_guide", "step_icos": ["speak_polite", "speak_polite", "desk_bag"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 준비물 두 칸 찾기", "prompt": "'읽기 수업' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["도화지와 색연필", "읽기 책과 필통"], "answer": 1, "explain": "'읽기 수업'일 때는 '읽기 책과 필통'라고 표현하거나 행동해요.", "clue": "일과표를 보고 필요한 물건을 찾아요", "ico": "desk_bag", "choice_icos": ["speak_polite", "doodle_pen"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 책상 두 자리", "prompt": "'오늘 일과표' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["실제 준비물 두 가지", "같은 그림의 물건"], "answer": 0, "explain": "'오늘 일과표'일 때는 '실제 준비물 두 가지'라고 표현하거나 행동해요.", "clue": "일과표를 보고 필요한 물건을 찾아요", "ico": "desk_bag", "choice_icos": ["desk_bag", "speak_polite"]}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교: 실제 일과표의 첫 수업을 찾아요", "사물함: 필요한 물건 두 가지를 꺼내요", "교실: 두 물건을 책상에 가지런히 놓아요"], "checks": ["나는 첫 수업을 찾을 수 있어요.", "나는 두 물건을 고를 수 있어요.", "나는 책상에 정돈할 수 있어요."], "ico": "home_family", "mission_icos": ["teacher_guide", "desk_bag", "desk_bag"]}], "scene": "assets/scenes/D-08-IND.webp", "ico": "desk_bag"}, {"id": "D-09-COM", "month": 9, "domain": "의사소통", "title": "하루 속 도움 신호", "student_goal": "나는 등교나 수업 중 어려울 때 도움을 청할 수 있어요.", "key_rule": "등교와 수업에서 필요한 도움을 말해요", "routine": [["시작", "내가 오늘 일과를 읽어요."], ["살피기", "내가 어려운 일을 찾아요."], ["찾기", "내가 도움 카드를 찾아요."], ["요청", "내가 필요한 도움을 말해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 등교한 뒤에도 말해요", "prompt": "나는 등교나 수업 중 어려울 때 도움을 청할 수 있어요.", "lines": ["아침에는 챙길 일이 있어요.", "수업 중에도 어려운 일이 생길 수 있어요.", "도움이 필요하면 먼저 무엇이 어려운지 살펴요.", "잘 모르겠으면 도와주세요라고 말해요.", "해 줄 일을 알면 해 주세요라고 말해요.", "카드를 보고 말해도 괜찮아요."], "key_rule": "등교와 수업에서 필요한 도움을 말해요", "ico": "help_card", "line_icos": ["speak_polite", "teacher_guide", "help_card", "help_card", "speak_polite", "speak_polite"]}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "도움이 필요해도 상대가 먼저 물을 때까지 기다려요.", "answer": "X", "reasons": ["먼저 말하면 안 되니까", "내가 먼저 부탁할 수 있으니까"], "reason_answer": 1, "explain": "내가 먼저 부탁할 수 있으니까", "clue": "내가 먼저 부탁할 수 있으니까", "ico": "help_card", "reason_icos": ["speak_polite", "speak_polite"]}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "아침과 수업의 도움", "prompt": "'등교'와 '수업' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "등교", "right_head": "수업", "rounds": [{"text": "글자를 모르겠어요", "side": "right", "ico": "speak_polite"}, {"text": "지퍼가 걸렸어요", "side": "left", "ico": "speak_polite"}, {"text": "도구가 모자라요", "side": "right", "ico": "speak_polite"}, {"text": "준비물이 안 보여요", "side": "left", "ico": "desk_bag"}], "key_rule": "어려운 때를 찾으면 먼저 말해요", "ico": "help_card", "left_ico": "speak_polite", "right_ico": "teacher_guide"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "수업 책이 없어요. 먼저 어떤 말을 할까요?", "choices": ["그냥 기다려요", "책을 찾게 도와주세요"], "answer": 1, "explain": "필요한 도움을 먼저 말해요.", "clue": "필요한 도움을 먼저 말해요.", "ico": "choice_board", "choice_icos": ["speak_polite", "help_card"]}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 먼저 부탁", "prompt": "나라면 지퍼가 걸리면 어떻게 할까요?", "choices": ["억지로 잡아당겨요", "말이나 카드로 도움을 청해요", "가방을 두고 가요"], "answer": 1, "explain": "어려움을 살피고 먼저 도움을 청할 거예요.", "clue": "하늘이의 행동을 봐요.", "ico": "help_card", "choice_icos": ["speak_polite", "help_card", "backpack_pack"]}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "도움 요청 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["살피기: 어려움을 찾아요", "고르기: 말이나 카드 골라요", "요구하기: 먼저 부탁해요"], "key_rule": "도와주세요 또는 해 주세요를 말해요", "ico": "help_card", "step_icos": ["speak_polite", "speak_polite", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 일과 도움 짝찾기", "prompt": "'가방 지퍼가 걸려요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["풀을 빌려 주세요", "읽는 것을 도와주세요", "도와주세요"], "answer": 2, "explain": "'가방 지퍼가 걸려요'일 때는 '도와주세요'라고 표현하거나 행동해요.", "clue": "등교와 수업에서 필요한 도움을 말해요", "ico": "backpack_pack", "choice_icos": ["speak_polite", "help_card", "help_card"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 먼저 할 말 쓰기", "prompt": "'가방이 안 열려요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["읽는 것을 도와주세요", "도와주세요"], "answer": 1, "explain": "'가방이 안 열려요'일 때는 '도와주세요'라고 표현하거나 행동해요.", "clue": "등교와 수업에서 필요한 도움을 말해요", "ico": "backpack_pack", "choice_icos": ["help_card", "help_card"]}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교: 걸린 가방 지퍼를 보고 말해요", "수업: 모르는 글자를 보고 도움을 청해요", "집: 준비물이 안 보이면 먼저 부탁해요"], "checks": ["나는 어려운 때를 알아차릴 수 있어요.", "나는 필요한 도움을 먼저 말할 수 있어요.", "나는 집에서도 부탁할 수 있어요."], "ico": "home_family", "mission_icos": ["backpack_pack", "help_card", "desk_bag"]}], "scene": "assets/scenes/D-09-COM.webp", "ico": "help_card"}, {"id": "D-09-IND", "month": 9, "domain": "자립생활", "title": "물건의 자리 찾기", "student_goal": "나는 수업 물건을 챙기고 책상과 사물함을 정리할 수 있어요.", "key_rule": "다음 수업 물건을 챙기고 제자리에 놓아요", "routine": [["시작", "내가 일과 점검표를 읽어요."], ["챙기기", "내가 수업 물건을 챙겨요."], ["책상", "내가 책상을 정리해요."], ["사물함", "내가 사물함을 정리해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "답답함", "sub": "이야기로 배우기 · 물건의 자리를 찾아요", "prompt": "나는 수업 물건을 챙기고 책상과 사물함을 정리할 수 있어요.", "lines": ["수업에 쓸 물건은 정해진 자리가 있어요.", "일과표를 보면 다음 수업을 알 수 있어요.", "나는 쓸 물건을 먼저 챙겨요.", "쓰지 않는 물건은 자리에 넣어요.", "책상과 사물함이 정돈되면 물건을 찾기 쉬워요.", "집에서도 가방과 책상을 정리할 수 있어요."], "key_rule": "다음 수업 물건을 챙기고 제자리에 놓아요", "ico": "desk_bag", "line_icos": ["teacher_guide", "teacher_guide", "speak_polite", "speak_polite", "desk_bag", "backpack_pack"]}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "수업에 쓰지 않는 물건도 책상에 모두 꺼내요.", "answer": "X", "reasons": ["많을수록 편하니까", "필요한 것만 꺼내야 하니까"], "reason_answer": 1, "explain": "필요한 것만 꺼내야 하니까", "clue": "필요한 것만 꺼내야 하니까", "ico": "desk_bag", "reason_icos": ["speak_polite", "speak_polite"]}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "물건을 둘 자리", "prompt": "'책상위'와 '사물함' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "책상위", "right_head": "사물함", "rounds": [{"text": "다음 수업 책", "side": "right", "ico": "teacher_guide"}, {"text": "지금 쓸 책", "side": "left", "ico": "speak_polite"}, {"text": "지금 안 쓸 도구", "side": "right", "ico": "speak_polite"}, {"text": "필통", "side": "left", "ico": "doodle_pen"}], "key_rule": "지금 쓸 것만 책상에 놓아요", "ico": "desk_bag", "left_ico": "desk_bag", "right_ico": "desk_bag"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "지금 쓰지 않는 책은 어디에 둘까요?", "choices": ["책상 한가운데", "사물함의 책 자리"], "answer": 1, "explain": "쓰지 않는 책은 표시된 자리에 넣어요.", "clue": "쓰지 않는 책은 표시된 자리에 넣어요.", "ico": "choice_board", "choice_icos": ["desk_bag", "desk_bag"]}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 정돈 시간", "prompt": "나라면 책상이 어지러울 때는?", "choices": ["점검표를 보고 정리해요", "모두 바닥에 내려요", "찾을 때까지 기다려요"], "answer": 0, "explain": "쓸 것을 꺼내고 안 쓸 것은 제자리에 둘 거예요.", "clue": "하늘이의 순서를 봐요.", "ico": "desk_bag", "choice_icos": ["desk_bag", "look_away", "speak_polite"]}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "정리하는 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["일과 보기: 다음 수업 봐요", "챙기기: 쓸 물건 꺼내요", "제자리: 안 쓸 것 넣어요"], "key_rule": "점검표로 책상과 사물함을 확인해요", "ico": "desk_bag", "step_icos": ["teacher_guide", "speak_polite", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 정리 자리 지도", "prompt": "'지금 쓸 책' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["책상", "사물함"], "answer": 0, "explain": "'지금 쓸 책'일 때는 '책상'라고 표현하거나 행동해요.", "clue": "다음 수업 물건을 챙기고 제자리에 놓아요", "ico": "school_map", "choice_icos": ["desk_bag", "desk_bag"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 자리 그리기", "prompt": "'책' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["사물함", "수업에 쓰면 책상"], "answer": 1, "explain": "'책'일 때는 '수업에 쓰면 책상'라고 표현하거나 행동해요.", "clue": "다음 수업 물건을 챙기고 제자리에 놓아요", "ico": "desk_bag", "choice_icos": ["desk_bag", "desk_bag"]}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["수업 전: 시간표를 보고 책과 필통을 챙겨요", "수업 뒤: 쓰지 않는 물건을 사물함에 넣어요", "하교 전: 가방과 책상을 스스로 살펴요"], "checks": ["나는 수업 물건을 챙길 수 있어요.", "나는 책상을 정리할 수 있어요.", "나는 사물함을 정리할 수 있어요."], "ico": "home_family", "mission_icos": ["doodle_pen", "desk_bag", "backpack_pack"]}], "scene": "assets/scenes/D-09-IND.webp", "ico": "desk_bag"}, {"id": "D-10-COM", "month": 10, "domain": "의사소통", "title": "내 선택을 또렷하게", "student_goal": "나는 질문을 듣고 내 생각과 좋아하는 것을 말할 수 있어요.", "key_rule": "좋아요, 싫어요, 더 좋아요를 분명히 말해요", "routine": [["시작", "내가 오늘 미션을 읽어요."], ["듣기", "내가 질문을 들어요."], ["고르기", "내가 내 생각을 골라요."], ["대답", "내가 내 생각을 말해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "아이디어", "sub": "이야기로 배우기 · 내 선택을 알려요", "prompt": "나는 질문을 듣고 내 생각과 좋아하는 것을 말할 수 있어요.", "lines": ["친구가 내게 무엇을 하고 싶은지 물을 수 있어요.", "나는 질문을 끝까지 들어요.", "하고 싶으면 좋아요라고 말할 수 있어요.", "하기 싫으면 지금은 싫어요라고 말할 수 있어요.", "좋아하는 것을 하나 골라도 돼요.", "내 생각을 말하면 친구가 나를 더 잘 알 수 있어요."], "key_rule": "좋아요, 싫어요, 더 좋아요를 분명히 말해요", "ico": "question_sign", "line_icos": ["friend_pair", "question_sign", "choice_board", "speak_polite", "speak_polite", "friend_pair"]}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "질문을 들어도 남이 고른 대로 따라가요.", "answer": "X", "reasons": ["내 뜻은 중요하지 않으니까", "내 생각을 말할 수 있으니까"], "reason_answer": 1, "explain": "내 생각을 말할 수 있으니까", "clue": "내 생각을 말할 수 있으니까", "ico": "question_sign", "reason_icos": ["speak_polite", "speak_polite"]}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "내 뜻을 나타내는 말", "prompt": "'함께해요'와 '다르게해요' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "함께해요", "right_head": "다르게해요", "rounds": [{"text": "지금은 싫어요", "side": "right", "ico": "speak_polite"}, {"text": "그리기가 좋아요", "side": "left", "ico": "choice_board"}, {"text": "다른 것을 할래요", "side": "right", "ico": "speak_polite"}, {"text": "이 활동을 할래요", "side": "left", "ico": "speak_polite"}], "key_rule": "좋음, 싫음, 선호를 구분해요", "ico": "question_sign", "left_ico": "speak_polite", "right_ico": "speak_polite"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "나는 읽기를 더 좋아해요. 어떻게 말할까요?", "choices": ["아무거나요", "읽기를 더 하고 싶어요"], "answer": 1, "explain": "좋아하는 활동을 분명히 말해요.", "clue": "좋아하는 활동을 분명히 말해요.", "ico": "choice_board", "choice_icos": ["speak_polite", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 활동 선택", "prompt": "나라면 친구가 좋아하는 활동을 물으면?", "choices": ["내가 고른 것을 말해요", "아무 대답도 안 해요", "친구의 답만 따라 해요"], "answer": 0, "explain": "질문을 듣고 내가 고른 활동을 말할 거예요.", "clue": "하늘이가 한 일을 봐요.", "ico": "choice_board", "choice_icos": ["speak_polite", "speak_polite", "friend_pair"]}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "대답하는 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["듣기: 질문을 들어요", "고르기: 내 뜻을 골라요", "말하기: 곧바로 말해요"], "key_rule": "질문 뒤 3초 안에 답을 시작해요", "ico": "question_sign", "step_icos": ["question_sign", "speak_polite", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 세 갈래 대답 찾기", "prompt": "'함께 그릴래요?' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["내 뜻을 말해요", "좋아요 또는 지금은 싫어요", "더 좋은 것을 말해요"], "answer": 1, "explain": "'함께 그릴래요?'일 때는 '좋아요 또는 지금은 싫어요'라고 표현하거나 행동해요.", "clue": "좋아요, 싫어요, 더 좋아요를 분명히 말해요", "ico": "question_sign", "choice_icos": ["speak_polite", "choice_board", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 모둠 의견 쓰기", "prompt": "'그림 그리기' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["좋아요", "더 좋아요"], "answer": 0, "explain": "'그림 그리기'일 때는 '좋아요'라고 표현하거나 행동해요.", "clue": "좋아요, 싫어요, 더 좋아요를 분명히 말해요", "ico": "friend_pair", "choice_icos": ["choice_board", "choice_board"]}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["수업: 모둠 활동 둘 중 하나를 골라 말해요", "쉬는 시간: 친구의 제안에 내 뜻을 답해요", "집: 식사 메뉴를 고르고 까닭을 말해요"], "checks": ["나는 질문을 듣고 답할 수 있어요.", "나는 싫을 때도 분명히 말할 수 있어요.", "나는 좋아하는 활동을 발표할 수 있어요."], "ico": "home_family", "mission_icos": ["friend_pair", "friend_pair", "meal_spoon"]}], "scene": "assets/scenes/D-10-COM.webp", "ico": "question_sign"}, {"id": "D-10-IND", "month": 10, "domain": "자립생활", "title": "급식 뒤까지 척척", "student_goal": "나는 차례를 지키고 식판을 치운 뒤 손과 이를 닦을 수 있어요.", "key_rule": "차례, 식판 정리, 위생을 이어서 해요", "routine": [["시작", "내가 급식 순서를 읽어요."], ["줄서기", "내가 차례대로 줄을 서요."], ["정리", "내가 식판을 제자리에 놓아요."], ["손씻기", "내가 손을 씻어요."], ["양치", "내가 이를 닦아요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "여기봐", "sub": "이야기로 배우기 · 식사 뒤에도 할 일이 있어요", "prompt": "나는 차례를 지키고 식판을 치운 뒤 손과 이를 닦을 수 있어요.", "lines": ["급식실로 갈 때는 차례를 지켜요.", "줄에서는 앞사람을 밀지 않아요.", "자리에 앉아 식사를 해요.", "식사가 끝나면 식판을 정리해요.", "손을 씻고 이를 닦아요.", "공공장소에서도 차례와 위생을 지켜요."], "key_rule": "차례, 식판 정리, 위생을 이어서 해요", "ico": "meal_spoon", "line_icos": ["meal_spoon", "speak_polite", "meal_spoon", "meal_spoon", "glasses_wipe", "wash_hands"]}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "식사를 끝내면 식판을 두고 바로 가요.", "answer": "X", "reasons": ["다 먹었으니까", "정리하고 손과 이를 돌봐야 하니까"], "reason_answer": 1, "explain": "정리하고 손과 이를 돌봐야 하니까", "clue": "정리하고 손과 이를 돌봐야 하니까", "ico": "meal_spoon", "reason_icos": ["speak_polite", "desk_bag"]}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "식사 전후 내가 할 일", "prompt": "'식사할때'와 '식사한뒤' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "식사할때", "right_head": "식사한뒤", "rounds": [{"text": "식판 정리하기", "side": "right", "ico": "tray_clean"}, {"text": "줄에서 차례 지키기", "side": "left", "ico": "speak_polite"}, {"text": "손 씻기", "side": "right", "ico": "wash_hands"}, {"text": "앞사람 밀지 않기", "side": "left", "ico": "speak_polite"}], "key_rule": "식사 전후 순서를 스스로 지켜요", "ico": "meal_spoon", "left_ico": "meal_spoon", "right_ico": "meal_spoon"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "식사를 마친 뒤 먼저 할 일은 무엇일까요?", "choices": ["식판을 그대로 둬요", "식판을 정리대에 놓아요"], "answer": 1, "explain": "식판을 치운 뒤 손과 이를 닦아요.", "clue": "식판을 치운 뒤 손과 이를 닦아요.", "ico": "meal_spoon", "choice_icos": ["meal_spoon", "meal_spoon"]}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 급식 차례", "prompt": "나라면 급식을 먹은 뒤 어떻게 할까요?", "choices": ["식판을 두고 가요", "순서도대로 정리하고 씻어요", "바로 뛰어가요"], "answer": 1, "explain": "식판을 놓고 손을 씻은 뒤 이를 닦을 거예요.", "clue": "둘째와 셋째 문단을 봐요.", "ico": "meal_spoon", "choice_icos": ["meal_spoon", "desk_bag", "leave_seat"]}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "식사 뒤 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["식판 정리: 정리대에 놓아요", "손 씻기: 비누로 씻어요", "양치하기: 이를 닦아요"], "key_rule": "순서도를 보고 실제로 실천해요", "ico": "meal_spoon", "step_icos": ["tray_clean", "wash_hands", "glasses_wipe"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 식사 순서 조각", "prompt": "'급식실에 들어갈 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["식판 정리", "손 씻기와 양치", "줄 서기"], "answer": 2, "explain": "'급식실에 들어갈 때'일 때는 '줄 서기'라고 표현하거나 행동해요.", "clue": "차례, 식판 정리, 위생을 이어서 해요", "ico": "meal_spoon", "choice_icos": ["tray_clean", "wash_hands", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 식후 동선 이어 보기", "prompt": "'정리대' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["손 씻기", "식판 놓기"], "answer": 1, "explain": "'정리대'일 때는 '식판 놓기'라고 표현하거나 행동해요.", "clue": "차례, 식판 정리, 위생을 이어서 해요", "ico": "pingpong_talk", "choice_icos": ["wash_hands", "meal_spoon"]}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["이동과 급식: 줄을 서고 앉아 먹어요", "식사 뒤: 실제 식판을 정리대에 놓아요", "세면대: 손을 씻고 이를 닦아요"], "checks": ["나는 차례를 지킬 수 있어요.", "나는 식판을 치울 수 있어요.", "나는 손과 이를 닦을 수 있어요."], "ico": "home_family", "mission_icos": ["meal_spoon", "meal_spoon", "glasses_wipe"]}], "scene": "assets/scenes/D-10-IND.webp", "ico": "pingpong_talk"}, {"id": "D-11-COM", "month": 11, "domain": "의사소통", "title": "내 뜻을 공손하게", "student_goal": "나는 원치 않는 일을 예의 바르게 거절할 수 있어요.", "key_rule": "원하지 않으면 공손히 거절해요", "routine": [["시작", "내가 오늘 미션을 읽어요."], ["생각", "내가 하고 싶은지 생각해요."], ["고르기", "내가 거절할 말을 골라요."], ["말하기", "내가 부드럽게 거절해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "안심", "sub": "이야기로 배우기 · 거절해도 괜찮아요", "prompt": "나는 원치 않는 일을 예의 바르게 거절할 수 있어요.", "lines": ["누군가 내게 같이 하자고 할 수 있어요.", "나는 하고 싶은지 생각할 수 있어요.", "원하지 않으면 거절해도 괜찮아요.", "나는 지금은 어려워요라고 말해요.", "목소리를 부드럽게 내요.", "상대도 내 말을 들을 수 있어요."], "key_rule": "원하지 않으면 공손히 거절해요", "ico": "polite_refuse", "line_icos": ["speak_polite", "speak_polite", "polite_refuse", "polite_refuse", "speak_polite", "speak_polite"]}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "싫어도 상대가 권하면 꼭 해야 해요.", "answer": "X", "reasons": ["거절하면 안 되니까", "내 뜻을 공손히 말할 수 있으니까"], "reason_answer": 1, "explain": "내 뜻을 공손히 말할 수 있으니까", "clue": "내 뜻을 공손히 말할 수 있으니까", "ico": "polite_refuse", "reason_icos": ["polite_refuse", "speak_polite"]}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "내 뜻에 맞는 대답", "prompt": "'하고싶어요'와 '지금어려워요' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "하고싶어요", "right_head": "지금어려워요", "rounds": [{"text": "다른 책을 볼래요", "side": "right", "ico": "speak_polite"}, {"text": "읽고 싶은 책이에요", "side": "left", "ico": "speak_polite"}, {"text": "지금은 쉬고 싶어요", "side": "right", "ico": "speak_polite"}, {"text": "함께 놀고 싶어요", "side": "left", "ico": "speak_polite"}], "key_rule": "내 뜻을 생각한 뒤 공손하게 말해요", "ico": "polite_refuse", "left_ico": "speak_polite", "right_ico": "polite_refuse"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "피곤한데 더 놀자고 해요. 뭐라고 할까요?", "choices": ["싫어, 가", "고마워요. 지금은 쉴래요"], "answer": 1, "explain": "뜻을 분명히 말하고 어조를 부드럽게 해요.", "clue": "뜻을 분명히 말하고 어조를 부드럽게 해요.", "ico": "choice_board", "choice_icos": ["speak_polite", "thank_heart"]}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 공손한 거절", "prompt": "나라면 원치 않는 놀이를 권하면?", "choices": ["억지로 함께해요", "공손히 내 뜻을 말해요", "소리를 질러요"], "answer": 1, "explain": "고맙다고 말하고 지금은 어렵다고 전할 거예요.", "clue": "하늘이의 거절 말을 봐요.", "ico": "polite_refuse", "choice_icos": ["speak_polite", "speak_polite", "speak_polite"]}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "공손히 거절하기", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["뜻 살피기: 원하는지 봐요", "말 고르기: 공손히 말해요", "전달하기: 차분히 말해요"], "key_rule": "고마워요. 지금은 어려워요", "ico": "polite_refuse", "step_icos": ["speak_polite", "speak_polite", "calm_breathe"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 거절 말 온도계", "prompt": "'쉬고 싶을 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["다른 책을 볼래요", "좋아요", "지금은 쉴래요"], "answer": 2, "explain": "'쉬고 싶을 때'일 때는 '지금은 쉴래요'라고 표현하거나 행동해요.", "clue": "원하지 않으면 공손히 거절해요", "ico": "polite_refuse", "choice_icos": ["speak_polite", "choice_board", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 거절 문장 다듬기", "prompt": "'더 놀자고 할 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["이 책을 볼래요", "고마워요. 지금은 쉴래요"], "answer": 1, "explain": "'더 놀자고 할 때'일 때는 '고마워요. 지금은 쉴래요'라고 표현하거나 행동해요.", "clue": "원하지 않으면 공손히 거절해요", "ico": "polite_refuse", "choice_icos": ["speak_polite", "thank_heart"]}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["쉬는 시간: 원치 않는 놀이 제안에 답해요", "도서관: 다른 책 제안에 내 뜻을 말해요", "집: 원치 않는 놀이를 공손히 거절해요"], "checks": ["나는 거절이 필요한 때를 알 수 있어요.", "나는 공손한 말을 고를 수 있어요.", "나는 부드럽게 거절할 수 있어요."], "ico": "home_family", "mission_icos": ["speak_polite", "read_book", "polite_refuse"]}], "scene": "assets/scenes/D-11-COM.webp", "ico": "polite_refuse"}, {"id": "D-11-IND", "month": 11, "domain": "자립생활", "title": "멈추고 도움 신호", "student_goal": "나는 위험을 보면 멈추고 선생님께 도움을 청할 수 있어요.", "key_rule": "위험을 보면 멈추고 도움을 청해요", "routine": [["시작", "내가 안전 그림을 읽어요."], ["살피기", "내가 위험한 곳을 살펴요."], ["멈추기", "내가 위험하면 멈춰요."], ["요청", "내가 선생님께 도움을 청해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "깜짝놀람", "sub": "이야기로 배우기 · 위험을 보면 멈춰요", "prompt": "나는 위험을 보면 멈추고 선생님께 도움을 청할 수 있어요.", "lines": ["학교에는 여러 시설과 도구가 있어요.", "안내 그림을 보면 안전한 쓰임을 알 수 있어요.", "바닥이 미끄러우면 가까이 가지 않아요.", "위험하다고 느끼면 먼저 멈춰요.", "혼자 해결하기 어려우면 선생님께 말해요.", "말이 막히면 비상 카드를 보여 줄 수 있어요."], "key_rule": "위험을 보면 멈추고 도움을 청해요", "ico": "danger_stop", "line_icos": ["speak_polite", "teacher_guide", "look_away", "danger_stop", "teacher_guide", "danger_stop"]}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "위험한 물건은 혼자 바로 만져서 치워요.", "answer": "X", "reasons": ["빨리 치워야 하니까", "멈추고 교사에게 알려야 하니까"], "reason_answer": 1, "explain": "멈추고 교사에게 알려야 하니까", "clue": "멈추고 교사에게 알려야 하니까", "ico": "danger_stop", "reason_icos": ["speak_polite", "speak_polite"]}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "안전한 사용과 멈춤", "prompt": "'안전하게'와 '도움청하기' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "안전하게", "right_head": "도움청하기", "rounds": [{"text": "날카로운 물건 발견", "side": "right", "ico": "speak_polite"}, {"text": "가위 손잡이 잡기", "side": "left", "ico": "speak_polite"}, {"text": "바닥에 물이 보임", "side": "right", "ico": "look_away"}, {"text": "복도에서 걷기", "side": "left", "ico": "hallway_walk"}], "key_rule": "위험을 보면 거리를 두고 알려요", "ico": "help_card", "left_ico": "speak_polite", "right_ico": "help_card"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "복도 바닥이 젖었어요. 어떻게 할까요?", "choices": ["뛰어서 지나가요", "멈추고 교사에게 말해요"], "answer": 1, "explain": "미끄러운 곳을 피하고 도움을 요청해요.", "clue": "미끄러운 곳을 피하고 도움을 요청해요.", "ico": "look_away", "choice_icos": ["leave_seat", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 안전한 멈춤", "prompt": "나라면 젖은 바닥을 보면?", "choices": ["멈추고 교사에게 알려요", "빨리 뛰어가요", "손으로 만져 봐요"], "answer": 0, "explain": "멈춰 물러나고 교사에게 알릴 거예요.", "clue": "둘째와 셋째 문단을 봐요.", "ico": "look_away", "choice_icos": ["speak_polite", "leave_seat", "speak_polite"]}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "위험할 때 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["멈추기: 손발을 멈춰요", "떨어지기: 한 걸음 물러나요", "알리기: 교사에게 말해요"], "key_rule": "위험을 보면 10초 안에 도움을 청해요", "ico": "danger_stop", "step_icos": ["speak_polite", "speak_polite", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 위험 표지 찾기", "prompt": "'가위를 쓸 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["멈춰요", "교사에게 알려요", "손잡이를 잡아요"], "answer": 2, "explain": "'가위를 쓸 때'일 때는 '손잡이를 잡아요'라고 표현하거나 행동해요.", "clue": "위험을 보면 멈추고 도움을 청해요", "ico": "danger_stop", "choice_icos": ["speak_polite", "speak_polite", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 안전 행동 고르기", "prompt": "'가위' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["손잡이 잡기", "멈추고 알리기"], "answer": 0, "explain": "'가위'일 때는 '손잡이 잡기'라고 표현하거나 행동해요.", "clue": "위험을 보면 멈추고 도움을 청해요", "ico": "danger_stop", "choice_icos": ["speak_polite", "speak_polite"]}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["교실: 가위 손잡이를 잡고 안전하게 써요", "복도: 젖은 바닥 안내를 보고 멈춰요", "이동: 위험 표지를 보면 교사에게 말해요"], "checks": ["나는 도구를 안전하게 쓸 수 있어요.", "나는 위험하면 멈출 수 있어요.", "나는 교사에게 도움을 청할 수 있어요."], "ico": "home_family", "mission_icos": ["speak_polite", "look_away", "hallway_walk"]}], "scene": "assets/scenes/D-11-IND.webp", "ico": "danger_stop"}, {"id": "D-12-COM", "month": 12, "domain": "의사소통", "title": "새 교실 질문 탐험", "student_goal": "나는 나를 소개하고 궁금한 것을 물을 수 있어요.", "key_rule": "새 환경을 살피고 직접 질문해요", "routine": [["시작", "내가 안내 자료를 읽어요."], ["살피기", "내가 새 교실을 살펴요."], ["소개", "내가 나를 소개해요."], ["질문", "내가 궁금한 것을 물어요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 새 학교에서 물어요", "prompt": "나는 나를 소개하고 궁금한 것을 물을 수 있어요.", "lines": ["새 학교에는 처음 보는 교실이 있어요.", "모르는 곳이 있으면 궁금할 수 있어요.", "나는 먼저 인사하고 나를 소개해요.", "좋아하는 활동을 짧게 말해도 돼요.", "궁금한 곳은 어디에 있는지 물어요.", "질문 카드를 보며 말할 수도 있어요."], "key_rule": "새 환경을 살피고 직접 질문해요", "ico": "question_sign", "line_icos": ["school_map", "speak_polite", "speak_polite", "speak_polite", "question_sign", "question_sign"]}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "새로운 곳이 궁금해도 묻지 않아요.", "answer": "X", "reasons": ["혼자 알아야 하니까", "질문하면 알 수 있으니까"], "reason_answer": 1, "explain": "질문하면 알 수 있으니까", "clue": "질문하면 알 수 있으니까", "ico": "question_sign", "reason_icos": ["speak_polite", "question_sign"]}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "새 학교에서 알아볼 곳", "prompt": "'장소'와 '물어볼말' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "장소", "right_head": "물어볼말", "rounds": [{"text": "이 교실은 어디인가요?", "side": "right", "ico": "speak_polite"}, {"text": "교실 표지", "side": "left", "ico": "speak_polite"}, {"text": "급식실은 어디인가요?", "side": "right", "ico": "meal_spoon"}, {"text": "급식실 위치", "side": "left", "ico": "meal_spoon"}], "key_rule": "안내 자료를 보고 궁금한 곳을 정해요", "ico": "question_sign", "left_ico": "speak_polite", "right_ico": "question_sign"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "다음 수업 교실이 궁금해요. 어떻게 할까요?", "choices": ["말없이 따라가요", "다음 교실은 어디인가요?"], "answer": 1, "explain": "궁금한 장소를 구체적으로 물어요.", "clue": "궁금한 장소를 구체적으로 물어요.", "ico": "choice_board", "choice_icos": ["speak_polite", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 새 학교 질문", "prompt": "나라면 새 교실이 궁금할 때는?", "choices": ["소개하고 위치를 물어요", "그냥 돌아가요", "아무 교실이나 들어가요"], "answer": 0, "explain": "먼저 인사와 소개를 하고 위치를 물을 거예요.", "clue": "하늘이의 말 순서를 봐요.", "ico": "question_sign", "choice_icos": ["question_sign", "speak_polite", "speak_polite"]}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "소개하고 묻기", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["인사하기: 안녕하세요", "소개하기: 나를 알려요", "질문하기: 궁금한 점 물어요"], "key_rule": "소개한 뒤 질문을 하나 이상 해요", "ico": "question_sign", "step_icos": ["speak_polite", "speak_polite", "question_sign"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 궁금한 곳 질문 릴레이", "prompt": "'교실 표지를 몰라요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["급식실은 어디인가요?", "다음 수업은 무엇인가요?", "이 교실은 어디인가요?"], "answer": 2, "explain": "'교실 표지를 몰라요'일 때는 '이 교실은 어디인가요?'라고 표현하거나 행동해요.", "clue": "새 환경을 살피고 직접 질문해요", "ico": "question_sign", "choice_icos": ["meal_spoon", "teacher_guide", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 소개 뒤 한 가지 묻기", "prompt": "'좋아하는 활동' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["누구에게 물으면 되나요?", "교실은 어디인가요?"], "answer": 1, "explain": "'좋아하는 활동'일 때는 '교실은 어디인가요?'라고 표현하거나 행동해요.", "clue": "새 환경을 살피고 직접 질문해요", "ico": "question_sign", "choice_icos": ["speak_polite", "speak_polite"]}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["수업: 안내 자료에서 궁금한 교실을 찾아요", "방문: 안내자에게 나를 소개해요", "방문: 궁금한 곳을 하나 이상 물어요"], "checks": ["나는 안내 자료를 살필 수 있어요.", "나는 나를 소개할 수 있어요.", "나는 궁금한 점을 물을 수 있어요."], "ico": "home_family", "mission_icos": ["teacher_guide", "teacher_guide", "question_sign"]}], "scene": "assets/scenes/D-12-COM.webp", "ico": "question_sign"}, {"id": "D-12-IND", "month": 12, "domain": "자립생활", "title": "다음 교실 길잡이", "student_goal": "나는 시간표를 보고 교실을 찾아 수업을 준비할 수 있어요.", "key_rule": "시간표와 안내도를 보고 이동해요", "routine": [["시작", "내가 시간표를 읽어요."], ["찾기", "내가 다음 교실을 찾아요."], ["준비", "내가 수업 물건을 챙겨요."], ["이동", "내가 길을 따라 이동해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 다음 교실로 가요", "prompt": "나는 시간표를 보고 교실을 찾아 수업을 준비할 수 있어요.", "lines": ["새 학교에는 여러 교실이 있어요.", "시간표를 보면 다음 수업을 알 수 있어요.", "지도에서 다음 교실의 위치를 찾아요.", "이동할 때는 복도에서 천천히 걸어요.", "교실에 도착하면 수업 물건을 꺼내요.", "길이 헷갈리면 안내 표지를 다시 봐요."], "key_rule": "시간표와 안내도를 보고 이동해요", "ico": "schedule_swap", "line_icos": ["school_map", "schedule_swap", "school_map", "hallway_walk", "teacher_guide", "question_sign"]}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "다음 수업 장소를 모르더라도 바로 뛰어가요.", "answer": "X", "reasons": ["늦으면 안 되니까", "시간표와 표지를 확인해야 하니까"], "reason_answer": 1, "explain": "시간표와 표지를 확인해야 하니까", "clue": "시간표와 표지를 확인해야 하니까", "ico": "leave_seat", "reason_icos": ["speak_polite", "schedule_swap"]}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "이동 전에 볼 것", "prompt": "'시간표'와 '안내도' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "시간표", "right_head": "안내도", "rounds": [{"text": "지금 위치", "side": "right", "ico": "speak_polite"}, {"text": "다음 수업", "side": "left", "ico": "teacher_guide"}, {"text": "다음 교실", "side": "right", "ico": "speak_polite"}, {"text": "시작할 때", "side": "left", "ico": "speak_polite"}], "key_rule": "시간표와 안내도로 길을 정해요", "ico": "schedule_swap", "left_ico": "schedule_swap", "right_ico": "teacher_guide"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "다음 교실이 낯설어요. 먼저 무엇을 볼까요?", "choices": ["친구만 따라가요", "시간표와 안내도를 봐요"], "answer": 1, "explain": "다음 수업과 교실 위치를 확인해요.", "clue": "다음 수업과 교실 위치를 확인해요.", "ico": "choice_board", "choice_icos": ["friend_pair", "schedule_swap"]}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 새 교실 이동", "prompt": "나라면 새 교실로 갈 때는?", "choices": ["시간표와 지도를 봐요", "무작정 뛰어가요", "친구만 따라가요"], "answer": 0, "explain": "시간표와 지도를 보고 표지를 따라갈 거예요.", "clue": "둘째 문단을 봐요.", "ico": "hallway_walk", "choice_icos": ["schedule_swap", "leave_seat", "friend_pair"]}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "새 교실로 이동", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["확인하기: 시간표를 봐요", "길 찾기: 표지를 찾아요", "준비하기: 물건을 꺼내요"], "key_rule": "스스로 이동해 수업을 준비해요", "ico": "hallway_walk", "step_icos": ["schedule_swap", "speak_polite", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 시간표 길 잇기", "prompt": "'다음 수업이 궁금해요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["표지 확인", "시간표", "안내도"], "answer": 1, "explain": "'다음 수업이 궁금해요'일 때는 '시간표'라고 표현하거나 행동해요.", "clue": "시간표와 안내도를 보고 이동해요", "ico": "schedule_swap", "choice_icos": ["speak_polite", "schedule_swap", "teacher_guide"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 이동 순서 짜기", "prompt": "'시간표' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["다음 교실", "다음 수업"], "answer": 1, "explain": "'시간표'일 때는 '다음 수업'라고 표현하거나 행동해요.", "clue": "시간표와 안내도를 보고 이동해요", "ico": "schedule_swap", "choice_icos": ["speak_polite", "teacher_guide"]}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["교실: 시간표를 보고 다음 수업을 찾아요", "복도: 표지를 따라 해당 교실로 걸어요", "새 교실: 물건을 꺼내 자리에 앉아요"], "checks": ["나는 다음 수업을 찾을 수 있어요.", "나는 안내도를 보고 이동할 수 있어요.", "나는 교실에서 준비할 수 있어요."], "ico": "home_family", "mission_icos": ["schedule_swap", "hallway_walk", "school_map"]}], "scene": "assets/scenes/D-12-IND.webp", "ico": "schedule_swap"}, {"id": "D-01-COM", "month": 1, "domain": "의사소통", "title": "어디서든 내 말로", "student_goal": "나는 집과 학교에서 묻고 답하고 부탁할 수 있어요.", "key_rule": "묻고, 답하고, 거절하고, 요구해요", "routine": [["시작", "내가 오늘 상황을 읽어요."], ["생각", "내가 할 말을 생각해요."], ["표현", "내가 묻거나 답하거나 부탁해요."], ["거절", "싫을 때는 정중히 말해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "소중함", "sub": "이야기로 배우기 · 여러 곳에서 내 말을 써요", "prompt": "나는 집과 학교에서 묻고 답하고 부탁할 수 있어요.", "lines": ["집에서도 학교에서도 말할 일이 있어요.", "필요한 것이 있으면 부탁할 수 있어요.", "누가 물으면 내 생각을 대답해요.", "원하지 않으면 정중히 거절해요.", "모르면 질문할 수 있어요.", "새 학교에서도 같은 말을 쓸 수 있어요."], "key_rule": "묻고, 답하고, 거절하고, 요구해요", "ico": "polite_refuse", "line_icos": ["home_family", "speak_polite", "speak_polite", "polite_refuse", "question_sign", "school_map"]}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "장소가 바뀌면 내가 할 말을 기다려야 해요.", "answer": "X", "reasons": ["새 장소에서는 말하기 어려우니까", "어디서나 내 뜻을 말할 수 있으니까"], "reason_answer": 1, "explain": "어디서나 내 뜻을 말할 수 있으니까", "clue": "어디서나 내 뜻을 말할 수 있으니까", "ico": "schedule_swap", "reason_icos": ["speak_polite", "speak_polite"]}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "상황에 맞는 내 말", "prompt": "'알아볼때'와 '뜻전할때' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "알아볼때", "right_head": "뜻전할때", "rounds": [{"text": "필요한 도구 부탁", "side": "right", "ico": "speak_polite"}, {"text": "교실 위치 묻기", "side": "left", "ico": "speak_polite"}, {"text": "제안에 답하기", "side": "right", "ico": "speak_polite"}, {"text": "다음 일과 묻기", "side": "left", "ico": "speak_polite"}], "key_rule": "상황을 보고 내 말을 스스로 골라요", "ico": "polite_refuse", "left_ico": "speak_polite", "right_ico": "speak_polite"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "친구 제안이 싫어요. 어떤 말을 할까요?", "choices": ["그냥 따라가요", "고마워요. 지금은 쉴래요"], "answer": 1, "explain": "원하지 않으면 정중히 거절해요.", "clue": "원하지 않으면 정중히 거절해요.", "ico": "choice_board", "choice_icos": ["speak_polite", "thank_heart"]}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 여러 가지 말", "prompt": "나라면 필요한 풀이 없을 때는?", "choices": ["풀을 빌려 달라고 해요", "아무 말 없이 기다려요", "수업을 그만둬요"], "answer": 0, "explain": "필요한 물건을 먼저 부탁할 거예요.", "clue": "첫째 문단을 봐요.", "ico": "polite_refuse", "choice_icos": ["speak_polite", "speak_polite", "teacher_guide"]}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "내 말 점검하기", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["상황 보기: 무슨 일인지 봐요", "뜻 고르기: 내 뜻을 골라요", "먼저 말하기: 스스로 말해요"], "key_rule": "질문, 거절, 요구를 먼저 해요", "ico": "polite_refuse", "step_icos": ["speak_polite", "speak_polite", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 네 가지 말 신호등", "prompt": "'도구가 필요해요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["거절", "요구", "질문"], "answer": 1, "explain": "'도구가 필요해요'일 때는 '요구'라고 표현하거나 행동해요.", "clue": "묻고, 답하고, 거절하고, 요구해요", "ico": "polite_refuse", "choice_icos": ["polite_refuse", "speak_polite", "question_sign"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 말 네 칸 채우기", "prompt": "'도구가 필요할 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["지금은 어려워요", "도구를 빌려 주세요"], "answer": 1, "explain": "'도구가 필요할 때'일 때는 '도구를 빌려 주세요'라고 표현하거나 행동해요.", "clue": "묻고, 답하고, 거절하고, 요구해요", "ico": "polite_refuse", "choice_icos": ["polite_refuse", "speak_polite"]}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["수업: 도구를 부탁하고 모르는 것을 물어요", "쉬는 시간: 제안에 답하거나 거절해요", "집과 마을: 필요한 말과 질문을 먼저 해요"], "checks": ["나는 필요한 것을 부탁할 수 있어요.", "나는 질문과 대답을 할 수 있어요.", "나는 공손히 거절할 수 있어요."], "ico": "home_family", "mission_icos": ["question_sign", "polite_refuse", "question_sign"]}], "scene": "assets/scenes/D-01-COM.webp", "ico": "polite_refuse"}, {"id": "D-01-IND", "month": 1, "domain": "자립생활", "title": "새 하루 혼자 챙기기", "student_goal": "나는 이동, 식사, 안전 일을 스스로 챙길 수 있어요.", "key_rule": "일과, 이동, 식사, 위생을 스스로 해요", "routine": [["시작", "내가 오늘 일과를 읽어요."], ["준비", "내가 필요한 물건을 챙겨요."], ["이동", "내가 다음 장소로 이동해요."], ["관리", "내가 식사 뒤 자리를 정리해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "따봉", "sub": "이야기로 배우기 · 새 일과도 해 볼 수 있어요", "prompt": "나는 이동, 식사, 안전 일을 스스로 챙길 수 있어요.", "lines": ["하루에는 여러 할 일이 있어요.", "나는 일과표에서 다음 일을 찾아요.", "필요한 물건을 챙겨 이동해요.", "식사 뒤에는 내 자리와 몸을 돌봐요.", "위험한 곳에서는 멈추고 도움을 청해요.", "새 학교에서도 같은 순서를 쓸 수 있어요."], "key_rule": "일과, 이동, 식사, 위생을 스스로 해요", "ico": "meal_spoon", "line_icos": ["speak_polite", "speak_polite", "hallway_walk", "meal_spoon", "danger_stop", "school_map"]}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "새로운 일과에서는 누가 시킬 때까지 기다려요.", "answer": "X", "reasons": ["혼자 하면 틀릴 수 있으니까", "점검표를 보고 스스로 할 수 있으니까"], "reason_answer": 1, "explain": "점검표를 보고 스스로 할 수 있으니까", "clue": "점검표를 보고 스스로 할 수 있으니까", "ico": "meal_spoon", "reason_icos": ["speak_polite", "checklist_star"]}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "하루의 두 가지 점검", "prompt": "'이동전'과 '식사뒤' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "이동전", "right_head": "식사뒤", "rounds": [{"text": "식판 정리", "side": "right", "ico": "tray_clean"}, {"text": "다음 일과 확인", "side": "left", "ico": "speak_polite"}, {"text": "손 씻기", "side": "right", "ico": "wash_hands"}, {"text": "필요한 물건 챙김", "side": "left", "ico": "speak_polite"}], "key_rule": "각 일과를 스스로 확인하고 실천해요", "ico": "money_wallet", "left_ico": "money_wallet", "right_ico": "meal_spoon"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "다음 교실로 갈 때 먼저 무엇을 할까요?", "choices": ["급하게 뛰어요", "시간표와 준비물을 봐요"], "answer": 1, "explain": "일과를 확인하고 안전하게 이동해요.", "clue": "일과를 확인하고 안전하게 이동해요.", "ico": "choice_board", "choice_icos": ["leave_seat", "schedule_swap"]}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 혼자 챙긴 하루", "prompt": "나라면 젖은 바닥 표지를 보면?", "choices": ["멈추고 안전한 길로 가요", "그 위로 뛰어가요", "표지를 치워요"], "answer": 0, "explain": "멈추고 안전한 길을 찾아갈 거예요.", "clue": "둘째 문단을 봐요.", "ico": "look_away", "choice_icos": ["speak_polite", "leave_seat", "speak_polite"]}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "하루 자기 점검", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["일과 보기: 다음 일을 봐요", "스스로 하기: 안전하게 해요", "표시하기: 점검표에 써요"], "key_rule": "촉구 없이 시작하고 실제 수행만 표시해요", "ico": "meal_spoon", "step_icos": ["speak_polite", "speak_polite", "checklist_star"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 하루 순서 연결판", "prompt": "'등교 뒤' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["안전하게 걷기", "식판과 위생 챙기기", "다음 일과 확인"], "answer": 2, "explain": "'등교 뒤'일 때는 '다음 일과 확인'라고 표현하거나 행동해요.", "clue": "일과, 이동, 식사, 위생을 스스로 해요", "ico": "meal_spoon", "choice_icos": ["speak_polite", "meal_spoon", "speak_polite"]}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 새 하루 점검표 꾸리기", "prompt": "'등교' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["수업 물건 챙기기", "안전하게 걷기"], "answer": 0, "explain": "'등교'일 때는 '수업 물건 챙기기'라고 표현하거나 행동해요.", "clue": "일과, 이동, 식사, 위생을 스스로 해요", "ico": "checklist_star", "choice_icos": ["teacher_guide", "speak_polite"]}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교와 수업: 일과를 보고 물건을 챙겨요", "이동: 다음 교실로 안전하게 걸어가요", "급식 뒤: 식판을 치우고 손과 이를 닦아요"], "checks": ["나는 일과를 보고 준비할 수 있어요.", "나는 안전하게 이동할 수 있어요.", "나는 식사 뒤 몸을 돌볼 수 있어요."], "ico": "home_family", "mission_icos": ["teacher_guide", "hallway_walk", "glasses_wipe"]}], "scene": "assets/scenes/D-01-IND.webp", "ico": "meal_spoon"}]}</script>
 <script>
 (() => {
   "use strict";
@@ -1161,12 +1293,37 @@ button:focus-visible {
 
   // Active play session
   let session = null; // { title, unit, queue: [...games], idx, streak, firstTryHits }
-  let currentSpokenText = "";
+  let currentSpokenParts = [];
+  let activeAudio = null;
+  let speakSeqToken = 0;
 
   const el = (id) => document.getElementById(id);
 
   function poseSrc(poseName) {
     return DATA.poses[poseName] || DATA.poses["안녕"] || "";
+  }
+
+  function tokenSvg(tokId) {
+    return (DATA.tokens && DATA.tokens[tokId]) || (DATA.tokens && DATA.tokens["speak_polite"]) || "";
+  }
+
+  function makeMiniSpeakBtn(text) {
+    const span = document.createElement("span");
+    span.className = "mini-tts-btn";
+    span.setAttribute("role", "button");
+    span.setAttribute("tabindex", "0");
+    span.setAttribute("aria-label", "선택지 소리 듣기");
+    span.textContent = "🔊";
+    const handler = (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      speak(text, true);
+    };
+    span.addEventListener("click", handler);
+    span.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") handler(e);
+    });
+    return span;
   }
 
   function loadState() {
@@ -1229,23 +1386,106 @@ button:focus-visible {
     }
   }
 
-  function speak(text, force = false) {
-    currentSpokenText = text || "";
-    if (!text) return;
+  function normTtsText(s) {
+    return String(s || "")
+      .replace(/[⭕❌★☆●▲⚡💡🔊🔇🔁🏠🎬🎮📥🔄⬜✅🏆🔥]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  // Pure-JS UTF-8 SHA-1 (first 12 hex chars) -> works on https://, http://, and file://
+  function sha1_12(str) {
+    const bytes = new TextEncoder().encode(str);
+    const ml = bytes.length * 8;
+    const words = [];
+    for (let i = 0; i < bytes.length; i++) {
+      words[i >> 2] |= bytes[i] << (24 - (i % 4) * 8);
+    }
+    words[ml >> 5] |= 0x80 << (24 - (ml % 32));
+    words[(((ml + 64) >> 9) << 4) + 15] = ml;
+
+    let h0 = 0x67452301, h1 = 0xefcdab89, h2 = 0x98badcfe, h3 = 0x10325476, h4 = 0xc3d2e1f0;
+    const w = new Int32Array(80);
+    const rol = (n, c) => (n << c) | (n >>> (32 - c));
+
+    for (let i = 0; i < words.length; i += 16) {
+      for (let j = 0; j < 16; j++) w[j] = words[i + j] | 0;
+      for (let j = 16; j < 80; j++) w[j] = rol(w[j - 3] ^ w[j - 8] ^ w[j - 14] ^ w[j - 16], 1);
+      let a = h0, b = h1, c = h2, d = h3, e = h4;
+      for (let j = 0; j < 80; j++) {
+        const f = j < 20 ? (b & c) | (~b & d) : j < 40 ? b ^ c ^ d : j < 60 ? (b & c) | (b & d) | (c & d) : b ^ c ^ d;
+        const k = j < 20 ? 0x5a827999 : j < 40 ? 0x6ed9eba1 : j < 60 ? 0x8f1bbcdc : 0xca62c1d6;
+        const t = (rol(a, 5) + f + e + k + w[j]) | 0;
+        e = d; d = c; c = rol(b, 30); b = a; a = t;
+      }
+      h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0; h4 = (h4 + e) | 0;
+    }
+    const hex = (n) => (n >>> 0).toString(16).padStart(8, "0");
+    return (hex(h0) + hex(h1)).slice(0, 12);
+  }
+
+  function stopSpeaking() {
+    speakSeqToken += 1;
+    if (activeAudio) {
+      try {
+        activeAudio.pause();
+        activeAudio.src = "";
+      } catch (_) {}
+      activeAudio = null;
+    }
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    const box = el("promptBox");
+    if (box) box.classList.remove("speaking-glow");
+  }
+
+  function speak(partsInput, force = false) {
+    const rawList = Array.isArray(partsInput) ? partsInput : [partsInput];
+    const parts = rawList.map(normTtsText).filter(Boolean);
+    if (parts.length) currentSpokenParts = parts;
+    if (!parts.length) return;
     if (!autoVoice && !force) return;
-    if (!("speechSynthesis" in window)) return;
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text.replace(/[⭕❌★●▲⚡💡🔊]/g, " "));
-      u.lang = "ko-KR";
-      u.rate = 0.94;
-      u.pitch = 1.04;
-      const box = el("promptBox");
-      u.onstart = () => box && box.classList.add("speaking-glow");
-      u.onend = () => box && box.classList.remove("speaking-glow");
-      u.onerror = () => box && box.classList.remove("speaking-glow");
-      window.speechSynthesis.speak(u);
-    } catch (_) {}
+
+    stopSpeaking();
+    const myToken = speakSeqToken;
+    const ttsBase = DATA.tts_base || "assets/tts/";
+    const box = el("promptBox");
+    if (box) box.classList.add("speaking-glow");
+
+    let idx = 0;
+    function playNext() {
+      if (myToken !== speakSeqToken) return;
+      if (idx >= parts.length) {
+        if (box) box.classList.remove("speaking-glow");
+        activeAudio = null;
+        return;
+      }
+      const seg = parts[idx++];
+      const hash = sha1_12(seg);
+      const audio = new Audio(`${ttsBase}${hash}.mp3`);
+      activeAudio = audio;
+      audio.onended = () => playNext();
+      audio.onerror = () => {
+        // Fallback only if offline MP3 missing
+        if ("speechSynthesis" in window && myToken === speakSeqToken) {
+          try {
+            const u = new SpeechSynthesisUtterance(seg);
+            u.lang = "ko-KR";
+            u.rate = 1.1;
+            u.onend = () => playNext();
+            u.onerror = () => playNext();
+            window.speechSynthesis.speak(u);
+            return;
+          } catch (_) {}
+        }
+        playNext();
+      };
+      audio.play().catch(() => {
+        if (box) box.classList.remove("speaking-glow");
+      });
+    }
+    playNext();
   }
 
   function updateScoreboard() {
@@ -1293,6 +1533,9 @@ button:focus-visible {
 
       card.innerHTML = `
         <div>
+          <div class="cart-scene-wrap">
+            <img class="cart-scene-img" loading="lazy" src="${escapeHtml(unit.scene || "")}" alt="${escapeHtml(unit.title)} 3D 학습 장면">
+          </div>
           <div class="cart-top">
             <span class="dom-tag">${dom === "의사소통" ? "💬 의사소통" : "🌱 자립생활"} · ${unit.month}월</span>
             <span class="cart-stars" aria-label="별 ${earned}개">${starsHtml}</span>
@@ -1408,6 +1651,7 @@ button:focus-visible {
     el("gameHostImg").src = poseSrc(game.pose || "여기봐");
     el("promptSub").textContent = game.sub || session.unit.title;
     el("promptMain").textContent = game.prompt || "";
+    el("gamePromptPic").innerHTML = tokenSvg(game.ico || session.unit.ico);
     el("feedbackArea").replaceChildren();
     el("gameBody").replaceChildren();
 
@@ -1426,7 +1670,7 @@ button:focus-visible {
     (builders[game.kind] || buildStoryCue)(game);
   }
 
-  function showFeedback(isGood, message, poseName, onNextLabel, onNext) {
+  function showFeedback(isGood, message, poseName, onNextLabel, onNext, spokenParts) {
     const area = el("feedbackArea");
     area.replaceChildren();
     el("gameHostImg").src = poseSrc(poseName || (isGood ? "따봉" : "안심"));
@@ -1450,7 +1694,7 @@ button:focus-visible {
       card.appendChild(btn);
     }
     area.appendChild(card);
-    speak(message);
+    speak(spokenParts || message);
   }
 
   function completeGame(game) {
@@ -1469,19 +1713,28 @@ button:focus-visible {
     const body = el("gameBody");
     let lineIdx = 0;
     const lines = game.lines && game.lines.length ? game.lines : [session.unit.student_goal];
+    const lineIcons = game.line_icos || [];
 
     function drawLine() {
       body.replaceChildren();
       const card = document.createElement("div");
       card.className = "story-card";
+      const curTok = lineIcons[lineIdx] || game.ico || session.unit.ico;
       card.innerHTML = `
-        <span class="story-step-badge">이야기 카드 ${lineIdx + 1} / ${lines.length}</span>
+        <span class="story-step-badge">이야기 그림 카드 ${lineIdx + 1} / ${lines.length}</span>
+        <div class="story-visual-row">
+          <img class="story-scene-img" src="${escapeHtml(session.unit.scene || "")}" alt="${escapeHtml(session.unit.title)} 3D 장면">
+          <div class="story-token-box">
+            ${tokenSvg(curTok)}
+            <span style="font-size:14px;color:#475569;font-weight:800;">핵심 행동 그림</span>
+          </div>
+        </div>
         <p class="story-sentence">${escapeHtml(lines[lineIdx])}</p>
         <div class="key-rule-banner">⭐ 핵심 약속: ${escapeHtml(game.key_rule || session.unit.key_rule)}</div>
         <div class="story-nav">
           ${lineIdx > 0 ? '<button type="button" class="pill-btn" id="prevStoryBtn">◀ 이전</button>' : ""}
           <button type="button" class="pill-btn" id="listenStoryBtn">🔊 이 문장 듣기</button>
-          <button type="button" class="next-action-btn" id="nextStoryBtn">${lineIdx < lines.length - 1 ? "다음 문장 ▶" : "기억 완료 ▶"}</button>
+          <button type="button" class="next-action-btn" id="nextStoryBtn">${lineIdx < lines.length - 1 ? "다음 그림 ▶" : "기억 완료 ▶"}</button>
         </div>
       `;
       body.appendChild(card);
@@ -1507,6 +1760,14 @@ button:focus-visible {
   /* 2. PIXEL ARCADE O/X (+ OPTIONAL WHY BONUS) */
   function buildOxQuiz(game) {
     const body = el("gameBody");
+    const sceneBanner = document.createElement("div");
+    sceneBanner.style.cssText = "display:flex;align-items:center;justify-content:center;gap:14px;background:rgba(255,255,255,0.1);border:3px solid rgba(31,209,209,0.45);border-radius:18px;padding:10px;";
+    sceneBanner.innerHTML = `
+      <img src="${escapeHtml(session.unit.scene || "")}" alt="" style="width:176px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:3px solid #fff;">
+      <div style="width:78px;height:78px;flex-shrink:0;">${tokenSvg(game.ico || session.unit.ico)}</div>
+    `;
+    body.appendChild(sceneBanner);
+
     const grid = document.createElement("div");
     grid.className = "ox-grid";
     grid.innerHTML = `
@@ -1514,7 +1775,7 @@ button:focus-visible {
       <button type="button" class="ox-btn btn-x" data-val="X">❌<span class="sub">아니에요 (거짓)</span></button>
     `;
     body.appendChild(grid);
-    setTimeout(() => speak(`${game.prompt} 맞으면 동그라미, 아니면 엑스를 눌러 보세요.`), 250);
+    setTimeout(() => speak([game.prompt, "맞으면 동그라미, 아니면 엑스를 눌러 보세요."]), 250);
 
     grid.querySelectorAll("button").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1525,13 +1786,14 @@ button:focus-visible {
             showReasonStep(game);
           } else {
             completeGame(game);
-            showFeedback(true, `정답이에요. ${game.explain || ""}`, "따봉", "다음 게임 ▶", advanceGame);
+            showFeedback(true, `정답이에요. ${game.explain || ""}`, "따봉", "다음 게임 ▶", advanceGame, ["정답이에요.", game.explain]);
           }
         } else {
           game._hadMistake = true;
           session.streak = 0;
           renderFuse();
-          showFeedback(false, `잠깐 힌트! ${game.clue || game.explain || "핵심 약속을 떠올리며 반대쪽 버튼을 눌러 봐요."}`, "안심");
+          const hintLine = game.clue || game.explain || "핵심 약속을 떠올리며 반대쪽 버튼을 눌러 봐요.";
+          showFeedback(false, `잠깐 힌트! ${hintLine}`, "안심", null, null, ["잠깐 힌트!", hintLine]);
         }
       });
     });
@@ -1545,27 +1807,29 @@ button:focus-visible {
     el("promptMain").textContent = "맞았어요! 왜 그럴까요?";
     const list = document.createElement("div");
     list.className = "choice-list";
+    const rIcons = game.reason_icos || [];
     game.reasons.forEach((rText, idx) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "choice-btn";
-      b.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${escapeHtml(rText)}</span>`;
+      b.innerHTML = `<span class="choice-illu">${tokenSvg(rIcons[idx] || game.ico)}</span><span class="choice-num">${idx + 1}</span><span class="choice-label-text">${escapeHtml(rText)}</span>`;
+      b.appendChild(makeMiniSpeakBtn(rText));
       b.addEventListener("click", () => {
         if (idx === game.reason_answer) {
           b.classList.add("correct");
           list.querySelectorAll("button").forEach((x) => (x.disabled = true));
           completeGame(game);
-          showFeedback(true, `맞아요. ${rText}`, "해냈다", "다음 게임 ▶", advanceGame);
+          showFeedback(true, `맞아요. ${rText}`, "해냈다", "다음 게임 ▶", advanceGame, ["맞아요.", rText]);
         } else {
           b.classList.add("wrong");
           game._hadMistake = true;
-          showFeedback(false, `다른 이유 카드를 읽어 볼까요? ${game.explain || ""}`, "아이디어");
+          showFeedback(false, `다른 이유 카드를 읽어 볼까요? ${game.explain || ""}`, "아이디어", null, null, ["다른 이유 카드를 읽어 볼까요?", game.explain]);
         }
       });
       list.appendChild(b);
     });
     body.appendChild(list);
-    speak("맞았어요. 왜 그런지 이유도 골라 볼까요?");
+    speak("맞았어요! 왜 그런지 이유도 골라 볼까요?");
   }
 
   /* 3. SWISS SPLIT-BUCKET COMPARE SORT */
@@ -1580,16 +1844,23 @@ button:focus-visible {
       const cur = rounds[itemIdx];
       const target = document.createElement("div");
       target.className = "bucket-target-card";
-      target.innerHTML = `<div style="font-size:15px;color:#6d28d9;margin-bottom:4px;">카드 ${itemIdx + 1} / ${rounds.length}</div>${escapeHtml(cur.text)}`;
+      target.innerHTML = `
+        <div class="bucket-target-illu">${tokenSvg(cur.ico || game.ico)}</div>
+        <div>
+          <div style="font-size:15px;color:#6d28d9;margin-bottom:4px;">행동 그림 카드 ${itemIdx + 1} / ${rounds.length}</div>
+          <div>${escapeHtml(cur.text)}</div>
+        </div>
+      `;
+      target.appendChild(makeMiniSpeakBtn(cur.text));
       const bGrid = document.createElement("div");
       bGrid.className = "bucket-grid";
       bGrid.innerHTML = `
-        <button type="button" class="bucket-btn b-left" data-side="left">${escapeHtml(game.left_head)}</button>
-        <button type="button" class="bucket-btn b-right" data-side="right">${escapeHtml(game.right_head)}</button>
+        <button type="button" class="bucket-btn b-left" data-side="left">${tokenSvg(game.left_ico)}<span>${escapeHtml(game.left_head)}</span></button>
+        <button type="button" class="bucket-btn b-right" data-side="right">${tokenSvg(game.right_ico)}<span>${escapeHtml(game.right_head)}</span></button>
       `;
       body.appendChild(target);
       body.appendChild(bGrid);
-      speak(`${cur.text}. 어느 쪽일까요?`);
+      speak([cur.text, "어느 쪽일까요?"]);
 
       bGrid.querySelectorAll("button").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1601,13 +1872,15 @@ button:focus-visible {
               setTimeout(drawRound, 380);
             } else {
               completeGame(game);
-              showFeedback(true, `짝꿍 분류 성공! ${game.key_rule || ""}`, "따봉", "다음 게임 ▶", advanceGame);
+              showFeedback(true, `짝꿍 분류 성공! ${game.key_rule || ""}`, "따봉", "다음 게임 ▶", advanceGame, ["짝꿍 분류 성공!", game.key_rule]);
             }
           } else {
             game._hadMistake = true;
             session.streak = 0;
             renderFuse();
-            showFeedback(false, `다시 살펴봐요. '${cur.side === "left" ? game.left_head : game.right_head}' 쪽에 어울리는 행동이에요.`, "안심");
+            const sideHead = cur.side === "left" ? game.left_head : game.right_head;
+            const sideMsg = `'${sideHead}' 쪽에 어울리는 행동이에요.`;
+            showFeedback(false, `다시 살펴봐요. ${sideMsg}`, "안심", null, null, ["다시 살펴봐요.", sideMsg]);
           }
         });
       });
@@ -1620,23 +1893,27 @@ button:focus-visible {
     const body = el("gameBody");
     const list = document.createElement("div");
     list.className = "choice-list";
+    const cIcons = game.choice_icos || [];
     game.choices.forEach((cText, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice-btn";
-      btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${escapeHtml(cText)}</span>`;
+      btn.innerHTML = `<span class="choice-illu">${tokenSvg(cIcons[idx] || game.ico)}</span><span class="choice-num">${idx + 1}</span><span class="choice-label-text">${escapeHtml(cText)}</span>`;
+      btn.appendChild(makeMiniSpeakBtn(cText));
       btn.addEventListener("click", () => {
         if (idx === game.answer) {
           btn.classList.add("correct");
           list.querySelectorAll("button").forEach((b) => (b.disabled = true));
           completeGame(game);
-          showFeedback(true, `참 잘 골랐어요. ${game.explain || cText}`, "따봉", "다음 게임 ▶", advanceGame);
+          const exp = game.explain || cText;
+          showFeedback(true, `참 잘 골랐어요. ${exp}`, "따봉", "다음 게임 ▶", advanceGame, ["참 잘 골랐어요.", exp]);
         } else {
           btn.classList.add("wrong");
           game._hadMistake = true;
           session.streak = 0;
           renderFuse();
-          showFeedback(false, `힌트 카드! ${game.clue || game.explain || "핵심 약속에 맞는 행동을 골라 봐요."}`, "아이디어");
+          const clue = game.clue || game.explain || "핵심 약속에 맞는 행동을 골라 봐요.";
+          showFeedback(false, `힌트 카드! ${clue}`, "아이디어", null, null, ["힌트 카드!", clue]);
         }
       });
       list.appendChild(btn);
@@ -1651,7 +1928,8 @@ button:focus-visible {
     const correctSteps = game.steps;
     const picked = [];
     // Deterministic shuffle that isn't already sorted
-    const indexed = correctSteps.map((text, idx) => ({ text, idx }));
+    const stepIcons = game.step_icos || [];
+    const indexed = correctSteps.map((text, idx) => ({ text, idx, ico: stepIcons[idx] || game.ico }));
     const shuffled = indexed.slice().sort((a, b) => ((a.idx * 7 + 3) % 5) - ((b.idx * 7 + 3) % 5));
     if (shuffled.every((x, i) => x.idx === i) && shuffled.length > 1) {
       shuffled.reverse();
@@ -1665,7 +1943,9 @@ button:focus-visible {
         const slot = document.createElement("div");
         const val = picked[i];
         slot.className = "order-slot" + (val ? " filled" : "");
-        slot.innerHTML = `<span class="slot-idx">${i + 1}단계</span><span>${val ? escapeHtml(val.text) : "아래 카드를 탭해요"}</span>`;
+        slot.innerHTML = val
+          ? `<span class="slot-idx">${i + 1}단계</span>${tokenSvg(val.ico)}<span>${escapeHtml(val.text)}</span>`
+          : `<span class="slot-idx">${i + 1}단계</span><span>아래 그림 카드를 탭해요</span>`;
         slotsRow.appendChild(slot);
       });
 
@@ -1676,7 +1956,8 @@ button:focus-visible {
         chip.type = "button";
         chip.className = "step-chip";
         chip.disabled = picked.some((p) => p.idx === item.idx);
-        chip.textContent = item.text;
+        chip.innerHTML = `${tokenSvg(item.ico)}<span style="flex:1;">${escapeHtml(item.text)}</span>`;
+        chip.appendChild(makeMiniSpeakBtn(item.text));
         chip.addEventListener("click", () => {
           const expectedIdx = picked.length;
           if (item.idx === expectedIdx) {
@@ -1686,13 +1967,13 @@ button:focus-visible {
             drawOrder();
             if (picked.length === correctSteps.length) {
               completeGame(game);
-              showFeedback(true, `순서 조립 완성! ${correctSteps.join(" → ")}`, "해냈다", "다음 게임 ▶", advanceGame);
+              showFeedback(true, `순서 조립 완성! ${correctSteps.join(" → ")}`, "해냈다", "다음 게임 ▶", advanceGame, ["순서 조립 완성!", ...correctSteps]);
             }
           } else {
             game._hadMistake = true;
             session.streak = 0;
             renderFuse();
-            showFeedback(false, `${expectedIdx + 1}단계에 먼저 할 일은 '${correctSteps[expectedIdx]}'예요. 그 카드를 찾아 눌러 봐요.`, "아이디어");
+            showFeedback(false, `${expectedIdx + 1}단계에 먼저 할 일은 '${correctSteps[expectedIdx]}'예요. 그 카드를 찾아 눌러 봐요.`, "아이디어", null, null, ["먼저 할 일을 순서대로 확인해 봐요.", correctSteps[expectedIdx]]);
           }
         });
         pool.appendChild(chip);
@@ -1721,11 +2002,12 @@ button:focus-visible {
 
     const grid = document.createElement("div");
     grid.className = "bingo-grid";
+    const cellIcons = game.cell_icos || [];
     game.cells.forEach((cellText, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "bingo-cell";
-      btn.textContent = cellText;
+      btn.innerHTML = `${tokenSvg(cellIcons[idx] || game.ico)}<span>${escapeHtml(cellText)}</span>`;
       btn.addEventListener("click", () => {
         if (found.has(idx)) return;
         if (goodSet.has(idx)) {
@@ -1742,7 +2024,8 @@ button:focus-visible {
         } else {
           btn.classList.add("picked-nope");
           game._hadMistake = true;
-          showFeedback(false, `잠깐! ${game.clue || "오늘 목표에 맞는 칸만 골라 눌러 봐요."}`, "뭐지");
+          const bClue = game.clue || "오늘 목표에 맞는 칸만 골라 눌러 봐요.";
+          showFeedback(false, `잠깐! ${bClue}`, "뭐지", null, null, ["잠깐!", bClue]);
         }
       });
       grid.appendChild(btn);
@@ -1767,12 +2050,13 @@ button:focus-visible {
     mTitle.textContent = "🏃 오늘 내 하루에서 실천할 미션 (눌러서 약속해요)";
     wrap.appendChild(mTitle);
 
+    const mIcons = game.mission_icos || [];
     game.missions.forEach((mText, idx) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "mission-item";
       b.setAttribute("aria-pressed", "false");
-      b.innerHTML = `<span>${escapeHtml(mText)}</span><span class="m-mark">⬜</span>`;
+      b.innerHTML = `${tokenSvg(mIcons[idx] || game.ico)}<span style="flex:1;">${escapeHtml(mText)}</span><span class="m-mark">⬜</span>`;
       b.addEventListener("click", () => {
         playTone("tap");
         if (checkedMissions.has(idx)) {
@@ -1896,7 +2180,7 @@ button:focus-visible {
       </div>
     `;
     body.appendChild(card);
-    speak(`멋져요. 끝까지 해냈어요. ${session.unit.key_rule}`);
+    speak(["멋져요! 끝까지 해냈어요.", session.unit.key_rule]);
 
     card.querySelector("#replayStageBtn").addEventListener("click", () => {
       playTone("tap");
@@ -1907,7 +2191,7 @@ button:focus-visible {
   }
 
   function closeTvToHome() {
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    stopSpeaking();
     el("tvView").hidden = true;
     el("homeView").hidden = false;
     session = null;
@@ -1930,7 +2214,7 @@ button:focus-visible {
       list.appendChild(li);
     });
     el("hintModal").hidden = false;
-    speak(`핵심 약속. ${u.key_rule || u.student_goal}`, true);
+    speak(["꼭 기억할 핵심 약속.", u.key_rule || u.student_goal], true);
   }
 
   /* ================= TEACHER PANEL ================= */
@@ -1977,7 +2261,7 @@ button:focus-visible {
     autoVoice = !autoVoice;
     el("voiceToggle").setAttribute("aria-pressed", String(autoVoice));
     el("voiceToggle").textContent = autoVoice ? "🗣️ 자동 읽기 켜짐" : "🗣️ 자동 읽기 꺼짐";
-    if (!autoVoice && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (!autoVoice) stopSpeaking();
   });
   el("sfxToggle").addEventListener("click", () => {
     sfxOn = !sfxOn;
@@ -1989,9 +2273,12 @@ button:focus-visible {
   el("openHintBtn").addEventListener("click", openHintModal);
   el("closeHintBtn").addEventListener("click", () => { el("hintModal").hidden = true; });
   el("speakHintBtn").addEventListener("click", () => {
-    if (session && session.unit) speak(`${session.unit.key_rule}. ${(session.unit.routine || []).map((r) => r[1]).join(" ")}`, true);
+    if (session && session.unit) {
+      const u = session.unit;
+      speak(["꼭 기억할 핵심 약속.", u.key_rule || u.student_goal, ...(u.routine || []).map((r) => r[1])], true);
+    }
   });
-  el("replayVoiceBtn").addEventListener("click", () => speak(currentSpokenText || el("promptMain").textContent, true));
+  el("replayVoiceBtn").addEventListener("click", () => speak(currentSpokenParts.length ? currentSpokenParts : [el("promptMain").textContent], true));
 
   el("teacherToggleBtn").addEventListener("click", () => {
     const p = el("teacherPanel");
