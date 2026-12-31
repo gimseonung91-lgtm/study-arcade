@@ -1,0 +1,2016 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>6-1 반짝 학습 오락실 · 2학기 개별화 학습</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff2e88'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23ffc928'%3E★%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --stage-bg: #260d54;
+  --stage-ray: #361475;
+  --ink: #1a1030;
+  --magenta: #ff2e88;
+  --gold: #ffc928;
+  --gold-dark: #d99b00;
+  --cyan: #1fd1d1;
+  --good: #22c55e;
+  --good-bg: #dcfce7;
+  --retry: #ff4d6d;
+  --card: #ffffff;
+  --outline: 5px solid #1a1030;
+  --shadow: 6px 6px 0 #1a1030;
+  --shadow-sm: 4px 4px 0 #1a1030;
+  --font-title: "Black Han Sans", "Jua", "Malgun Gothic", system-ui, sans-serif;
+  --font-ui: "Jua", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-body: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body {
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background-color: var(--stage-bg);
+  background-image: repeating-conic-gradient(from 0deg at 50% 28%, var(--stage-bg) 0deg 15deg, var(--stage-ray) 15deg 30deg);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--ink);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+button:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink) !important;
+}
+button:focus-visible {
+  outline: 4px solid var(--cyan);
+  outline-offset: 3px;
+}
+[hidden] { display: none !important; }
+
+.app-shell {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 14px 14px 56px;
+}
+
+/* Marquee Top Bar */
+.marquee {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(180deg, #ff3e96 0%, #d81b72 100%);
+  border: var(--outline);
+  border-radius: 22px;
+  padding: 10px 16px;
+  box-shadow: var(--shadow);
+  color: #fff;
+  position: relative;
+}
+.marquee-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bulb-row {
+  display: inline-flex;
+  gap: 6px;
+}
+.bulb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 8px var(--gold);
+  animation: blinkBulb 1.2s infinite alternate;
+}
+.bulb:nth-child(2) { animation-delay: 0.4s; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+.bulb:nth-child(3) { animation-delay: 0.8s; }
+@keyframes blinkBulb {
+  from { opacity: 0.55; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+.marquee-title {
+  font-family: var(--font-title);
+  font-size: clamp(22px, 4vw, 32px);
+  letter-spacing: 0.5px;
+  color: #fff;
+  text-shadow: 3px 3px 0 var(--ink);
+  margin: 0;
+}
+.top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pill-btn {
+  min-height: 44px;
+  padding: 6px 13px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill-btn[aria-pressed="true"] {
+  background: var(--gold);
+}
+.star-scoreboard {
+  background: var(--ink);
+  color: var(--gold);
+  border: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 6px 14px;
+  font-size: 18px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Host Banner on Home Stage */
+.host-stage {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  background: #fff8e7;
+  border: var(--outline);
+  border-radius: 24px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+}
+.host-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+  background: var(--cyan);
+  border: 4px solid var(--ink);
+  object-fit: contain;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+.host-bubble h2 {
+  margin: 0 0 4px;
+  font-size: clamp(20px, 3vw, 26px);
+  color: var(--ink);
+}
+.host-bubble p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(16px, 2.4vw, 19px);
+  color: #362954;
+  line-height: 1.45;
+}
+.frenzy-start-btn {
+  min-height: 70px;
+  padding: 12px 20px;
+  border-radius: 20px;
+  border: var(--outline);
+  background: linear-gradient(180deg, #ffe047 0%, #ffb703 100%);
+  box-shadow: var(--shadow);
+  font-family: var(--font-title);
+  font-size: clamp(20px, 3vw, 26px);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.frenzy-start-btn small {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  background: var(--ink);
+  color: #fff;
+  padding: 2px 9px;
+  border-radius: 99px;
+}
+
+/* Month Selector */
+.month-bar {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.month-btn {
+  min-height: 54px;
+  border-radius: 16px;
+  border: 4px solid var(--ink);
+  background: #f2ecff;
+  box-shadow: var(--shadow-sm);
+  font-size: clamp(18px, 2.6vw, 23px);
+  font-weight: 800;
+  position: relative;
+}
+.month-btn[aria-pressed="true"] {
+  background: var(--cyan);
+  transform: translateY(-2px);
+}
+.month-dot {
+  display: block;
+  font-size: 13px;
+  color: #6c4ab6;
+}
+.month-btn[aria-pressed="true"] .month-dot {
+  color: var(--ink);
+}
+
+/* Two Domain Arcade Cartridges */
+.cartridge-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.cartridge {
+  background: #fff;
+  border: var(--outline);
+  border-radius: 26px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.cartridge.dom-com { background: linear-gradient(180deg, #fff 0%, #eefbff 100%); }
+.cartridge.dom-ind { background: linear-gradient(180deg, #fff 0%, #fff6e8 100%); }
+.cart-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dom-tag {
+  padding: 5px 13px;
+  border-radius: 99px;
+  border: 3px solid var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+}
+.dom-com .dom-tag { background: var(--cyan); }
+.dom-ind .dom-tag { background: var(--gold); }
+.cart-stars {
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #cbd5e1;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+.cart-stars .lit { color: var(--gold); }
+.cart-title {
+  margin: 6px 0 6px;
+  font-family: var(--font-title);
+  font-size: clamp(23px, 3.4vw, 30px);
+  line-height: 1.25;
+}
+.cart-goal {
+  margin: 0;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.88);
+  border: 3px dashed #94a3b8;
+  border-radius: 14px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.cart-actions {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 10px;
+}
+.play-btn {
+  min-height: 58px;
+  border-radius: 16px;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  font-size: 19px;
+  font-weight: 800;
+  padding: 8px 10px;
+}
+.play-btn.primary { background: var(--gold); }
+.play-btn.secondary { background: #e9d5ff; }
+
+/* =========================================================
+   ARCADE TV FRAME-WITHIN-THE-FRAME (MICROGAME STAGE)
+   ========================================================= */
+.tv-stage-wrap {
+  margin-top: 14px;
+}
+.tv-cabinet {
+  background: linear-gradient(180deg, #ffd23f 0%, #f5a623 100%);
+  border: 6px solid var(--ink);
+  border-radius: 32px;
+  padding: 14px;
+  box-shadow: 10px 10px 0 var(--ink);
+  position: relative;
+}
+.tv-top-bezel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tv-back-btn {
+  min-height: 46px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  font-size: 17px;
+  font-weight: 800;
+}
+.tv-stage-badge {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 14px;
+  padding: 7px 14px;
+  font-size: 17px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tv-stage-badge .round-num {
+  color: var(--gold);
+}
+.tv-bezel-tools {
+  display: flex;
+  gap: 8px;
+}
+.hint-pill-btn {
+  min-height: 46px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: #7bf1a8;
+  box-shadow: var(--shadow-sm);
+  font-size: 17px;
+  font-weight: 800;
+}
+.speak-pill-btn {
+  min-height: 46px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: var(--cyan);
+  box-shadow: var(--shadow-sm);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* Inner TV Screen + 5 Visual Media */
+.tv-screen {
+  position: relative;
+  min-height: 470px;
+  border: 6px solid var(--ink);
+  border-radius: 24px;
+  padding: 54px 20px 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background-color 0.2s ease;
+}
+
+/* Medium 1: Crayon Picture Book */
+.tv-screen[data-medium="crayon"] {
+  background-color: #fff9eb;
+  background-image:
+    radial-gradient(#f0e1bc 1.2px, transparent 1.2px),
+    radial-gradient(#f6ebd2 1.2px, #fff9eb 1.2px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  color: #231942;
+}
+/* Medium 2: 16-bit Pixel Arcade */
+.tv-screen[data-medium="pixel"] {
+  background-color: #131836;
+  background-image:
+    linear-gradient(rgba(31, 209, 209, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 209, 209, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: #f8fafc;
+}
+/* Medium 3: Swiss Bold Split Grid */
+.tv-screen[data-medium="swiss"] {
+  background-color: #f6f6f2;
+  background-image: linear-gradient(90deg, rgba(26,16,48,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: #111111;
+}
+/* Medium 4: Risograph Halftone Print */
+.tv-screen[data-medium="riso"] {
+  background-color: #fdf6e9;
+  background-image: radial-gradient(rgba(255, 46, 136, 0.14) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+  color: #1a1030;
+}
+/* Medium 5: Engineering Blueprint */
+.tv-screen[data-medium="blueprint"] {
+  background-color: #0e4a86;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: #ffffff;
+}
+/* Medium 6: Game Show / Mint Tablet Console */
+.tv-screen[data-medium="console"] {
+  background: linear-gradient(180deg, #e6fffb 0%, #d9f3ff 100%);
+  color: #132a3e;
+}
+
+/* Command Word Slam -> Corner Tag */
+.cmd-banner {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 25;
+  font-family: var(--font-title);
+  font-size: 20px;
+  padding: 5px 14px;
+  border-radius: 12px;
+  background: var(--magenta);
+  color: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+.cmd-banner.slamming {
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  font-size: clamp(40px, 8vw, 68px);
+  padding: 16px 34px;
+  border: 6px solid var(--ink);
+  border-radius: 26px;
+  background: var(--magenta);
+  box-shadow: 10px 10px 0 var(--ink), 0 0 0 14px var(--gold);
+  animation: cmdSlam 0.72s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+}
+@keyframes cmdSlam {
+  0% { transform: scale(1.85) rotate(-8deg); opacity: 0; }
+  35% { transform: scale(0.95) rotate(-4deg); opacity: 1; }
+  75% { transform: scale(1.03) rotate(-5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+}
+.medium-tag {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 10;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: rgba(26, 16, 48, 0.85);
+  color: #fff;
+}
+
+/* Stage Host Strip Inside TV */
+.game-host-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.game-host-pic {
+  width: 74px;
+  height: 74px;
+  border-radius: 18px;
+  background: #fff;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.game-prompt-box {
+  flex: 1;
+  background: #fff;
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.game-prompt-box .prompt-sub {
+  font-size: 15px;
+  font-weight: 800;
+  color: #7c3aed;
+  margin-bottom: 3px;
+}
+.game-prompt-box .prompt-main {
+  font-size: clamp(21px, 3.2vw, 28px);
+  line-height: 1.35;
+  margin: 0;
+  word-break: keep-all;
+}
+.speaking-glow {
+  outline: 4px solid var(--gold);
+  background: #fffbeb !important;
+}
+
+/* Interactive Area Layouts */
+.game-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* Story / Cue Card */
+.story-card {
+  background: #fff;
+  color: var(--ink);
+  border: 4px solid #2b3a67;
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 6px 6px 0 #2b3a67;
+  text-align: center;
+}
+.story-step-badge {
+  display: inline-block;
+  background: #ffd166;
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  padding: 3px 14px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.story-sentence {
+  font-size: clamp(23px, 3.6vw, 32px);
+  line-height: 1.45;
+  margin: 8px 0 14px;
+  word-break: keep-all;
+}
+.key-rule-banner {
+  background: #dcfce7;
+  border: 3px solid #15803d;
+  color: #14532d;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 19px;
+  font-weight: 800;
+}
+.story-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Big Choice / O-X Buttons */
+.ox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.ox-btn {
+  min-height: 132px;
+  border-radius: 24px;
+  border: 5px solid var(--ink);
+  box-shadow: 6px 6px 0 #000;
+  font-family: var(--font-title);
+  font-size: clamp(32px, 5vw, 46px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.ox-btn.btn-o { background: #4ade80; color: #052e16; }
+.ox-btn.btn-x { background: #fb7185; color: #4c0519; }
+.ox-btn span.sub { font-family: var(--font-ui); font-size: 20px; }
+
+.choice-list {
+  display: grid;
+  gap: 12px;
+}
+.choice-btn {
+  width: 100%;
+  min-height: 68px;
+  text-align: left;
+  padding: 14px 18px;
+  border-radius: 20px;
+  border: 4px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  font-size: clamp(20px, 2.8vw, 25px);
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  word-break: keep-all;
+}
+.tv-screen[data-medium="riso"] .choice-btn {
+  box-shadow: 6px 6px 0 #ff2e88;
+}
+.tv-screen[data-medium="pixel"] .choice-btn {
+  background: #1e293b;
+  color: #fff;
+  border-color: var(--cyan);
+  box-shadow: 5px 5px 0 #000;
+}
+.choice-num {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--gold);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.choice-btn.correct {
+  background: #86efac !important;
+  color: #052e16 !important;
+  border-color: #14532d !important;
+}
+.choice-btn.wrong {
+  background: #fecdd3 !important;
+  color: #881337 !important;
+  animation: gentleShake 0.35s ease;
+}
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Compare Bucket Sort */
+.bucket-target-card {
+  background: #fff;
+  color: var(--ink);
+  border: 5px solid var(--ink);
+  border-radius: 22px;
+  padding: 18px;
+  text-align: center;
+  font-size: clamp(22px, 3.4vw, 30px);
+  box-shadow: var(--shadow);
+  word-break: keep-all;
+}
+.bucket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.bucket-btn {
+  min-height: 96px;
+  border-radius: 22px;
+  border: 5px solid var(--ink);
+  box-shadow: var(--shadow);
+  font-size: clamp(22px, 3.2vw, 28px);
+  font-weight: 900;
+  padding: 12px;
+  word-break: keep-all;
+}
+.bucket-btn.b-left { background: #67e8f9; }
+.bucket-btn.b-right { background: #fda4af; }
+
+/* Blueprint Step-Order */
+.slots-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.order-slot {
+  min-height: 74px;
+  border-radius: 16px;
+  border: 3px dashed rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.12);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 18px;
+  color: #fff;
+}
+.order-slot.filled {
+  border-style: solid;
+  border-color: var(--gold);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 800;
+}
+.slot-idx {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+.order-slot.filled .slot-idx { color: #0e4a86; }
+.chips-pool {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.step-chip {
+  min-height: 66px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 4px solid var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 19px;
+  font-weight: 800;
+  word-break: keep-all;
+}
+.step-chip:disabled {
+  opacity: 0.32;
+  transform: none;
+}
+
+/* 3x3 Signal Bingo Grid */
+.bingo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.bingo-cell {
+  min-height: 88px;
+  padding: 10px;
+  border-radius: 18px;
+  border: 4px solid var(--ink);
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: clamp(16px, 2.3vw, 20px);
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: keep-all;
+  position: relative;
+}
+.bingo-cell.picked-good {
+  background: #86efac;
+  border-color: #14532d;
+}
+.bingo-cell.picked-good::after {
+  content: "⭕";
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 18px;
+}
+.bingo-cell.picked-nope {
+  background: #f1f5f9;
+  opacity: 0.6;
+}
+
+/* Real-life Mission & 3-Star Self Check */
+.mission-box {
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.mission-item {
+  width: 100%;
+  min-height: 58px;
+  margin: 6px 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: #f8fafc;
+  text-align: left;
+  font-size: 19px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mission-item[aria-pressed="true"] {
+  background: #bbf7d0;
+  border-color: #15803d;
+}
+.self-check-row {
+  padding: 10px 0;
+  border-top: 2px dashed #cbd5e1;
+}
+.self-check-row:first-child { border-top: 0; }
+.self-check-q {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 800;
+}
+.self-check-opts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.sc-btn {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  font-size: 16px;
+  font-weight: 800;
+}
+.sc-btn[aria-pressed="true"] {
+  background: var(--gold);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Feedback / Instant Clue Replay Toast */
+.feedback-card {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.feedback-card.good { background: #bbf7d0; color: #052e16; }
+.feedback-card.clue { background: #fef08a; color: #422006; }
+.feedback-text {
+  flex: 1;
+  min-width: 200px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.next-action-btn {
+  min-height: 54px;
+  padding: 10px 22px;
+  border-radius: 16px;
+  border: 4px solid var(--ink);
+  background: var(--gold);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-title);
+  font-size: 22px;
+}
+
+/* Braided Fuse Progress Bar at bottom of TV Cabinet */
+.fuse-track {
+  margin-top: 12px;
+  background: var(--ink);
+  border-radius: 16px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+.fuse-knots {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fuse-knot {
+  flex: 1;
+  height: 14px;
+  border-radius: 99px;
+  background: #3b2d5e;
+  border: 2px solid #000;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.fuse-knot.done { background: var(--good); }
+.fuse-knot.active {
+  background: var(--gold);
+  transform: scaleY(1.25);
+  box-shadow: 0 0 10px var(--gold);
+}
+
+/* Memory Anchor Modal (Short Working-Memory Support) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 7, 34, 0.76);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.memory-modal {
+  max-width: 560px;
+  width: 100%;
+  background: #fffbeb;
+  border: 6px solid var(--ink);
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: 10px 10px 0 var(--ink);
+}
+.memory-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.memory-head img {
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  border: 4px solid var(--ink);
+  background: var(--gold);
+}
+.memory-rule-box {
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  padding: 14px;
+  font-size: 22px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.memory-steps {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Finale Celebration Card */
+.finale-card {
+  text-align: center;
+  background: #fff;
+  color: var(--ink);
+  border: 5px solid var(--ink);
+  border-radius: 26px;
+  padding: 24px 18px;
+  box-shadow: var(--shadow);
+}
+.finale-card img {
+  width: 124px;
+  height: 124px;
+  object-fit: contain;
+}
+.finale-stars {
+  font-size: 52px;
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--ink);
+  margin: 6px 0;
+}
+
+/* Teacher Footer Drawer */
+.teacher-footer {
+  margin-top: 28px;
+  text-align: center;
+}
+.teacher-toggle {
+  background: transparent;
+  color: rgba(255,255,255,0.82);
+  border: 2px solid rgba(255,255,255,0.35);
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 15px;
+}
+.teacher-panel {
+  margin-top: 12px;
+  background: #fff;
+  border: var(--outline);
+  border-radius: 20px;
+  padding: 18px;
+  text-align: left;
+  font-family: var(--font-body);
+  box-shadow: var(--shadow);
+}
+.teacher-log {
+  max-height: 200px;
+  overflow-y: auto;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .host-stage { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .frenzy-start-btn { width: 100%; }
+  .month-bar { grid-template-columns: repeat(3, 1fr); }
+  .cartridge-grid { grid-template-columns: 1fr; }
+  .tv-screen { min-height: 430px; padding: 52px 14px 18px; }
+  .bingo-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .bingo-cell { min-height: 78px; padding: 7px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="marquee">
+    <div class="marquee-brand">
+      <span class="bulb-row" aria-hidden="true"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></span>
+      <h1 class="marquee-title" id="appTitle">★ 6-1 반짝 학습 오락실</h1>
+    </div>
+    <div class="top-controls">
+      <button type="button" class="pill-btn" id="voiceToggle" aria-pressed="true">🗣️ 자동 읽기 켜짐</button>
+      <button type="button" class="pill-btn" id="sfxToggle" aria-pressed="true">🔊 효과음 켜짐</button>
+      <div class="star-scoreboard" aria-live="polite">★ <span id="totalStars">0</span></div>
+    </div>
+  </header>
+
+  <!-- HOME STAGE VIEW -->
+  <main id="homeView">
+    <section class="host-stage" aria-label="웅쌤 안내 무대">
+      <img id="homeHostImg" class="host-avatar" alt="웅쌤 캐릭터" src="">
+      <div class="host-bubble">
+        <h2 id="homeHostGreeting">안녕! 오늘도 반짝 복습 쇼를 시작해 볼까?</h2>
+        <p id="homeHostSub">짧고 재미있는 게임으로 배운 내용을 다시 떠올리고 스스로 연습해요. 헷갈리면 언제든 <strong>기억 힌트</strong>를 눌러요.</p>
+      </div>
+      <button type="button" class="frenzy-start-btn" id="quickFrenzyBtn">
+        <span>⚡ 오늘의 반짝 복습</span>
+        <small>5판 스피드 믹스 스타트</small>
+      </button>
+    </section>
+
+    <nav class="month-bar" id="monthBar" aria-label="월 선택"></nav>
+
+    <section class="cartridge-grid" id="cartridgeGrid" aria-live="polite"></section>
+  </main>
+
+  <!-- ARCADE TV MICROGAME VIEW -->
+  <section id="tvView" class="tv-stage-wrap" hidden aria-live="polite">
+    <div class="tv-cabinet">
+      <div class="tv-top-bezel">
+        <button type="button" class="tv-back-btn" id="backToStageBtn">◀ 무대로</button>
+        <div class="tv-stage-badge">
+          <span id="tvUnitTitle">단원</span>
+          <span class="round-num" id="tvRoundCounter">1 / 6</span>
+        </div>
+        <div class="tv-bezel-tools">
+          <button type="button" class="hint-pill-btn" id="openHintBtn">💡 기억 힌트</button>
+          <button type="button" class="speak-pill-btn" id="replayVoiceBtn">🔊 읽어주기</button>
+        </div>
+      </div>
+
+      <div class="tv-screen" id="tvScreen" data-medium="crayon">
+        <div class="cmd-banner" id="cmdBanner">기억 쏙</div>
+        <div class="medium-tag" id="mediumTag">크레용 그림책</div>
+
+        <div class="game-host-row" id="gameHostRow">
+          <img id="gameHostImg" class="game-host-pic" alt="웅쌤" src="">
+          <div class="game-prompt-box" id="promptBox">
+            <div class="prompt-sub" id="promptSub">오늘의 활동</div>
+            <p class="prompt-main" id="promptMain">문제를 불러오는 중이에요.</p>
+          </div>
+        </div>
+
+        <div class="game-body" id="gameBody"></div>
+        <div id="feedbackArea"></div>
+      </div>
+
+      <div class="fuse-track" aria-label="진행 도화선">
+        <span>진행</span>
+        <div class="fuse-knots" id="fuseKnots"></div>
+        <span id="streakBadge">🔥 0연속</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKING-MEMORY ANCHOR MODAL -->
+  <div class="modal-backdrop" id="hintModal" hidden role="dialog" aria-modal="true" aria-labelledby="hintModalTitle">
+    <div class="memory-modal">
+      <div class="memory-head">
+        <img id="hintHostImg" alt="웅쌤 힌트" src="">
+        <div>
+          <h2 id="hintModalTitle" style="margin:0 0 4px;">💡 꼭 기억할 핵심 약속</h2>
+          <div id="hintUnitLabel" style="font-size:16px;color:#6d28d9;font-weight:800;"></div>
+        </div>
+      </div>
+      <div class="memory-rule-box" id="hintCoreRule"></div>
+      <ol class="memory-steps" id="hintRoutineList"></ol>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="speak-pill-btn" id="speakHintBtn">🔊 힌트 듣기</button>
+        <button type="button" class="next-action-btn" id="closeHintBtn">알겠어요</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER UTILITY MENU -->
+  <footer class="teacher-footer">
+    <button type="button" class="teacher-toggle" id="teacherToggleBtn" aria-expanded="false">선생님 메뉴 (학습 기록 · 초기화)</button>
+    <div class="teacher-panel" id="teacherPanel" hidden>
+      <h3 style="margin-top:0;">저장된 복습·자기점검 기록</h3>
+      <p id="teacherSummary" style="font-size:15px;color:#475569;"></p>
+      <ul class="teacher-log" id="teacherLogList"></ul>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+        <button type="button" class="pill-btn" id="exportCsvBtn">📥 CSV 내보내기</button>
+        <button type="button" class="pill-btn" id="resetProgressBtn">🔄 이 기기 진도 초기화</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script id="app-data" type="application/json">{"code": "D", "class_label": "6-1", "poses": {"깜짝놀람": "assets/char/wow.webp", "답답함": "assets/char/stuck.webp", "따봉": "assets/char/thumb.webp", "뭐지": "assets/char/hmm.webp", "소중함": "assets/char/precious.webp", "아이디어": "assets/char/idea.webp", "안녕": "assets/char/hello.webp", "안심": "assets/char/calm.webp", "여기봐": "assets/char/look.webp", "프로필 사진": "assets/char/avatar.webp", "해결안됨": "assets/char/oops.webp", "해냈다": "assets/char/cheer.webp"}, "units": [{"id": "D-08-COM", "month": 8, "domain": "의사소통", "title": "부탁 말을 골라요", "student_goal": "나는 어려울 때 도와주세요나 해 주세요를 말할 수 있어요.", "key_rule": "어려운 일을 알아차리고 부탁해요", "routine": [["시작", "내가 오늘 미션 카드를 읽어요."], ["살피기", "내가 어려운 일을 찾아요."], ["고르기", "내가 맞는 말을 골라요."], ["말하기", "내가 선생님께 도움을 청해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "답답함", "sub": "이야기로 배우기 · 어려울 때 하는 말", "prompt": "나는 어려울 때 도와주세요나 해 주세요를 말할 수 있어요.", "lines": ["수업을 하다 어려운 일이 생길 수 있어요.", "준비물을 못 찾을 때도 있어요.", "나는 도움을 받을 수 있어요.", "무엇이 어려운지 모르겠으면 도와주세요라고 해요.", "해 줄 일을 알면 문을 열어 주세요라고 해요.", "말이 어려우면 카드를 보여 줄 수 있어요."], "key_rule": "어려운 일을 알아차리고 부탁해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "어려울 때는 아무 말 없이 기다려요.", "answer": "X", "reasons": ["기다리면 누가 알아주니까", "필요한 도움을 말할 수 있으니까"], "reason_answer": 1, "explain": "필요한 도움을 말할 수 있으니까", "clue": "필요한 도움을 말할 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "두 가지 부탁 말", "prompt": "'도와주세요'와 '해 주세요' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "도와주세요", "right_head": "해 주세요", "rounds": [{"text": "문을 열어 주세요", "side": "right"}, {"text": "무엇부터 할지 몰라요", "side": "left"}, {"text": "풀을 빌려 주세요", "side": "right"}, {"text": "사물함이 안 열려요", "side": "left"}], "key_rule": "막막하면 도와주세요, 할 일을 알면 해 주세요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "풀을 빌리고 싶어요. 어떤 말이 알맞나요?", "choices": ["도와주세요", "풀을 빌려 주세요"], "answer": 1, "explain": "해 줄 일이 분명하면 구체적으로 말해요.", "clue": "해 줄 일이 분명하면 구체적으로 말해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 부탁 말", "prompt": "나라면 문이 안 열릴 때 어떻게 할까요?", "choices": ["문을 세게 차요", "말이나 카드로 부탁해요", "그냥 돌아서요"], "answer": 1, "explain": "부탁 말을 골라 말하거나 카드를 보여 줄 거예요.", "clue": "둘째 문단의 카드를 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "부탁하는 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["알아차리기: 어려움을 봐요", "말 고르기: 맞는 말을 골라요", "부탁하기: 상대에게 말해요"], "key_rule": "말이 막히면 카드를 보여 줘요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 부탁 말 맞추기", "prompt": "'사물함이 안 열려요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["도와주세요", "풀을 빌려 주세요"], "answer": 0, "explain": "'사물함이 안 열려요'일 때는 '도와주세요'라고 표현하거나 행동해요.", "clue": "어려운 일을 알아차리고 부탁해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 부탁 문장 만들기", "prompt": "'문이 안 열려요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["도와주세요", "풀을 빌려 주세요"], "answer": 0, "explain": "'문이 안 열려요'일 때는 '도와주세요'라고 표현하거나 행동해요.", "clue": "어려운 일을 알아차리고 부탁해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교: 사물함 문이 안 열리면 부탁해요", "수업: 풀이 없으면 빌려 달라고 해요", "급식: 수저가 없으면 가져다 달라고 해요"], "checks": ["나는 어려운 때를 찾을 수 있어요.", "나는 두 부탁 말을 구분할 수 있어요.", "나는 말이나 카드로 부탁할 수 있어요."]}]}, {"id": "D-08-IND", "month": 8, "domain": "자립생활", "title": "첫 수업 준비 탐험", "student_goal": "나는 일과표를 보고 준비물 두 가지를 책상에 놓을 수 있어요.", "key_rule": "일과표를 보고 필요한 물건을 찾아요", "routine": [["시작", "내가 오늘 일과표를 읽어요."], ["찾기", "내가 첫 수업을 찾아요."], ["고르기", "내가 준비물 두 가지를 골라요."], ["정돈", "내가 준비물을 책상에 놓아요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 첫 수업 전에", "prompt": "나는 일과표를 보고 준비물 두 가지를 책상에 놓을 수 있어요.", "lines": ["아침에는 오늘 할 수업이 적힌 일과표가 있어요.", "첫 수업에 필요한 물건을 먼저 살펴요.", "그림을 보면 무엇을 챙길지 알 수 있어요.", "사물함 라벨에서 같은 그림을 찾아요.", "준비물 두 가지를 책상에 놓아요.", "책상이 정돈되면 수업을 시작할 수 있어요."], "key_rule": "일과표를 보고 필요한 물건을 찾아요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "수업이 시작한 뒤에 준비물을 찾아요.", "answer": "X", "reasons": ["그때 찾아도 되니까", "시작 전에 준비해야 하니까"], "reason_answer": 1, "explain": "시작 전에 준비해야 하니까", "clue": "시작 전에 준비해야 하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "수업에 맞는 물건", "prompt": "'읽기수업'과 '미술수업' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "읽기수업", "right_head": "미술수업", "rounds": [{"text": "도화지", "side": "right"}, {"text": "읽기 책", "side": "left"}, {"text": "색연필", "side": "right"}, {"text": "필통", "side": "left"}], "key_rule": "첫 수업에 맞는 두 가지를 골라요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "첫 수업이 읽기예요. 먼저 무엇을 볼까요?", "choices": ["급식표", "오늘의 일과표"], "answer": 1, "explain": "일과표에서 첫 수업을 확인해요.", "clue": "일과표에서 첫 수업을 확인해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 첫 수업 준비", "prompt": "나라면 첫 수업 전에 어떻게 할까요?", "choices": ["일과표와 그림을 봐요", "책상을 비워 둬요", "아무 물건이나 꺼내요"], "answer": 0, "explain": "일과표를 보고 준비물 두 가지를 놓을 거예요.", "clue": "둘째 문단을 살펴봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "첫 수업 준비", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["확인하기: 일과표를 봐요", "고르기: 두 가지 골라요", "정돈하기: 책상에 놓아요"], "key_rule": "그림 점검표와 사물함 라벨을 대조해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 준비물 두 칸 찾기", "prompt": "'읽기 수업' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["도화지와 색연필", "읽기 책과 필통"], "answer": 1, "explain": "'읽기 수업'일 때는 '읽기 책과 필통'라고 표현하거나 행동해요.", "clue": "일과표를 보고 필요한 물건을 찾아요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 책상 두 자리", "prompt": "'오늘 일과표' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["실제 준비물 두 가지", "같은 그림의 물건"], "answer": 0, "explain": "'오늘 일과표'일 때는 '실제 준비물 두 가지'라고 표현하거나 행동해요.", "clue": "일과표를 보고 필요한 물건을 찾아요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교: 실제 일과표의 첫 수업을 찾아요", "사물함: 필요한 물건 두 가지를 꺼내요", "교실: 두 물건을 책상에 가지런히 놓아요"], "checks": ["나는 첫 수업을 찾을 수 있어요.", "나는 두 물건을 고를 수 있어요.", "나는 책상에 정돈할 수 있어요."]}]}, {"id": "D-09-COM", "month": 9, "domain": "의사소통", "title": "하루 속 도움 신호", "student_goal": "나는 등교나 수업 중 어려울 때 도움을 청할 수 있어요.", "key_rule": "등교와 수업에서 필요한 도움을 말해요", "routine": [["시작", "내가 오늘 일과를 읽어요."], ["살피기", "내가 어려운 일을 찾아요."], ["찾기", "내가 도움 카드를 찾아요."], ["요청", "내가 필요한 도움을 말해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 등교한 뒤에도 말해요", "prompt": "나는 등교나 수업 중 어려울 때 도움을 청할 수 있어요.", "lines": ["아침에는 챙길 일이 있어요.", "수업 중에도 어려운 일이 생길 수 있어요.", "도움이 필요하면 먼저 무엇이 어려운지 살펴요.", "잘 모르겠으면 도와주세요라고 말해요.", "해 줄 일을 알면 해 주세요라고 말해요.", "카드를 보고 말해도 괜찮아요."], "key_rule": "등교와 수업에서 필요한 도움을 말해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "도움이 필요해도 상대가 먼저 물을 때까지 기다려요.", "answer": "X", "reasons": ["먼저 말하면 안 되니까", "내가 먼저 부탁할 수 있으니까"], "reason_answer": 1, "explain": "내가 먼저 부탁할 수 있으니까", "clue": "내가 먼저 부탁할 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "아침과 수업의 도움", "prompt": "'등교'와 '수업' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "등교", "right_head": "수업", "rounds": [{"text": "글자를 모르겠어요", "side": "right"}, {"text": "지퍼가 걸렸어요", "side": "left"}, {"text": "도구가 모자라요", "side": "right"}, {"text": "준비물이 안 보여요", "side": "left"}], "key_rule": "어려운 때를 찾으면 먼저 말해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "수업 책이 없어요. 먼저 어떤 말을 할까요?", "choices": ["그냥 기다려요", "책을 찾게 도와주세요"], "answer": 1, "explain": "필요한 도움을 먼저 말해요.", "clue": "필요한 도움을 먼저 말해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 먼저 부탁", "prompt": "나라면 지퍼가 걸리면 어떻게 할까요?", "choices": ["억지로 잡아당겨요", "말이나 카드로 도움을 청해요", "가방을 두고 가요"], "answer": 1, "explain": "어려움을 살피고 먼저 도움을 청할 거예요.", "clue": "하늘이의 행동을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "도움 요청 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["살피기: 어려움을 찾아요", "고르기: 말이나 카드 골라요", "요구하기: 먼저 부탁해요"], "key_rule": "도와주세요 또는 해 주세요를 말해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 일과 도움 짝찾기", "prompt": "'가방 지퍼가 걸려요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["풀을 빌려 주세요", "읽는 것을 도와주세요", "도와주세요"], "answer": 2, "explain": "'가방 지퍼가 걸려요'일 때는 '도와주세요'라고 표현하거나 행동해요.", "clue": "등교와 수업에서 필요한 도움을 말해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 먼저 할 말 쓰기", "prompt": "'가방이 안 열려요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["읽는 것을 도와주세요", "도와주세요"], "answer": 1, "explain": "'가방이 안 열려요'일 때는 '도와주세요'라고 표현하거나 행동해요.", "clue": "등교와 수업에서 필요한 도움을 말해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교: 걸린 가방 지퍼를 보고 말해요", "수업: 모르는 글자를 보고 도움을 청해요", "집: 준비물이 안 보이면 먼저 부탁해요"], "checks": ["나는 어려운 때를 알아차릴 수 있어요.", "나는 필요한 도움을 먼저 말할 수 있어요.", "나는 집에서도 부탁할 수 있어요."]}]}, {"id": "D-09-IND", "month": 9, "domain": "자립생활", "title": "물건의 자리 찾기", "student_goal": "나는 수업 물건을 챙기고 책상과 사물함을 정리할 수 있어요.", "key_rule": "다음 수업 물건을 챙기고 제자리에 놓아요", "routine": [["시작", "내가 일과 점검표를 읽어요."], ["챙기기", "내가 수업 물건을 챙겨요."], ["책상", "내가 책상을 정리해요."], ["사물함", "내가 사물함을 정리해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "답답함", "sub": "이야기로 배우기 · 물건의 자리를 찾아요", "prompt": "나는 수업 물건을 챙기고 책상과 사물함을 정리할 수 있어요.", "lines": ["수업에 쓸 물건은 정해진 자리가 있어요.", "일과표를 보면 다음 수업을 알 수 있어요.", "나는 쓸 물건을 먼저 챙겨요.", "쓰지 않는 물건은 자리에 넣어요.", "책상과 사물함이 정돈되면 물건을 찾기 쉬워요.", "집에서도 가방과 책상을 정리할 수 있어요."], "key_rule": "다음 수업 물건을 챙기고 제자리에 놓아요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "수업에 쓰지 않는 물건도 책상에 모두 꺼내요.", "answer": "X", "reasons": ["많을수록 편하니까", "필요한 것만 꺼내야 하니까"], "reason_answer": 1, "explain": "필요한 것만 꺼내야 하니까", "clue": "필요한 것만 꺼내야 하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "물건을 둘 자리", "prompt": "'책상위'와 '사물함' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "책상위", "right_head": "사물함", "rounds": [{"text": "다음 수업 책", "side": "right"}, {"text": "지금 쓸 책", "side": "left"}, {"text": "지금 안 쓸 도구", "side": "right"}, {"text": "필통", "side": "left"}], "key_rule": "지금 쓸 것만 책상에 놓아요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "지금 쓰지 않는 책은 어디에 둘까요?", "choices": ["책상 한가운데", "사물함의 책 자리"], "answer": 1, "explain": "쓰지 않는 책은 표시된 자리에 넣어요.", "clue": "쓰지 않는 책은 표시된 자리에 넣어요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 정돈 시간", "prompt": "나라면 책상이 어지러울 때는?", "choices": ["점검표를 보고 정리해요", "모두 바닥에 내려요", "찾을 때까지 기다려요"], "answer": 0, "explain": "쓸 것을 꺼내고 안 쓸 것은 제자리에 둘 거예요.", "clue": "하늘이의 순서를 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "정리하는 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["일과 보기: 다음 수업 봐요", "챙기기: 쓸 물건 꺼내요", "제자리: 안 쓸 것 넣어요"], "key_rule": "점검표로 책상과 사물함을 확인해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 정리 자리 지도", "prompt": "'지금 쓸 책' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["책상", "사물함"], "answer": 0, "explain": "'지금 쓸 책'일 때는 '책상'라고 표현하거나 행동해요.", "clue": "다음 수업 물건을 챙기고 제자리에 놓아요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 자리 그리기", "prompt": "'책' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["사물함", "수업에 쓰면 책상"], "answer": 1, "explain": "'책'일 때는 '수업에 쓰면 책상'라고 표현하거나 행동해요.", "clue": "다음 수업 물건을 챙기고 제자리에 놓아요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["수업 전: 시간표를 보고 책과 필통을 챙겨요", "수업 뒤: 쓰지 않는 물건을 사물함에 넣어요", "하교 전: 가방과 책상을 스스로 살펴요"], "checks": ["나는 수업 물건을 챙길 수 있어요.", "나는 책상을 정리할 수 있어요.", "나는 사물함을 정리할 수 있어요."]}]}, {"id": "D-10-COM", "month": 10, "domain": "의사소통", "title": "내 선택을 또렷하게", "student_goal": "나는 질문을 듣고 내 생각과 좋아하는 것을 말할 수 있어요.", "key_rule": "좋아요, 싫어요, 더 좋아요를 분명히 말해요", "routine": [["시작", "내가 오늘 미션을 읽어요."], ["듣기", "내가 질문을 들어요."], ["고르기", "내가 내 생각을 골라요."], ["대답", "내가 내 생각을 말해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "아이디어", "sub": "이야기로 배우기 · 내 선택을 알려요", "prompt": "나는 질문을 듣고 내 생각과 좋아하는 것을 말할 수 있어요.", "lines": ["친구가 내게 무엇을 하고 싶은지 물을 수 있어요.", "나는 질문을 끝까지 들어요.", "하고 싶으면 좋아요라고 말할 수 있어요.", "하기 싫으면 지금은 싫어요라고 말할 수 있어요.", "좋아하는 것을 하나 골라도 돼요.", "내 생각을 말하면 친구가 나를 더 잘 알 수 있어요."], "key_rule": "좋아요, 싫어요, 더 좋아요를 분명히 말해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "질문을 들어도 남이 고른 대로 따라가요.", "answer": "X", "reasons": ["내 뜻은 중요하지 않으니까", "내 생각을 말할 수 있으니까"], "reason_answer": 1, "explain": "내 생각을 말할 수 있으니까", "clue": "내 생각을 말할 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "내 뜻을 나타내는 말", "prompt": "'함께해요'와 '다르게해요' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "함께해요", "right_head": "다르게해요", "rounds": [{"text": "지금은 싫어요", "side": "right"}, {"text": "그리기가 좋아요", "side": "left"}, {"text": "다른 것을 할래요", "side": "right"}, {"text": "이 활동을 할래요", "side": "left"}], "key_rule": "좋음, 싫음, 선호를 구분해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "나는 읽기를 더 좋아해요. 어떻게 말할까요?", "choices": ["아무거나요", "읽기를 더 하고 싶어요"], "answer": 1, "explain": "좋아하는 활동을 분명히 말해요.", "clue": "좋아하는 활동을 분명히 말해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 활동 선택", "prompt": "나라면 친구가 좋아하는 활동을 물으면?", "choices": ["내가 고른 것을 말해요", "아무 대답도 안 해요", "친구의 답만 따라 해요"], "answer": 0, "explain": "질문을 듣고 내가 고른 활동을 말할 거예요.", "clue": "하늘이가 한 일을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "대답하는 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["듣기: 질문을 들어요", "고르기: 내 뜻을 골라요", "말하기: 곧바로 말해요"], "key_rule": "질문 뒤 3초 안에 답을 시작해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 세 갈래 대답 찾기", "prompt": "'함께 그릴래요?' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["내 뜻을 말해요", "좋아요 또는 지금은 싫어요", "더 좋은 것을 말해요"], "answer": 1, "explain": "'함께 그릴래요?'일 때는 '좋아요 또는 지금은 싫어요'라고 표현하거나 행동해요.", "clue": "좋아요, 싫어요, 더 좋아요를 분명히 말해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 모둠 의견 쓰기", "prompt": "'그림 그리기' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["좋아요", "더 좋아요"], "answer": 0, "explain": "'그림 그리기'일 때는 '좋아요'라고 표현하거나 행동해요.", "clue": "좋아요, 싫어요, 더 좋아요를 분명히 말해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["수업: 모둠 활동 둘 중 하나를 골라 말해요", "쉬는 시간: 친구의 제안에 내 뜻을 답해요", "집: 식사 메뉴를 고르고 까닭을 말해요"], "checks": ["나는 질문을 듣고 답할 수 있어요.", "나는 싫을 때도 분명히 말할 수 있어요.", "나는 좋아하는 활동을 발표할 수 있어요."]}]}, {"id": "D-10-IND", "month": 10, "domain": "자립생활", "title": "급식 뒤까지 척척", "student_goal": "나는 차례를 지키고 식판을 치운 뒤 손과 이를 닦을 수 있어요.", "key_rule": "차례, 식판 정리, 위생을 이어서 해요", "routine": [["시작", "내가 급식 순서를 읽어요."], ["줄서기", "내가 차례대로 줄을 서요."], ["정리", "내가 식판을 제자리에 놓아요."], ["손씻기", "내가 손을 씻어요."], ["양치", "내가 이를 닦아요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "여기봐", "sub": "이야기로 배우기 · 식사 뒤에도 할 일이 있어요", "prompt": "나는 차례를 지키고 식판을 치운 뒤 손과 이를 닦을 수 있어요.", "lines": ["급식실로 갈 때는 차례를 지켜요.", "줄에서는 앞사람을 밀지 않아요.", "자리에 앉아 식사를 해요.", "식사가 끝나면 식판을 정리해요.", "손을 씻고 이를 닦아요.", "공공장소에서도 차례와 위생을 지켜요."], "key_rule": "차례, 식판 정리, 위생을 이어서 해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "식사를 끝내면 식판을 두고 바로 가요.", "answer": "X", "reasons": ["다 먹었으니까", "정리하고 손과 이를 돌봐야 하니까"], "reason_answer": 1, "explain": "정리하고 손과 이를 돌봐야 하니까", "clue": "정리하고 손과 이를 돌봐야 하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "식사 전후 내가 할 일", "prompt": "'식사할때'와 '식사한뒤' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "식사할때", "right_head": "식사한뒤", "rounds": [{"text": "식판 정리하기", "side": "right"}, {"text": "줄에서 차례 지키기", "side": "left"}, {"text": "손 씻기", "side": "right"}, {"text": "앞사람 밀지 않기", "side": "left"}], "key_rule": "식사 전후 순서를 스스로 지켜요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "식사를 마친 뒤 먼저 할 일은 무엇일까요?", "choices": ["식판을 그대로 둬요", "식판을 정리대에 놓아요"], "answer": 1, "explain": "식판을 치운 뒤 손과 이를 닦아요.", "clue": "식판을 치운 뒤 손과 이를 닦아요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 급식 차례", "prompt": "나라면 급식을 먹은 뒤 어떻게 할까요?", "choices": ["식판을 두고 가요", "순서도대로 정리하고 씻어요", "바로 뛰어가요"], "answer": 1, "explain": "식판을 놓고 손을 씻은 뒤 이를 닦을 거예요.", "clue": "둘째와 셋째 문단을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "식사 뒤 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["식판 정리: 정리대에 놓아요", "손 씻기: 비누로 씻어요", "양치하기: 이를 닦아요"], "key_rule": "순서도를 보고 실제로 실천해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 식사 순서 조각", "prompt": "'급식실에 들어갈 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["식판 정리", "손 씻기와 양치", "줄 서기"], "answer": 2, "explain": "'급식실에 들어갈 때'일 때는 '줄 서기'라고 표현하거나 행동해요.", "clue": "차례, 식판 정리, 위생을 이어서 해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 식후 동선 이어 보기", "prompt": "'정리대' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["손 씻기", "식판 놓기"], "answer": 1, "explain": "'정리대'일 때는 '식판 놓기'라고 표현하거나 행동해요.", "clue": "차례, 식판 정리, 위생을 이어서 해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["이동과 급식: 줄을 서고 앉아 먹어요", "식사 뒤: 실제 식판을 정리대에 놓아요", "세면대: 손을 씻고 이를 닦아요"], "checks": ["나는 차례를 지킬 수 있어요.", "나는 식판을 치울 수 있어요.", "나는 손과 이를 닦을 수 있어요."]}]}, {"id": "D-11-COM", "month": 11, "domain": "의사소통", "title": "내 뜻을 공손하게", "student_goal": "나는 원치 않는 일을 예의 바르게 거절할 수 있어요.", "key_rule": "원하지 않으면 공손히 거절해요", "routine": [["시작", "내가 오늘 미션을 읽어요."], ["생각", "내가 하고 싶은지 생각해요."], ["고르기", "내가 거절할 말을 골라요."], ["말하기", "내가 부드럽게 거절해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "안심", "sub": "이야기로 배우기 · 거절해도 괜찮아요", "prompt": "나는 원치 않는 일을 예의 바르게 거절할 수 있어요.", "lines": ["누군가 내게 같이 하자고 할 수 있어요.", "나는 하고 싶은지 생각할 수 있어요.", "원하지 않으면 거절해도 괜찮아요.", "나는 지금은 어려워요라고 말해요.", "목소리를 부드럽게 내요.", "상대도 내 말을 들을 수 있어요."], "key_rule": "원하지 않으면 공손히 거절해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "싫어도 상대가 권하면 꼭 해야 해요.", "answer": "X", "reasons": ["거절하면 안 되니까", "내 뜻을 공손히 말할 수 있으니까"], "reason_answer": 1, "explain": "내 뜻을 공손히 말할 수 있으니까", "clue": "내 뜻을 공손히 말할 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "내 뜻에 맞는 대답", "prompt": "'하고싶어요'와 '지금어려워요' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "하고싶어요", "right_head": "지금어려워요", "rounds": [{"text": "다른 책을 볼래요", "side": "right"}, {"text": "읽고 싶은 책이에요", "side": "left"}, {"text": "지금은 쉬고 싶어요", "side": "right"}, {"text": "함께 놀고 싶어요", "side": "left"}], "key_rule": "내 뜻을 생각한 뒤 공손하게 말해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "피곤한데 더 놀자고 해요. 뭐라고 할까요?", "choices": ["싫어, 가", "고마워요. 지금은 쉴래요"], "answer": 1, "explain": "뜻을 분명히 말하고 어조를 부드럽게 해요.", "clue": "뜻을 분명히 말하고 어조를 부드럽게 해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 공손한 거절", "prompt": "나라면 원치 않는 놀이를 권하면?", "choices": ["억지로 함께해요", "공손히 내 뜻을 말해요", "소리를 질러요"], "answer": 1, "explain": "고맙다고 말하고 지금은 어렵다고 전할 거예요.", "clue": "하늘이의 거절 말을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "공손히 거절하기", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["뜻 살피기: 원하는지 봐요", "말 고르기: 공손히 말해요", "전달하기: 차분히 말해요"], "key_rule": "고마워요. 지금은 어려워요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 거절 말 온도계", "prompt": "'쉬고 싶을 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["다른 책을 볼래요", "좋아요", "지금은 쉴래요"], "answer": 2, "explain": "'쉬고 싶을 때'일 때는 '지금은 쉴래요'라고 표현하거나 행동해요.", "clue": "원하지 않으면 공손히 거절해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 거절 문장 다듬기", "prompt": "'더 놀자고 할 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["이 책을 볼래요", "고마워요. 지금은 쉴래요"], "answer": 1, "explain": "'더 놀자고 할 때'일 때는 '고마워요. 지금은 쉴래요'라고 표현하거나 행동해요.", "clue": "원하지 않으면 공손히 거절해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["쉬는 시간: 원치 않는 놀이 제안에 답해요", "도서관: 다른 책 제안에 내 뜻을 말해요", "집: 원치 않는 놀이를 공손히 거절해요"], "checks": ["나는 거절이 필요한 때를 알 수 있어요.", "나는 공손한 말을 고를 수 있어요.", "나는 부드럽게 거절할 수 있어요."]}]}, {"id": "D-11-IND", "month": 11, "domain": "자립생활", "title": "멈추고 도움 신호", "student_goal": "나는 위험을 보면 멈추고 선생님께 도움을 청할 수 있어요.", "key_rule": "위험을 보면 멈추고 도움을 청해요", "routine": [["시작", "내가 안전 그림을 읽어요."], ["살피기", "내가 위험한 곳을 살펴요."], ["멈추기", "내가 위험하면 멈춰요."], ["요청", "내가 선생님께 도움을 청해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "깜짝놀람", "sub": "이야기로 배우기 · 위험을 보면 멈춰요", "prompt": "나는 위험을 보면 멈추고 선생님께 도움을 청할 수 있어요.", "lines": ["학교에는 여러 시설과 도구가 있어요.", "안내 그림을 보면 안전한 쓰임을 알 수 있어요.", "바닥이 미끄러우면 가까이 가지 않아요.", "위험하다고 느끼면 먼저 멈춰요.", "혼자 해결하기 어려우면 선생님께 말해요.", "말이 막히면 비상 카드를 보여 줄 수 있어요."], "key_rule": "위험을 보면 멈추고 도움을 청해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "위험한 물건은 혼자 바로 만져서 치워요.", "answer": "X", "reasons": ["빨리 치워야 하니까", "멈추고 교사에게 알려야 하니까"], "reason_answer": 1, "explain": "멈추고 교사에게 알려야 하니까", "clue": "멈추고 교사에게 알려야 하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "안전한 사용과 멈춤", "prompt": "'안전하게'와 '도움청하기' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "안전하게", "right_head": "도움청하기", "rounds": [{"text": "날카로운 물건 발견", "side": "right"}, {"text": "가위 손잡이 잡기", "side": "left"}, {"text": "바닥에 물이 보임", "side": "right"}, {"text": "복도에서 걷기", "side": "left"}], "key_rule": "위험을 보면 거리를 두고 알려요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "복도 바닥이 젖었어요. 어떻게 할까요?", "choices": ["뛰어서 지나가요", "멈추고 교사에게 말해요"], "answer": 1, "explain": "미끄러운 곳을 피하고 도움을 요청해요.", "clue": "미끄러운 곳을 피하고 도움을 요청해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 안전한 멈춤", "prompt": "나라면 젖은 바닥을 보면?", "choices": ["멈추고 교사에게 알려요", "빨리 뛰어가요", "손으로 만져 봐요"], "answer": 0, "explain": "멈춰 물러나고 교사에게 알릴 거예요.", "clue": "둘째와 셋째 문단을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "위험할 때 순서", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["멈추기: 손발을 멈춰요", "떨어지기: 한 걸음 물러나요", "알리기: 교사에게 말해요"], "key_rule": "위험을 보면 10초 안에 도움을 청해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 위험 표지 찾기", "prompt": "'가위를 쓸 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["멈춰요", "교사에게 알려요", "손잡이를 잡아요"], "answer": 2, "explain": "'가위를 쓸 때'일 때는 '손잡이를 잡아요'라고 표현하거나 행동해요.", "clue": "위험을 보면 멈추고 도움을 청해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 안전 행동 고르기", "prompt": "'가위' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["손잡이 잡기", "멈추고 알리기"], "answer": 0, "explain": "'가위'일 때는 '손잡이 잡기'라고 표현하거나 행동해요.", "clue": "위험을 보면 멈추고 도움을 청해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["교실: 가위 손잡이를 잡고 안전하게 써요", "복도: 젖은 바닥 안내를 보고 멈춰요", "이동: 위험 표지를 보면 교사에게 말해요"], "checks": ["나는 도구를 안전하게 쓸 수 있어요.", "나는 위험하면 멈출 수 있어요.", "나는 교사에게 도움을 청할 수 있어요."]}]}, {"id": "D-12-COM", "month": 12, "domain": "의사소통", "title": "새 교실 질문 탐험", "student_goal": "나는 나를 소개하고 궁금한 것을 물을 수 있어요.", "key_rule": "새 환경을 살피고 직접 질문해요", "routine": [["시작", "내가 안내 자료를 읽어요."], ["살피기", "내가 새 교실을 살펴요."], ["소개", "내가 나를 소개해요."], ["질문", "내가 궁금한 것을 물어요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 새 학교에서 물어요", "prompt": "나는 나를 소개하고 궁금한 것을 물을 수 있어요.", "lines": ["새 학교에는 처음 보는 교실이 있어요.", "모르는 곳이 있으면 궁금할 수 있어요.", "나는 먼저 인사하고 나를 소개해요.", "좋아하는 활동을 짧게 말해도 돼요.", "궁금한 곳은 어디에 있는지 물어요.", "질문 카드를 보며 말할 수도 있어요."], "key_rule": "새 환경을 살피고 직접 질문해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "새로운 곳이 궁금해도 묻지 않아요.", "answer": "X", "reasons": ["혼자 알아야 하니까", "질문하면 알 수 있으니까"], "reason_answer": 1, "explain": "질문하면 알 수 있으니까", "clue": "질문하면 알 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "새 학교에서 알아볼 곳", "prompt": "'장소'와 '물어볼말' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "장소", "right_head": "물어볼말", "rounds": [{"text": "이 교실은 어디인가요?", "side": "right"}, {"text": "교실 표지", "side": "left"}, {"text": "급식실은 어디인가요?", "side": "right"}, {"text": "급식실 위치", "side": "left"}], "key_rule": "안내 자료를 보고 궁금한 곳을 정해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "다음 수업 교실이 궁금해요. 어떻게 할까요?", "choices": ["말없이 따라가요", "다음 교실은 어디인가요?"], "answer": 1, "explain": "궁금한 장소를 구체적으로 물어요.", "clue": "궁금한 장소를 구체적으로 물어요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 새 학교 질문", "prompt": "나라면 새 교실이 궁금할 때는?", "choices": ["소개하고 위치를 물어요", "그냥 돌아가요", "아무 교실이나 들어가요"], "answer": 0, "explain": "먼저 인사와 소개를 하고 위치를 물을 거예요.", "clue": "하늘이의 말 순서를 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "소개하고 묻기", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["인사하기: 안녕하세요", "소개하기: 나를 알려요", "질문하기: 궁금한 점 물어요"], "key_rule": "소개한 뒤 질문을 하나 이상 해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 궁금한 곳 질문 릴레이", "prompt": "'교실 표지를 몰라요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["급식실은 어디인가요?", "다음 수업은 무엇인가요?", "이 교실은 어디인가요?"], "answer": 2, "explain": "'교실 표지를 몰라요'일 때는 '이 교실은 어디인가요?'라고 표현하거나 행동해요.", "clue": "새 환경을 살피고 직접 질문해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 소개 뒤 한 가지 묻기", "prompt": "'좋아하는 활동' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["누구에게 물으면 되나요?", "교실은 어디인가요?"], "answer": 1, "explain": "'좋아하는 활동'일 때는 '교실은 어디인가요?'라고 표현하거나 행동해요.", "clue": "새 환경을 살피고 직접 질문해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["수업: 안내 자료에서 궁금한 교실을 찾아요", "방문: 안내자에게 나를 소개해요", "방문: 궁금한 곳을 하나 이상 물어요"], "checks": ["나는 안내 자료를 살필 수 있어요.", "나는 나를 소개할 수 있어요.", "나는 궁금한 점을 물을 수 있어요."]}]}, {"id": "D-12-IND", "month": 12, "domain": "자립생활", "title": "다음 교실 길잡이", "student_goal": "나는 시간표를 보고 교실을 찾아 수업을 준비할 수 있어요.", "key_rule": "시간표와 안내도를 보고 이동해요", "routine": [["시작", "내가 시간표를 읽어요."], ["찾기", "내가 다음 교실을 찾아요."], ["준비", "내가 수업 물건을 챙겨요."], ["이동", "내가 길을 따라 이동해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 다음 교실로 가요", "prompt": "나는 시간표를 보고 교실을 찾아 수업을 준비할 수 있어요.", "lines": ["새 학교에는 여러 교실이 있어요.", "시간표를 보면 다음 수업을 알 수 있어요.", "지도에서 다음 교실의 위치를 찾아요.", "이동할 때는 복도에서 천천히 걸어요.", "교실에 도착하면 수업 물건을 꺼내요.", "길이 헷갈리면 안내 표지를 다시 봐요."], "key_rule": "시간표와 안내도를 보고 이동해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "다음 수업 장소를 모르더라도 바로 뛰어가요.", "answer": "X", "reasons": ["늦으면 안 되니까", "시간표와 표지를 확인해야 하니까"], "reason_answer": 1, "explain": "시간표와 표지를 확인해야 하니까", "clue": "시간표와 표지를 확인해야 하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "이동 전에 볼 것", "prompt": "'시간표'와 '안내도' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "시간표", "right_head": "안내도", "rounds": [{"text": "지금 위치", "side": "right"}, {"text": "다음 수업", "side": "left"}, {"text": "다음 교실", "side": "right"}, {"text": "시작할 때", "side": "left"}], "key_rule": "시간표와 안내도로 길을 정해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "다음 교실이 낯설어요. 먼저 무엇을 볼까요?", "choices": ["친구만 따라가요", "시간표와 안내도를 봐요"], "answer": 1, "explain": "다음 수업과 교실 위치를 확인해요.", "clue": "다음 수업과 교실 위치를 확인해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 새 교실 이동", "prompt": "나라면 새 교실로 갈 때는?", "choices": ["시간표와 지도를 봐요", "무작정 뛰어가요", "친구만 따라가요"], "answer": 0, "explain": "시간표와 지도를 보고 표지를 따라갈 거예요.", "clue": "둘째 문단을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "새 교실로 이동", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["확인하기: 시간표를 봐요", "길 찾기: 표지를 찾아요", "준비하기: 물건을 꺼내요"], "key_rule": "스스로 이동해 수업을 준비해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 시간표 길 잇기", "prompt": "'다음 수업이 궁금해요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["표지 확인", "시간표", "안내도"], "answer": 1, "explain": "'다음 수업이 궁금해요'일 때는 '시간표'라고 표현하거나 행동해요.", "clue": "시간표와 안내도를 보고 이동해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 이동 순서 짜기", "prompt": "'시간표' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["다음 교실", "다음 수업"], "answer": 1, "explain": "'시간표'일 때는 '다음 수업'라고 표현하거나 행동해요.", "clue": "시간표와 안내도를 보고 이동해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["교실: 시간표를 보고 다음 수업을 찾아요", "복도: 표지를 따라 해당 교실로 걸어요", "새 교실: 물건을 꺼내 자리에 앉아요"], "checks": ["나는 다음 수업을 찾을 수 있어요.", "나는 안내도를 보고 이동할 수 있어요.", "나는 교실에서 준비할 수 있어요."]}]}, {"id": "D-01-COM", "month": 1, "domain": "의사소통", "title": "어디서든 내 말로", "student_goal": "나는 집과 학교에서 묻고 답하고 부탁할 수 있어요.", "key_rule": "묻고, 답하고, 거절하고, 요구해요", "routine": [["시작", "내가 오늘 상황을 읽어요."], ["생각", "내가 할 말을 생각해요."], ["표현", "내가 묻거나 답하거나 부탁해요."], ["거절", "싫을 때는 정중히 말해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "소중함", "sub": "이야기로 배우기 · 여러 곳에서 내 말을 써요", "prompt": "나는 집과 학교에서 묻고 답하고 부탁할 수 있어요.", "lines": ["집에서도 학교에서도 말할 일이 있어요.", "필요한 것이 있으면 부탁할 수 있어요.", "누가 물으면 내 생각을 대답해요.", "원하지 않으면 정중히 거절해요.", "모르면 질문할 수 있어요.", "새 학교에서도 같은 말을 쓸 수 있어요."], "key_rule": "묻고, 답하고, 거절하고, 요구해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "장소가 바뀌면 내가 할 말을 기다려야 해요.", "answer": "X", "reasons": ["새 장소에서는 말하기 어려우니까", "어디서나 내 뜻을 말할 수 있으니까"], "reason_answer": 1, "explain": "어디서나 내 뜻을 말할 수 있으니까", "clue": "어디서나 내 뜻을 말할 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "상황에 맞는 내 말", "prompt": "'알아볼때'와 '뜻전할때' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "알아볼때", "right_head": "뜻전할때", "rounds": [{"text": "필요한 도구 부탁", "side": "right"}, {"text": "교실 위치 묻기", "side": "left"}, {"text": "제안에 답하기", "side": "right"}, {"text": "다음 일과 묻기", "side": "left"}], "key_rule": "상황을 보고 내 말을 스스로 골라요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "친구 제안이 싫어요. 어떤 말을 할까요?", "choices": ["그냥 따라가요", "고마워요. 지금은 쉴래요"], "answer": 1, "explain": "원하지 않으면 정중히 거절해요.", "clue": "원하지 않으면 정중히 거절해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 여러 가지 말", "prompt": "나라면 필요한 풀이 없을 때는?", "choices": ["풀을 빌려 달라고 해요", "아무 말 없이 기다려요", "수업을 그만둬요"], "answer": 0, "explain": "필요한 물건을 먼저 부탁할 거예요.", "clue": "첫째 문단을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "내 말 점검하기", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["상황 보기: 무슨 일인지 봐요", "뜻 고르기: 내 뜻을 골라요", "먼저 말하기: 스스로 말해요"], "key_rule": "질문, 거절, 요구를 먼저 해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 네 가지 말 신호등", "prompt": "'도구가 필요해요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["거절", "요구", "질문"], "answer": 1, "explain": "'도구가 필요해요'일 때는 '요구'라고 표현하거나 행동해요.", "clue": "묻고, 답하고, 거절하고, 요구해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 내 말 네 칸 채우기", "prompt": "'도구가 필요할 때' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["지금은 어려워요", "도구를 빌려 주세요"], "answer": 1, "explain": "'도구가 필요할 때'일 때는 '도구를 빌려 주세요'라고 표현하거나 행동해요.", "clue": "묻고, 답하고, 거절하고, 요구해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["수업: 도구를 부탁하고 모르는 것을 물어요", "쉬는 시간: 제안에 답하거나 거절해요", "집과 마을: 필요한 말과 질문을 먼저 해요"], "checks": ["나는 필요한 것을 부탁할 수 있어요.", "나는 질문과 대답을 할 수 있어요.", "나는 공손히 거절할 수 있어요."]}]}, {"id": "D-01-IND", "month": 1, "domain": "자립생활", "title": "새 하루 혼자 챙기기", "student_goal": "나는 이동, 식사, 안전 일을 스스로 챙길 수 있어요.", "key_rule": "일과, 이동, 식사, 위생을 스스로 해요", "routine": [["시작", "내가 오늘 일과를 읽어요."], ["준비", "내가 필요한 물건을 챙겨요."], ["이동", "내가 다음 장소로 이동해요."], ["관리", "내가 식사 뒤 자리를 정리해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "따봉", "sub": "이야기로 배우기 · 새 일과도 해 볼 수 있어요", "prompt": "나는 이동, 식사, 안전 일을 스스로 챙길 수 있어요.", "lines": ["하루에는 여러 할 일이 있어요.", "나는 일과표에서 다음 일을 찾아요.", "필요한 물건을 챙겨 이동해요.", "식사 뒤에는 내 자리와 몸을 돌봐요.", "위험한 곳에서는 멈추고 도움을 청해요.", "새 학교에서도 같은 순서를 쓸 수 있어요."], "key_rule": "일과, 이동, 식사, 위생을 스스로 해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "새로운 일과에서는 누가 시킬 때까지 기다려요.", "answer": "X", "reasons": ["혼자 하면 틀릴 수 있으니까", "점검표를 보고 스스로 할 수 있으니까"], "reason_answer": 1, "explain": "점검표를 보고 스스로 할 수 있으니까", "clue": "점검표를 보고 스스로 할 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "하루의 두 가지 점검", "prompt": "'이동전'과 '식사뒤' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "이동전", "right_head": "식사뒤", "rounds": [{"text": "식판 정리", "side": "right"}, {"text": "다음 일과 확인", "side": "left"}, {"text": "손 씻기", "side": "right"}, {"text": "필요한 물건 챙김", "side": "left"}], "key_rule": "각 일과를 스스로 확인하고 실천해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "다음 교실로 갈 때 먼저 무엇을 할까요?", "choices": ["급하게 뛰어요", "시간표와 준비물을 봐요"], "answer": 1, "explain": "일과를 확인하고 안전하게 이동해요.", "clue": "일과를 확인하고 안전하게 이동해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하늘이의 혼자 챙긴 하루", "prompt": "나라면 젖은 바닥 표지를 보면?", "choices": ["멈추고 안전한 길로 가요", "그 위로 뛰어가요", "표지를 치워요"], "answer": 0, "explain": "멈추고 안전한 길을 찾아갈 거예요.", "clue": "둘째 문단을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "하루 자기 점검", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["일과 보기: 다음 일을 봐요", "스스로 하기: 안전하게 해요", "표시하기: 점검표에 써요"], "key_rule": "촉구 없이 시작하고 실제 수행만 표시해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 하루 순서 연결판", "prompt": "'등교 뒤' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["안전하게 걷기", "식판과 위생 챙기기", "다음 일과 확인"], "answer": 2, "explain": "'등교 뒤'일 때는 '다음 일과 확인'라고 표현하거나 행동해요.", "clue": "일과, 이동, 식사, 위생을 스스로 해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 새 하루 점검표 꾸리기", "prompt": "'등교' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["수업 물건 챙기기", "안전하게 걷기"], "answer": 0, "explain": "'등교'일 때는 '수업 물건 챙기기'라고 표현하거나 행동해요.", "clue": "일과, 이동, 식사, 위생을 스스로 해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교와 수업: 일과를 보고 물건을 챙겨요", "이동: 다음 교실로 안전하게 걸어가요", "급식 뒤: 식판을 치우고 손과 이를 닦아요"], "checks": ["나는 일과를 보고 준비할 수 있어요.", "나는 안전하게 이동할 수 있어요.", "나는 식사 뒤 몸을 돌볼 수 있어요."]}]}]}</script>
+<script>
+(() => {
+  "use strict";
+  const DATA = JSON.parse(document.getElementById("app-data").textContent);
+  const STORAGE_KEY = "iep_frenzy_v1_" + DATA.code;
+  const MONTHS = [8, 9, 10, 11, 12, 1];
+  const MEDIUM_LABELS = {
+    crayon: "크레용 그림책",
+    pixel: "16비트 픽셀 오락실",
+    swiss: "짝꿍 분류 보드",
+    riso: "리소그래프 카드",
+    blueprint: "청사진 조립소",
+    console: "실전 미션 콘솔"
+  };
+
+  let state = loadState();
+  let selectedMonth = 8;
+  let autoVoice = true;
+  let sfxOn = true;
+  let audioCtx = null;
+
+  // Active play session
+  let session = null; // { title, unit, queue: [...games], idx, streak, firstTryHits }
+  let currentSpokenText = "";
+
+  const el = (id) => document.getElementById(id);
+
+  function poseSrc(poseName) {
+    return DATA.poses[poseName] || DATA.poses["안녕"] || "";
+  }
+
+  function loadState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      return {
+        stars: raw.stars || {},      // unitId -> 1..3
+        plays: raw.plays || {},      // unitId -> count
+        lastPlayed: raw.lastPlayed || {},
+        logs: Array.isArray(raw.logs) ? raw.logs : []
+      };
+    } catch (_) {
+      return { stars: {}, plays: {}, lastPlayed: {}, logs: [] };
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+    updateScoreboard();
+  }
+
+  function unlockAudio() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  function playTone(kind) {
+    if (!sfxOn) return;
+    unlockAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const notes = {
+      slam: [[261.6, 0.08, "sawtooth"], [329.6, 0.08, "sawtooth"], [523.2, 0.16, "triangle"]],
+      good: [[523.2, 0.09, "triangle"], [659.2, 0.12, "triangle"], [783.9, 0.18, "sine"]],
+      tap: [[440, 0.06, "sine"]],
+      clue: [[330, 0.11, "sine"], [293.6, 0.14, "sine"]],
+      fanfare: [[523.2, 0.1, "triangle"], [659.2, 0.1, "triangle"], [783.9, 0.12, "triangle"], [1046.5, 0.28, "sine"]]
+    }[kind] || [[440, 0.05, "sine"]];
+
+    let offset = 0;
+    for (const [freq, dur, type] of notes) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now + offset);
+      gain.gain.setValueAtTime(0.11, now + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + offset);
+      osc.stop(now + offset + dur + 0.02);
+      offset += dur * 0.85;
+    }
+  }
+
+  function speak(text, force = false) {
+    currentSpokenText = text || "";
+    if (!text) return;
+    if (!autoVoice && !force) return;
+    if (!("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace(/[⭕❌★●▲⚡💡🔊]/g, " "));
+      u.lang = "ko-KR";
+      u.rate = 0.94;
+      u.pitch = 1.04;
+      const box = el("promptBox");
+      u.onstart = () => box && box.classList.add("speaking-glow");
+      u.onend = () => box && box.classList.remove("speaking-glow");
+      u.onerror = () => box && box.classList.remove("speaking-glow");
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function updateScoreboard() {
+    const total = Object.values(state.stars).reduce((a, b) => a + (Number(b) || 0), 0);
+    el("totalStars").textContent = `${total} / ${DATA.units.length * 3}`;
+  }
+
+  /* ================= HOME STAGE ================= */
+  function renderHome() {
+    el("homeHostImg").src = poseSrc("안녕");
+    updateScoreboard();
+
+    const bar = el("monthBar");
+    bar.replaceChildren();
+    for (const m of MONTHS) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "month-btn";
+      btn.setAttribute("aria-pressed", String(m === selectedMonth));
+      const mUnits = DATA.units.filter((u) => u.month === m);
+      const earned = mUnits.reduce((acc, u) => acc + (state.stars[u.id] || 0), 0);
+      btn.innerHTML = `${m}월<span class="month-dot">★ ${earned}/6</span>`;
+      btn.addEventListener("click", () => {
+        playTone("tap");
+        selectedMonth = m;
+        renderHome();
+      });
+      bar.appendChild(btn);
+    }
+
+    const grid = el("cartridgeGrid");
+    grid.replaceChildren();
+    for (const dom of ["의사소통", "자립생활"]) {
+      const unit = DATA.units.find((u) => u.month === selectedMonth && u.domain === dom);
+      if (!unit) continue;
+      const earned = state.stars[unit.id] || 0;
+      const plays = state.plays[unit.id] || 0;
+      const card = document.createElement("article");
+      card.className = "cartridge " + (dom === "의사소통" ? "dom-com" : "dom-ind");
+
+      let starsHtml = "";
+      for (let i = 1; i <= 3; i++) {
+        starsHtml += `<span class="${i <= earned ? "lit" : ""}">★</span>`;
+      }
+
+      card.innerHTML = `
+        <div>
+          <div class="cart-top">
+            <span class="dom-tag">${dom === "의사소통" ? "💬 의사소통" : "🌱 자립생활"} · ${unit.month}월</span>
+            <span class="cart-stars" aria-label="별 ${earned}개">${starsHtml}</span>
+          </div>
+          <h3 class="cart-title">${escapeHtml(unit.title)}</h3>
+          <p class="cart-goal">${escapeHtml(unit.student_goal)}</p>
+          <div style="margin-top:8px;font-size:14px;color:#475569;font-family:var(--font-body);font-weight:700;">
+            핵심 약속: ${escapeHtml(unit.key_rule)} ${plays ? `· 복습 ${plays}회` : "· 새 스테이지"}
+          </div>
+        </div>
+        <div class="cart-actions">
+          <button type="button" class="play-btn primary" data-mode="full">🎬 처음부터 배우기</button>
+          <button type="button" class="play-btn secondary" data-mode="review">🎮 게임만 복습</button>
+        </div>
+      `;
+      card.querySelector('[data-mode="full"]').addEventListener("click", () => startUnitSession(unit, false));
+      card.querySelector('[data-mode="review"]').addEventListener("click", () => startUnitSession(unit, true));
+      grid.appendChild(card);
+    }
+  }
+
+  /* ================= SESSION LAUNCHERS ================= */
+  function startUnitSession(unit, reviewOnly) {
+    unlockAudio();
+    const games = reviewOnly
+      ? unit.games.filter((g) => g.kind !== "story_cue")
+      : unit.games.slice();
+    session = {
+      mode: reviewOnly ? "unit_review" : "unit_full",
+      title: `${unit.month}월 ${unit.domain} · ${unit.title}`,
+      unit,
+      queue: games.map((g) => ({ ...g, _unit: unit })),
+      idx: 0,
+      streak: 0,
+      cleanHits: 0
+    };
+    el("homeView").hidden = true;
+    el("tvView").hidden = false;
+    runCurrentMicrogame();
+  }
+
+  function startQuickFrenzy() {
+    unlockAudio();
+    // Prioritize unplayed or lowest-star units across domains for short working-memory spaced review
+    const pool = [];
+    const sortedUnits = DATA.units.slice().sort((a, b) => {
+      const sa = state.stars[a.id] || 0;
+      const sb = state.stars[b.id] || 0;
+      if (sa !== sb) return sa - sb;
+      return (state.lastPlayed[a.id] || 0) - (state.lastPlayed[b.id] || 0);
+    });
+    for (const u of sortedUnits) {
+      const candidates = u.games.filter((g) => ["ox_quiz", "choice_card", "compare_pick", "step_order", "bingo_pick"].includes(g.kind));
+      if (candidates.length) {
+        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+        pool.push({ ...pick, _unit: u });
+      }
+      if (pool.length >= 5) break;
+    }
+    session = {
+      mode: "quick_frenzy",
+      title: "⚡ 오늘의 반짝 복습 5판 쇼",
+      unit: pool[0] ? pool[0]._unit : DATA.units[0],
+      queue: pool,
+      idx: 0,
+      streak: 0,
+      cleanHits: 0
+    };
+    el("homeView").hidden = true;
+    el("tvView").hidden = false;
+    runCurrentMicrogame();
+  }
+
+  /* ================= MICROGAME ENGINE ================= */
+  function renderFuse() {
+    const knots = el("fuseKnots");
+    knots.replaceChildren();
+    session.queue.forEach((_, i) => {
+      const k = document.createElement("span");
+      k.className = "fuse-knot" + (i < session.idx ? " done" : i === session.idx ? " active" : "");
+      knots.appendChild(k);
+    });
+    el("streakBadge").textContent = `🔥 ${session.streak}연속`;
+  }
+
+  function triggerCommandSlam(cmdText) {
+    const banner = el("cmdBanner");
+    banner.textContent = cmdText;
+    banner.classList.remove("slamming");
+    void banner.offsetWidth;
+    banner.classList.add("slamming");
+    playTone("slam");
+    setTimeout(() => {
+      banner.classList.remove("slamming");
+    }, 760);
+  }
+
+  function runCurrentMicrogame() {
+    if (!session) return;
+    if (session.idx >= session.queue.length) {
+      renderFinale();
+      return;
+    }
+    const game = session.queue[session.idx];
+    session.unit = game._unit || session.unit;
+    game._hadMistake = false;
+
+    el("tvUnitTitle").textContent = `${session.unit.month}월 ${session.unit.domain} · ${session.unit.title}`;
+    el("tvRoundCounter").textContent = `${session.idx + 1} / ${session.queue.length}`;
+    el("tvScreen").setAttribute("data-medium", game.medium || "crayon");
+    el("mediumTag").textContent = MEDIUM_LABELS[game.medium] || "마이크로게임";
+    el("gameHostRow").hidden = false;
+    el("gameHostImg").src = poseSrc(game.pose || "여기봐");
+    el("promptSub").textContent = game.sub || session.unit.title;
+    el("promptMain").textContent = game.prompt || "";
+    el("feedbackArea").replaceChildren();
+    el("gameBody").replaceChildren();
+
+    renderFuse();
+    triggerCommandSlam(game.cmd || "출발");
+
+    const builders = {
+      story_cue: buildStoryCue,
+      ox_quiz: buildOxQuiz,
+      compare_pick: buildComparePick,
+      choice_card: buildChoiceCard,
+      step_order: buildStepOrder,
+      bingo_pick: buildBingoPick,
+      mission_check: buildMissionCheck
+    };
+    (builders[game.kind] || buildStoryCue)(game);
+  }
+
+  function showFeedback(isGood, message, poseName, onNextLabel, onNext) {
+    const area = el("feedbackArea");
+    area.replaceChildren();
+    el("gameHostImg").src = poseSrc(poseName || (isGood ? "따봉" : "안심"));
+    if (isGood) {
+      playTone("good");
+    } else {
+      playTone("clue");
+    }
+    const card = document.createElement("div");
+    card.className = "feedback-card " + (isGood ? "good" : "clue");
+    card.innerHTML = `<div class="feedback-text">${escapeHtml(message)}</div>`;
+    if (onNext) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "next-action-btn";
+      btn.textContent = onNextLabel || "다음 ▶";
+      btn.addEventListener("click", () => {
+        playTone("tap");
+        onNext();
+      });
+      card.appendChild(btn);
+    }
+    area.appendChild(card);
+    speak(message);
+  }
+
+  function completeGame(game) {
+    if (!game._hadMistake) session.cleanHits += 1;
+    session.streak += 1;
+    renderFuse();
+  }
+
+  function advanceGame() {
+    session.idx += 1;
+    runCurrentMicrogame();
+  }
+
+  /* 1. CRAYON STORY & MEMORY CUE */
+  function buildStoryCue(game) {
+    const body = el("gameBody");
+    let lineIdx = 0;
+    const lines = game.lines && game.lines.length ? game.lines : [session.unit.student_goal];
+
+    function drawLine() {
+      body.replaceChildren();
+      const card = document.createElement("div");
+      card.className = "story-card";
+      card.innerHTML = `
+        <span class="story-step-badge">이야기 카드 ${lineIdx + 1} / ${lines.length}</span>
+        <p class="story-sentence">${escapeHtml(lines[lineIdx])}</p>
+        <div class="key-rule-banner">⭐ 핵심 약속: ${escapeHtml(game.key_rule || session.unit.key_rule)}</div>
+        <div class="story-nav">
+          ${lineIdx > 0 ? '<button type="button" class="pill-btn" id="prevStoryBtn">◀ 이전</button>' : ""}
+          <button type="button" class="pill-btn" id="listenStoryBtn">🔊 이 문장 듣기</button>
+          <button type="button" class="next-action-btn" id="nextStoryBtn">${lineIdx < lines.length - 1 ? "다음 문장 ▶" : "기억 완료 ▶"}</button>
+        </div>
+      `;
+      body.appendChild(card);
+      speak(lines[lineIdx]);
+
+      const prevB = card.querySelector("#prevStoryBtn");
+      if (prevB) prevB.addEventListener("click", () => { playTone("tap"); lineIdx--; drawLine(); });
+      card.querySelector("#listenStoryBtn").addEventListener("click", () => speak(lines[lineIdx], true));
+      card.querySelector("#nextStoryBtn").addEventListener("click", () => {
+        playTone("tap");
+        if (lineIdx < lines.length - 1) {
+          lineIdx++;
+          drawLine();
+        } else {
+          completeGame(game);
+          advanceGame();
+        }
+      });
+    }
+    setTimeout(drawLine, 220);
+  }
+
+  /* 2. PIXEL ARCADE O/X (+ OPTIONAL WHY BONUS) */
+  function buildOxQuiz(game) {
+    const body = el("gameBody");
+    const grid = document.createElement("div");
+    grid.className = "ox-grid";
+    grid.innerHTML = `
+      <button type="button" class="ox-btn btn-o" data-val="O">⭕<span class="sub">맞아요 (참)</span></button>
+      <button type="button" class="ox-btn btn-x" data-val="X">❌<span class="sub">아니에요 (거짓)</span></button>
+    `;
+    body.appendChild(grid);
+    setTimeout(() => speak(`${game.prompt} 맞으면 동그라미, 아니면 엑스를 눌러 보세요.`), 250);
+
+    grid.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pick = btn.dataset.val;
+        if (pick === game.answer) {
+          grid.querySelectorAll("button").forEach((b) => (b.disabled = true));
+          if (game.reasons && game.reasons.length >= 2) {
+            showReasonStep(game);
+          } else {
+            completeGame(game);
+            showFeedback(true, `정답이에요. ${game.explain || ""}`, "따봉", "다음 게임 ▶", advanceGame);
+          }
+        } else {
+          game._hadMistake = true;
+          session.streak = 0;
+          renderFuse();
+          showFeedback(false, `잠깐 힌트! ${game.clue || game.explain || "핵심 약속을 떠올리며 반대쪽 버튼을 눌러 봐요."}`, "안심");
+        }
+      });
+    });
+  }
+
+  function showReasonStep(game) {
+    playTone("good");
+    const body = el("gameBody");
+    body.replaceChildren();
+    el("promptSub").textContent = "보너스 이유 찾기";
+    el("promptMain").textContent = "맞았어요! 왜 그럴까요?";
+    const list = document.createElement("div");
+    list.className = "choice-list";
+    game.reasons.forEach((rText, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice-btn";
+      b.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${escapeHtml(rText)}</span>`;
+      b.addEventListener("click", () => {
+        if (idx === game.reason_answer) {
+          b.classList.add("correct");
+          list.querySelectorAll("button").forEach((x) => (x.disabled = true));
+          completeGame(game);
+          showFeedback(true, `맞아요. ${rText}`, "해냈다", "다음 게임 ▶", advanceGame);
+        } else {
+          b.classList.add("wrong");
+          game._hadMistake = true;
+          showFeedback(false, `다른 이유 카드를 읽어 볼까요? ${game.explain || ""}`, "아이디어");
+        }
+      });
+      list.appendChild(b);
+    });
+    body.appendChild(list);
+    speak("맞았어요. 왜 그런지 이유도 골라 볼까요?");
+  }
+
+  /* 3. SWISS SPLIT-BUCKET COMPARE SORT */
+  function buildComparePick(game) {
+    const body = el("gameBody");
+    let itemIdx = 0;
+    const rounds = game.rounds || [];
+
+    function drawRound() {
+      body.replaceChildren();
+      el("feedbackArea").replaceChildren();
+      const cur = rounds[itemIdx];
+      const target = document.createElement("div");
+      target.className = "bucket-target-card";
+      target.innerHTML = `<div style="font-size:15px;color:#6d28d9;margin-bottom:4px;">카드 ${itemIdx + 1} / ${rounds.length}</div>${escapeHtml(cur.text)}`;
+      const bGrid = document.createElement("div");
+      bGrid.className = "bucket-grid";
+      bGrid.innerHTML = `
+        <button type="button" class="bucket-btn b-left" data-side="left">${escapeHtml(game.left_head)}</button>
+        <button type="button" class="bucket-btn b-right" data-side="right">${escapeHtml(game.right_head)}</button>
+      `;
+      body.appendChild(target);
+      body.appendChild(bGrid);
+      speak(`${cur.text}. 어느 쪽일까요?`);
+
+      bGrid.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.side === cur.side) {
+            bGrid.querySelectorAll("button").forEach((x) => (x.disabled = true));
+            if (itemIdx < rounds.length - 1) {
+              playTone("good");
+              itemIdx++;
+              setTimeout(drawRound, 380);
+            } else {
+              completeGame(game);
+              showFeedback(true, `짝꿍 분류 성공! ${game.key_rule || ""}`, "따봉", "다음 게임 ▶", advanceGame);
+            }
+          } else {
+            game._hadMistake = true;
+            session.streak = 0;
+            renderFuse();
+            showFeedback(false, `다시 살펴봐요. '${cur.side === "left" ? game.left_head : game.right_head}' 쪽에 어울리는 행동이에요.`, "안심");
+          }
+        });
+      });
+    }
+    setTimeout(drawRound, 240);
+  }
+
+  /* 4. RISOGRAPH CHOICE CARD */
+  function buildChoiceCard(game) {
+    const body = el("gameBody");
+    const list = document.createElement("div");
+    list.className = "choice-list";
+    game.choices.forEach((cText, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${escapeHtml(cText)}</span>`;
+      btn.addEventListener("click", () => {
+        if (idx === game.answer) {
+          btn.classList.add("correct");
+          list.querySelectorAll("button").forEach((b) => (b.disabled = true));
+          completeGame(game);
+          showFeedback(true, `참 잘 골랐어요. ${game.explain || cText}`, "따봉", "다음 게임 ▶", advanceGame);
+        } else {
+          btn.classList.add("wrong");
+          game._hadMistake = true;
+          session.streak = 0;
+          renderFuse();
+          showFeedback(false, `힌트 카드! ${game.clue || game.explain || "핵심 약속에 맞는 행동을 골라 봐요."}`, "아이디어");
+        }
+      });
+      list.appendChild(btn);
+    });
+    body.appendChild(list);
+    setTimeout(() => speak(game.prompt), 240);
+  }
+
+  /* 5. BLUEPRINT TAP-TO-ORDER ROUTINE */
+  function buildStepOrder(game) {
+    const body = el("gameBody");
+    const correctSteps = game.steps;
+    const picked = [];
+    // Deterministic shuffle that isn't already sorted
+    const indexed = correctSteps.map((text, idx) => ({ text, idx }));
+    const shuffled = indexed.slice().sort((a, b) => ((a.idx * 7 + 3) % 5) - ((b.idx * 7 + 3) % 5));
+    if (shuffled.every((x, i) => x.idx === i) && shuffled.length > 1) {
+      shuffled.reverse();
+    }
+
+    function drawOrder() {
+      body.replaceChildren();
+      const slotsRow = document.createElement("div");
+      slotsRow.className = "slots-row";
+      correctSteps.forEach((_, i) => {
+        const slot = document.createElement("div");
+        const val = picked[i];
+        slot.className = "order-slot" + (val ? " filled" : "");
+        slot.innerHTML = `<span class="slot-idx">${i + 1}단계</span><span>${val ? escapeHtml(val.text) : "아래 카드를 탭해요"}</span>`;
+        slotsRow.appendChild(slot);
+      });
+
+      const pool = document.createElement("div");
+      pool.className = "chips-pool";
+      shuffled.forEach((item) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "step-chip";
+        chip.disabled = picked.some((p) => p.idx === item.idx);
+        chip.textContent = item.text;
+        chip.addEventListener("click", () => {
+          const expectedIdx = picked.length;
+          if (item.idx === expectedIdx) {
+            playTone("good");
+            picked.push(item);
+            el("feedbackArea").replaceChildren();
+            drawOrder();
+            if (picked.length === correctSteps.length) {
+              completeGame(game);
+              showFeedback(true, `순서 조립 완성! ${correctSteps.join(" → ")}`, "해냈다", "다음 게임 ▶", advanceGame);
+            }
+          } else {
+            game._hadMistake = true;
+            session.streak = 0;
+            renderFuse();
+            showFeedback(false, `${expectedIdx + 1}단계에 먼저 할 일은 '${correctSteps[expectedIdx]}'예요. 그 카드를 찾아 눌러 봐요.`, "아이디어");
+          }
+        });
+        pool.appendChild(chip);
+      });
+
+      body.appendChild(slotsRow);
+      body.appendChild(pool);
+    }
+    drawOrder();
+    setTimeout(() => speak(game.prompt), 240);
+  }
+
+  /* 6. GAME SHOW SIGNAL BINGO / TARGET PICK */
+  function buildBingoPick(game) {
+    const body = el("gameBody");
+    const goodSet = new Set(game.targets);
+    const found = new Set();
+    const needed = Math.min(goodSet.size, game.need || goodSet.size);
+
+    const status = document.createElement("div");
+    status.style.cssText = "font-size:18px;font-weight:800;text-align:center;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;";
+    const updateStatus = () => {
+      status.textContent = `알맞은 칸 찾기: ${found.size} / ${needed}개 찾았어요`;
+    };
+    updateStatus();
+
+    const grid = document.createElement("div");
+    grid.className = "bingo-grid";
+    game.cells.forEach((cellText, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bingo-cell";
+      btn.textContent = cellText;
+      btn.addEventListener("click", () => {
+        if (found.has(idx)) return;
+        if (goodSet.has(idx)) {
+          found.add(idx);
+          btn.classList.add("picked-good");
+          updateStatus();
+          if (found.size >= needed) {
+            grid.querySelectorAll("button").forEach((b) => (b.disabled = true));
+            completeGame(game);
+            showFeedback(true, `빙고 성공! 알맞은 장면을 모두 찾았어요.`, "해냈다", "다음 게임 ▶", advanceGame);
+          } else {
+            playTone("good");
+          }
+        } else {
+          btn.classList.add("picked-nope");
+          game._hadMistake = true;
+          showFeedback(false, `잠깐! ${game.clue || "오늘 목표에 맞는 칸만 골라 눌러 봐요."}`, "뭐지");
+        }
+      });
+      grid.appendChild(btn);
+    });
+
+    body.appendChild(status);
+    body.appendChild(grid);
+    setTimeout(() => speak(game.prompt), 240);
+  }
+
+  /* 7. REAL-LIFE MISSION & 3-STAR SELF-CHECK CONSOLE */
+  function buildMissionCheck(game) {
+    const body = el("gameBody");
+    const checkedMissions = new Set();
+    const ratings = new Array(game.checks.length).fill("");
+
+    const wrap = document.createElement("div");
+    wrap.className = "mission-box";
+
+    const mTitle = document.createElement("h3");
+    mTitle.style.margin = "0 0 8px";
+    mTitle.textContent = "🏃 오늘 내 하루에서 실천할 미션 (눌러서 약속해요)";
+    wrap.appendChild(mTitle);
+
+    game.missions.forEach((mText, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "mission-item";
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML = `<span>${escapeHtml(mText)}</span><span class="m-mark">⬜</span>`;
+      b.addEventListener("click", () => {
+        playTone("tap");
+        if (checkedMissions.has(idx)) {
+          checkedMissions.delete(idx);
+          b.setAttribute("aria-pressed", "false");
+          b.querySelector(".m-mark").textContent = "⬜";
+        } else {
+          checkedMissions.add(idx);
+          b.setAttribute("aria-pressed", "true");
+          b.querySelector(".m-mark").textContent = "✅";
+          speak(mText);
+        }
+      });
+      wrap.appendChild(b);
+    });
+
+    const scBox = document.createElement("div");
+    scBox.style.marginTop = "14px";
+    const scHead = document.createElement("h3");
+    scHead.style.margin = "0 0 6px";
+    scHead.textContent = "⭐ 스스로 점검표";
+    scBox.appendChild(scHead);
+
+    const opts = ["혼자 할 수 있어요", "도움 받아 해요", "더 연습할래요"];
+    game.checks.forEach((qText, qi) => {
+      const row = document.createElement("div");
+      row.className = "self-check-row";
+      row.innerHTML = `<p class="self-check-q">${escapeHtml(qText)}</p><div class="self-check-opts"></div>`;
+      const optWrap = row.querySelector(".self-check-opts");
+      opts.forEach((label) => {
+        const ob = document.createElement("button");
+        ob.type = "button";
+        ob.className = "sc-btn";
+        ob.setAttribute("aria-pressed", "false");
+        ob.textContent = label;
+        ob.addEventListener("click", () => {
+          playTone("tap");
+          ratings[qi] = label;
+          optWrap.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+          ob.setAttribute("aria-pressed", "true");
+        });
+        optWrap.appendChild(ob);
+      });
+      scBox.appendChild(row);
+    });
+    wrap.appendChild(scBox);
+
+    const finishBtn = document.createElement("button");
+    finishBtn.type = "button";
+    finishBtn.className = "next-action-btn";
+    finishBtn.style.cssText = "width:100%;margin-top:14px;";
+    finishBtn.textContent = "🏆 미션 점검 완료하고 별 받기";
+    finishBtn.addEventListener("click", () => {
+      if (checkedMissions.size === 0 || ratings.some((r) => !r)) {
+        showFeedback(false, "실전 미션을 한 개 이상 고르고, 스스로 점검표 세 줄에 모두 표시해 주세요.", "여기봐");
+        return;
+      }
+      session.selfCheckResult = ratings.slice();
+      completeGame(game);
+      advanceGame();
+    });
+    wrap.appendChild(finishBtn);
+    body.appendChild(wrap);
+    setTimeout(() => speak("오늘 내 하루에서 실천할 미션을 고르고 스스로 점검표에 표시해 보세요."), 240);
+  }
+
+  /* ================= FINALE CELEBRATION ================= */
+  function renderFinale() {
+    playTone("fanfare");
+    el("tvScreen").setAttribute("data-medium", "console");
+    el("cmdBanner").textContent = "참 잘했어요";
+    el("mediumTag").textContent = "스테이지 클리어";
+    el("gameHostRow").hidden = true;
+    el("feedbackArea").replaceChildren();
+
+    const ratio = session.queue.length ? session.cleanHits / session.queue.length : 1;
+    const earnedStars = ratio >= 0.75 ? 3 : ratio >= 0.4 ? 2 : 1;
+
+    if (session.mode !== "quick_frenzy" && session.unit) {
+      const uid = session.unit.id;
+      state.stars[uid] = Math.max(state.stars[uid] || 0, earnedStars);
+      state.plays[uid] = (state.plays[uid] || 0) + 1;
+      state.lastPlayed[uid] = Date.now();
+    } else {
+      // Quick frenzy awards at least 1-2 stars or logs review across sampled units
+      session.queue.forEach((g) => {
+        if (g._unit) {
+          const uid = g._unit.id;
+          state.plays[uid] = (state.plays[uid] || 0) + 1;
+          state.lastPlayed[uid] = Date.now();
+          state.stars[uid] = Math.max(state.stars[uid] || 0, 2);
+        }
+      });
+    }
+
+    state.logs.unshift({
+      time: new Date().toISOString().slice(0, 16).replace("T", " "),
+      title: session.title,
+      stars: earnedStars,
+      checks: session.selfCheckResult ? session.selfCheckResult.join(" / ") : "복습 완료"
+    });
+    state.logs = state.logs.slice(0, 60);
+    saveState();
+    renderTeacherLog();
+
+    const body = el("gameBody");
+    body.replaceChildren();
+    const card = document.createElement("div");
+    card.className = "finale-card";
+    card.innerHTML = `
+      <img src="${poseSrc("해냈다")}" alt="해냈다 웅쌤">
+      <div class="finale-stars">${"★".repeat(earnedStars)}${"☆".repeat(3 - earnedStars)}</div>
+      <h2 style="font-size:30px;margin:4px 0 8px;">멋져요! 끝까지 해냈어요</h2>
+      <p style="font-family:var(--font-body);font-weight:700;font-size:18px;margin:0 0 16px;">
+        <strong>${escapeHtml(session.unit.key_rule)}</strong><br>
+        오늘 익힌 약속을 학교와 집에서도 꼭 실천해 봐요.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+        <button type="button" class="play-btn secondary" id="replayStageBtn" style="padding:10px 20px;">🔁 게임 다시 복습</button>
+        <button type="button" class="next-action-btn" id="returnHomeBtn">🏠 무대로 돌아가기</button>
+      </div>
+    `;
+    body.appendChild(card);
+    speak(`멋져요. 끝까지 해냈어요. ${session.unit.key_rule}`);
+
+    card.querySelector("#replayStageBtn").addEventListener("click", () => {
+      playTone("tap");
+      if (session.mode === "quick_frenzy") startQuickFrenzy();
+      else startUnitSession(session.unit, true);
+    });
+    card.querySelector("#returnHomeBtn").addEventListener("click", closeTvToHome);
+  }
+
+  function closeTvToHome() {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    el("tvView").hidden = true;
+    el("homeView").hidden = false;
+    session = null;
+    renderHome();
+  }
+
+  /* ================= WORKING-MEMORY HINT MODAL ================= */
+  function openHintModal() {
+    if (!session || !session.unit) return;
+    playTone("tap");
+    const u = session.unit;
+    el("hintHostImg").src = poseSrc("아이디어");
+    el("hintUnitLabel").textContent = `${u.month}월 ${u.domain} · ${u.title}`;
+    el("hintCoreRule").textContent = u.key_rule || u.student_goal;
+    const list = el("hintRoutineList");
+    list.replaceChildren();
+    (u.routine || []).forEach((step) => {
+      const li = document.createElement("li");
+      li.textContent = `${step[0]}: ${step[1]}`;
+      list.appendChild(li);
+    });
+    el("hintModal").hidden = false;
+    speak(`핵심 약속. ${u.key_rule || u.student_goal}`, true);
+  }
+
+  /* ================= TEACHER PANEL ================= */
+  function renderTeacherLog() {
+    const completed = Object.keys(state.stars).length;
+    el("teacherSummary").textContent = `완료 단원: ${completed} / ${DATA.units.length}개 · 누적 기록: ${state.logs.length}건`;
+    const ul = el("teacherLogList");
+    ul.replaceChildren();
+    if (!state.logs.length) {
+      const li = document.createElement("li");
+      li.textContent = "아직 저장된 기록이 없습니다.";
+      ul.appendChild(li);
+      return;
+    }
+    state.logs.forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = `[${item.time}] ${item.title} (★${item.stars}) - ${item.checks}`;
+      ul.appendChild(li);
+    });
+  }
+
+  function exportCsv() {
+    const rows = [["시각", "단원", "별점", "점검결과"]];
+    state.logs.forEach((l) => rows.push([l.time, l.title, String(l.stars), l.checks]));
+    const csv = "\uFEFF" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${DATA.class_label}_복습기록.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* ================= EVENT WIRING ================= */
+  el("voiceToggle").addEventListener("click", () => {
+    autoVoice = !autoVoice;
+    el("voiceToggle").setAttribute("aria-pressed", String(autoVoice));
+    el("voiceToggle").textContent = autoVoice ? "🗣️ 자동 읽기 켜짐" : "🗣️ 자동 읽기 꺼짐";
+    if (!autoVoice && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  });
+  el("sfxToggle").addEventListener("click", () => {
+    sfxOn = !sfxOn;
+    el("sfxToggle").setAttribute("aria-pressed", String(sfxOn));
+    el("sfxToggle").textContent = sfxOn ? "🔊 효과음 켜짐" : "🔇 효과음 꺼짐";
+  });
+  el("quickFrenzyBtn").addEventListener("click", startQuickFrenzy);
+  el("backToStageBtn").addEventListener("click", closeTvToHome);
+  el("openHintBtn").addEventListener("click", openHintModal);
+  el("closeHintBtn").addEventListener("click", () => { el("hintModal").hidden = true; });
+  el("speakHintBtn").addEventListener("click", () => {
+    if (session && session.unit) speak(`${session.unit.key_rule}. ${(session.unit.routine || []).map((r) => r[1]).join(" ")}`, true);
+  });
+  el("replayVoiceBtn").addEventListener("click", () => speak(currentSpokenText || el("promptMain").textContent, true));
+
+  el("teacherToggleBtn").addEventListener("click", () => {
+    const p = el("teacherPanel");
+    p.hidden = !p.hidden;
+    el("teacherToggleBtn").setAttribute("aria-expanded", String(!p.hidden));
+    if (!p.hidden) renderTeacherLog();
+  });
+  el("exportCsvBtn").addEventListener("click", exportCsv);
+  el("resetProgressBtn").addEventListener("click", () => {
+    if (window.confirm("이 기기에 저장된 별점과 복습 기록을 모두 초기화할까요?")) {
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      renderHome();
+      renderTeacherLog();
+    }
+  });
+
+  renderHome();
+})();
+</script>
+</body>
+</html>

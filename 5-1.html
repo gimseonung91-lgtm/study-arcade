@@ -1,0 +1,2016 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>5-1 반짝 학습 오락실 · 2학기 개별화 학습</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff2e88'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23ffc928'%3E★%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --stage-bg: #260d54;
+  --stage-ray: #361475;
+  --ink: #1a1030;
+  --magenta: #ff2e88;
+  --gold: #ffc928;
+  --gold-dark: #d99b00;
+  --cyan: #1fd1d1;
+  --good: #22c55e;
+  --good-bg: #dcfce7;
+  --retry: #ff4d6d;
+  --card: #ffffff;
+  --outline: 5px solid #1a1030;
+  --shadow: 6px 6px 0 #1a1030;
+  --shadow-sm: 4px 4px 0 #1a1030;
+  --font-title: "Black Han Sans", "Jua", "Malgun Gothic", system-ui, sans-serif;
+  --font-ui: "Jua", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-body: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body {
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background-color: var(--stage-bg);
+  background-image: repeating-conic-gradient(from 0deg at 50% 28%, var(--stage-bg) 0deg 15deg, var(--stage-ray) 15deg 30deg);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--ink);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+button:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink) !important;
+}
+button:focus-visible {
+  outline: 4px solid var(--cyan);
+  outline-offset: 3px;
+}
+[hidden] { display: none !important; }
+
+.app-shell {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 14px 14px 56px;
+}
+
+/* Marquee Top Bar */
+.marquee {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(180deg, #ff3e96 0%, #d81b72 100%);
+  border: var(--outline);
+  border-radius: 22px;
+  padding: 10px 16px;
+  box-shadow: var(--shadow);
+  color: #fff;
+  position: relative;
+}
+.marquee-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bulb-row {
+  display: inline-flex;
+  gap: 6px;
+}
+.bulb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 8px var(--gold);
+  animation: blinkBulb 1.2s infinite alternate;
+}
+.bulb:nth-child(2) { animation-delay: 0.4s; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+.bulb:nth-child(3) { animation-delay: 0.8s; }
+@keyframes blinkBulb {
+  from { opacity: 0.55; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+.marquee-title {
+  font-family: var(--font-title);
+  font-size: clamp(22px, 4vw, 32px);
+  letter-spacing: 0.5px;
+  color: #fff;
+  text-shadow: 3px 3px 0 var(--ink);
+  margin: 0;
+}
+.top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pill-btn {
+  min-height: 44px;
+  padding: 6px 13px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill-btn[aria-pressed="true"] {
+  background: var(--gold);
+}
+.star-scoreboard {
+  background: var(--ink);
+  color: var(--gold);
+  border: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 6px 14px;
+  font-size: 18px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Host Banner on Home Stage */
+.host-stage {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  background: #fff8e7;
+  border: var(--outline);
+  border-radius: 24px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+}
+.host-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+  background: var(--cyan);
+  border: 4px solid var(--ink);
+  object-fit: contain;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+.host-bubble h2 {
+  margin: 0 0 4px;
+  font-size: clamp(20px, 3vw, 26px);
+  color: var(--ink);
+}
+.host-bubble p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(16px, 2.4vw, 19px);
+  color: #362954;
+  line-height: 1.45;
+}
+.frenzy-start-btn {
+  min-height: 70px;
+  padding: 12px 20px;
+  border-radius: 20px;
+  border: var(--outline);
+  background: linear-gradient(180deg, #ffe047 0%, #ffb703 100%);
+  box-shadow: var(--shadow);
+  font-family: var(--font-title);
+  font-size: clamp(20px, 3vw, 26px);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.frenzy-start-btn small {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  background: var(--ink);
+  color: #fff;
+  padding: 2px 9px;
+  border-radius: 99px;
+}
+
+/* Month Selector */
+.month-bar {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.month-btn {
+  min-height: 54px;
+  border-radius: 16px;
+  border: 4px solid var(--ink);
+  background: #f2ecff;
+  box-shadow: var(--shadow-sm);
+  font-size: clamp(18px, 2.6vw, 23px);
+  font-weight: 800;
+  position: relative;
+}
+.month-btn[aria-pressed="true"] {
+  background: var(--cyan);
+  transform: translateY(-2px);
+}
+.month-dot {
+  display: block;
+  font-size: 13px;
+  color: #6c4ab6;
+}
+.month-btn[aria-pressed="true"] .month-dot {
+  color: var(--ink);
+}
+
+/* Two Domain Arcade Cartridges */
+.cartridge-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.cartridge {
+  background: #fff;
+  border: var(--outline);
+  border-radius: 26px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.cartridge.dom-com { background: linear-gradient(180deg, #fff 0%, #eefbff 100%); }
+.cartridge.dom-ind { background: linear-gradient(180deg, #fff 0%, #fff6e8 100%); }
+.cart-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dom-tag {
+  padding: 5px 13px;
+  border-radius: 99px;
+  border: 3px solid var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+}
+.dom-com .dom-tag { background: var(--cyan); }
+.dom-ind .dom-tag { background: var(--gold); }
+.cart-stars {
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #cbd5e1;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+.cart-stars .lit { color: var(--gold); }
+.cart-title {
+  margin: 6px 0 6px;
+  font-family: var(--font-title);
+  font-size: clamp(23px, 3.4vw, 30px);
+  line-height: 1.25;
+}
+.cart-goal {
+  margin: 0;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.88);
+  border: 3px dashed #94a3b8;
+  border-radius: 14px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.cart-actions {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 10px;
+}
+.play-btn {
+  min-height: 58px;
+  border-radius: 16px;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  font-size: 19px;
+  font-weight: 800;
+  padding: 8px 10px;
+}
+.play-btn.primary { background: var(--gold); }
+.play-btn.secondary { background: #e9d5ff; }
+
+/* =========================================================
+   ARCADE TV FRAME-WITHIN-THE-FRAME (MICROGAME STAGE)
+   ========================================================= */
+.tv-stage-wrap {
+  margin-top: 14px;
+}
+.tv-cabinet {
+  background: linear-gradient(180deg, #ffd23f 0%, #f5a623 100%);
+  border: 6px solid var(--ink);
+  border-radius: 32px;
+  padding: 14px;
+  box-shadow: 10px 10px 0 var(--ink);
+  position: relative;
+}
+.tv-top-bezel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tv-back-btn {
+  min-height: 46px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  font-size: 17px;
+  font-weight: 800;
+}
+.tv-stage-badge {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 14px;
+  padding: 7px 14px;
+  font-size: 17px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tv-stage-badge .round-num {
+  color: var(--gold);
+}
+.tv-bezel-tools {
+  display: flex;
+  gap: 8px;
+}
+.hint-pill-btn {
+  min-height: 46px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: #7bf1a8;
+  box-shadow: var(--shadow-sm);
+  font-size: 17px;
+  font-weight: 800;
+}
+.speak-pill-btn {
+  min-height: 46px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: var(--cyan);
+  box-shadow: var(--shadow-sm);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* Inner TV Screen + 5 Visual Media */
+.tv-screen {
+  position: relative;
+  min-height: 470px;
+  border: 6px solid var(--ink);
+  border-radius: 24px;
+  padding: 54px 20px 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background-color 0.2s ease;
+}
+
+/* Medium 1: Crayon Picture Book */
+.tv-screen[data-medium="crayon"] {
+  background-color: #fff9eb;
+  background-image:
+    radial-gradient(#f0e1bc 1.2px, transparent 1.2px),
+    radial-gradient(#f6ebd2 1.2px, #fff9eb 1.2px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  color: #231942;
+}
+/* Medium 2: 16-bit Pixel Arcade */
+.tv-screen[data-medium="pixel"] {
+  background-color: #131836;
+  background-image:
+    linear-gradient(rgba(31, 209, 209, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 209, 209, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: #f8fafc;
+}
+/* Medium 3: Swiss Bold Split Grid */
+.tv-screen[data-medium="swiss"] {
+  background-color: #f6f6f2;
+  background-image: linear-gradient(90deg, rgba(26,16,48,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: #111111;
+}
+/* Medium 4: Risograph Halftone Print */
+.tv-screen[data-medium="riso"] {
+  background-color: #fdf6e9;
+  background-image: radial-gradient(rgba(255, 46, 136, 0.14) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+  color: #1a1030;
+}
+/* Medium 5: Engineering Blueprint */
+.tv-screen[data-medium="blueprint"] {
+  background-color: #0e4a86;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: #ffffff;
+}
+/* Medium 6: Game Show / Mint Tablet Console */
+.tv-screen[data-medium="console"] {
+  background: linear-gradient(180deg, #e6fffb 0%, #d9f3ff 100%);
+  color: #132a3e;
+}
+
+/* Command Word Slam -> Corner Tag */
+.cmd-banner {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 25;
+  font-family: var(--font-title);
+  font-size: 20px;
+  padding: 5px 14px;
+  border-radius: 12px;
+  background: var(--magenta);
+  color: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+.cmd-banner.slamming {
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  font-size: clamp(40px, 8vw, 68px);
+  padding: 16px 34px;
+  border: 6px solid var(--ink);
+  border-radius: 26px;
+  background: var(--magenta);
+  box-shadow: 10px 10px 0 var(--ink), 0 0 0 14px var(--gold);
+  animation: cmdSlam 0.72s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+}
+@keyframes cmdSlam {
+  0% { transform: scale(1.85) rotate(-8deg); opacity: 0; }
+  35% { transform: scale(0.95) rotate(-4deg); opacity: 1; }
+  75% { transform: scale(1.03) rotate(-5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+}
+.medium-tag {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 10;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: rgba(26, 16, 48, 0.85);
+  color: #fff;
+}
+
+/* Stage Host Strip Inside TV */
+.game-host-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.game-host-pic {
+  width: 74px;
+  height: 74px;
+  border-radius: 18px;
+  background: #fff;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.game-prompt-box {
+  flex: 1;
+  background: #fff;
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.game-prompt-box .prompt-sub {
+  font-size: 15px;
+  font-weight: 800;
+  color: #7c3aed;
+  margin-bottom: 3px;
+}
+.game-prompt-box .prompt-main {
+  font-size: clamp(21px, 3.2vw, 28px);
+  line-height: 1.35;
+  margin: 0;
+  word-break: keep-all;
+}
+.speaking-glow {
+  outline: 4px solid var(--gold);
+  background: #fffbeb !important;
+}
+
+/* Interactive Area Layouts */
+.game-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* Story / Cue Card */
+.story-card {
+  background: #fff;
+  color: var(--ink);
+  border: 4px solid #2b3a67;
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 6px 6px 0 #2b3a67;
+  text-align: center;
+}
+.story-step-badge {
+  display: inline-block;
+  background: #ffd166;
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  padding: 3px 14px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.story-sentence {
+  font-size: clamp(23px, 3.6vw, 32px);
+  line-height: 1.45;
+  margin: 8px 0 14px;
+  word-break: keep-all;
+}
+.key-rule-banner {
+  background: #dcfce7;
+  border: 3px solid #15803d;
+  color: #14532d;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 19px;
+  font-weight: 800;
+}
+.story-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Big Choice / O-X Buttons */
+.ox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.ox-btn {
+  min-height: 132px;
+  border-radius: 24px;
+  border: 5px solid var(--ink);
+  box-shadow: 6px 6px 0 #000;
+  font-family: var(--font-title);
+  font-size: clamp(32px, 5vw, 46px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.ox-btn.btn-o { background: #4ade80; color: #052e16; }
+.ox-btn.btn-x { background: #fb7185; color: #4c0519; }
+.ox-btn span.sub { font-family: var(--font-ui); font-size: 20px; }
+
+.choice-list {
+  display: grid;
+  gap: 12px;
+}
+.choice-btn {
+  width: 100%;
+  min-height: 68px;
+  text-align: left;
+  padding: 14px 18px;
+  border-radius: 20px;
+  border: 4px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  font-size: clamp(20px, 2.8vw, 25px);
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  word-break: keep-all;
+}
+.tv-screen[data-medium="riso"] .choice-btn {
+  box-shadow: 6px 6px 0 #ff2e88;
+}
+.tv-screen[data-medium="pixel"] .choice-btn {
+  background: #1e293b;
+  color: #fff;
+  border-color: var(--cyan);
+  box-shadow: 5px 5px 0 #000;
+}
+.choice-num {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--gold);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.choice-btn.correct {
+  background: #86efac !important;
+  color: #052e16 !important;
+  border-color: #14532d !important;
+}
+.choice-btn.wrong {
+  background: #fecdd3 !important;
+  color: #881337 !important;
+  animation: gentleShake 0.35s ease;
+}
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Compare Bucket Sort */
+.bucket-target-card {
+  background: #fff;
+  color: var(--ink);
+  border: 5px solid var(--ink);
+  border-radius: 22px;
+  padding: 18px;
+  text-align: center;
+  font-size: clamp(22px, 3.4vw, 30px);
+  box-shadow: var(--shadow);
+  word-break: keep-all;
+}
+.bucket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.bucket-btn {
+  min-height: 96px;
+  border-radius: 22px;
+  border: 5px solid var(--ink);
+  box-shadow: var(--shadow);
+  font-size: clamp(22px, 3.2vw, 28px);
+  font-weight: 900;
+  padding: 12px;
+  word-break: keep-all;
+}
+.bucket-btn.b-left { background: #67e8f9; }
+.bucket-btn.b-right { background: #fda4af; }
+
+/* Blueprint Step-Order */
+.slots-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.order-slot {
+  min-height: 74px;
+  border-radius: 16px;
+  border: 3px dashed rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.12);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 18px;
+  color: #fff;
+}
+.order-slot.filled {
+  border-style: solid;
+  border-color: var(--gold);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 800;
+}
+.slot-idx {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+.order-slot.filled .slot-idx { color: #0e4a86; }
+.chips-pool {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.step-chip {
+  min-height: 66px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 4px solid var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 19px;
+  font-weight: 800;
+  word-break: keep-all;
+}
+.step-chip:disabled {
+  opacity: 0.32;
+  transform: none;
+}
+
+/* 3x3 Signal Bingo Grid */
+.bingo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.bingo-cell {
+  min-height: 88px;
+  padding: 10px;
+  border-radius: 18px;
+  border: 4px solid var(--ink);
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: clamp(16px, 2.3vw, 20px);
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: keep-all;
+  position: relative;
+}
+.bingo-cell.picked-good {
+  background: #86efac;
+  border-color: #14532d;
+}
+.bingo-cell.picked-good::after {
+  content: "⭕";
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 18px;
+}
+.bingo-cell.picked-nope {
+  background: #f1f5f9;
+  opacity: 0.6;
+}
+
+/* Real-life Mission & 3-Star Self Check */
+.mission-box {
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.mission-item {
+  width: 100%;
+  min-height: 58px;
+  margin: 6px 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: #f8fafc;
+  text-align: left;
+  font-size: 19px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mission-item[aria-pressed="true"] {
+  background: #bbf7d0;
+  border-color: #15803d;
+}
+.self-check-row {
+  padding: 10px 0;
+  border-top: 2px dashed #cbd5e1;
+}
+.self-check-row:first-child { border-top: 0; }
+.self-check-q {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 800;
+}
+.self-check-opts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.sc-btn {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  font-size: 16px;
+  font-weight: 800;
+}
+.sc-btn[aria-pressed="true"] {
+  background: var(--gold);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Feedback / Instant Clue Replay Toast */
+.feedback-card {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.feedback-card.good { background: #bbf7d0; color: #052e16; }
+.feedback-card.clue { background: #fef08a; color: #422006; }
+.feedback-text {
+  flex: 1;
+  min-width: 200px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.next-action-btn {
+  min-height: 54px;
+  padding: 10px 22px;
+  border-radius: 16px;
+  border: 4px solid var(--ink);
+  background: var(--gold);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-title);
+  font-size: 22px;
+}
+
+/* Braided Fuse Progress Bar at bottom of TV Cabinet */
+.fuse-track {
+  margin-top: 12px;
+  background: var(--ink);
+  border-radius: 16px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+.fuse-knots {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fuse-knot {
+  flex: 1;
+  height: 14px;
+  border-radius: 99px;
+  background: #3b2d5e;
+  border: 2px solid #000;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.fuse-knot.done { background: var(--good); }
+.fuse-knot.active {
+  background: var(--gold);
+  transform: scaleY(1.25);
+  box-shadow: 0 0 10px var(--gold);
+}
+
+/* Memory Anchor Modal (Short Working-Memory Support) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 7, 34, 0.76);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.memory-modal {
+  max-width: 560px;
+  width: 100%;
+  background: #fffbeb;
+  border: 6px solid var(--ink);
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: 10px 10px 0 var(--ink);
+}
+.memory-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.memory-head img {
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  border: 4px solid var(--ink);
+  background: var(--gold);
+}
+.memory-rule-box {
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  padding: 14px;
+  font-size: 22px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.memory-steps {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Finale Celebration Card */
+.finale-card {
+  text-align: center;
+  background: #fff;
+  color: var(--ink);
+  border: 5px solid var(--ink);
+  border-radius: 26px;
+  padding: 24px 18px;
+  box-shadow: var(--shadow);
+}
+.finale-card img {
+  width: 124px;
+  height: 124px;
+  object-fit: contain;
+}
+.finale-stars {
+  font-size: 52px;
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--ink);
+  margin: 6px 0;
+}
+
+/* Teacher Footer Drawer */
+.teacher-footer {
+  margin-top: 28px;
+  text-align: center;
+}
+.teacher-toggle {
+  background: transparent;
+  color: rgba(255,255,255,0.82);
+  border: 2px solid rgba(255,255,255,0.35);
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 15px;
+}
+.teacher-panel {
+  margin-top: 12px;
+  background: #fff;
+  border: var(--outline);
+  border-radius: 20px;
+  padding: 18px;
+  text-align: left;
+  font-family: var(--font-body);
+  box-shadow: var(--shadow);
+}
+.teacher-log {
+  max-height: 200px;
+  overflow-y: auto;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .host-stage { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .frenzy-start-btn { width: 100%; }
+  .month-bar { grid-template-columns: repeat(3, 1fr); }
+  .cartridge-grid { grid-template-columns: 1fr; }
+  .tv-screen { min-height: 430px; padding: 52px 14px 18px; }
+  .bingo-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .bingo-cell { min-height: 78px; padding: 7px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="marquee">
+    <div class="marquee-brand">
+      <span class="bulb-row" aria-hidden="true"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></span>
+      <h1 class="marquee-title" id="appTitle">★ 5-1 반짝 학습 오락실</h1>
+    </div>
+    <div class="top-controls">
+      <button type="button" class="pill-btn" id="voiceToggle" aria-pressed="true">🗣️ 자동 읽기 켜짐</button>
+      <button type="button" class="pill-btn" id="sfxToggle" aria-pressed="true">🔊 효과음 켜짐</button>
+      <div class="star-scoreboard" aria-live="polite">★ <span id="totalStars">0</span></div>
+    </div>
+  </header>
+
+  <!-- HOME STAGE VIEW -->
+  <main id="homeView">
+    <section class="host-stage" aria-label="웅쌤 안내 무대">
+      <img id="homeHostImg" class="host-avatar" alt="웅쌤 캐릭터" src="">
+      <div class="host-bubble">
+        <h2 id="homeHostGreeting">안녕! 오늘도 반짝 복습 쇼를 시작해 볼까?</h2>
+        <p id="homeHostSub">짧고 재미있는 게임으로 배운 내용을 다시 떠올리고 스스로 연습해요. 헷갈리면 언제든 <strong>기억 힌트</strong>를 눌러요.</p>
+      </div>
+      <button type="button" class="frenzy-start-btn" id="quickFrenzyBtn">
+        <span>⚡ 오늘의 반짝 복습</span>
+        <small>5판 스피드 믹스 스타트</small>
+      </button>
+    </section>
+
+    <nav class="month-bar" id="monthBar" aria-label="월 선택"></nav>
+
+    <section class="cartridge-grid" id="cartridgeGrid" aria-live="polite"></section>
+  </main>
+
+  <!-- ARCADE TV MICROGAME VIEW -->
+  <section id="tvView" class="tv-stage-wrap" hidden aria-live="polite">
+    <div class="tv-cabinet">
+      <div class="tv-top-bezel">
+        <button type="button" class="tv-back-btn" id="backToStageBtn">◀ 무대로</button>
+        <div class="tv-stage-badge">
+          <span id="tvUnitTitle">단원</span>
+          <span class="round-num" id="tvRoundCounter">1 / 6</span>
+        </div>
+        <div class="tv-bezel-tools">
+          <button type="button" class="hint-pill-btn" id="openHintBtn">💡 기억 힌트</button>
+          <button type="button" class="speak-pill-btn" id="replayVoiceBtn">🔊 읽어주기</button>
+        </div>
+      </div>
+
+      <div class="tv-screen" id="tvScreen" data-medium="crayon">
+        <div class="cmd-banner" id="cmdBanner">기억 쏙</div>
+        <div class="medium-tag" id="mediumTag">크레용 그림책</div>
+
+        <div class="game-host-row" id="gameHostRow">
+          <img id="gameHostImg" class="game-host-pic" alt="웅쌤" src="">
+          <div class="game-prompt-box" id="promptBox">
+            <div class="prompt-sub" id="promptSub">오늘의 활동</div>
+            <p class="prompt-main" id="promptMain">문제를 불러오는 중이에요.</p>
+          </div>
+        </div>
+
+        <div class="game-body" id="gameBody"></div>
+        <div id="feedbackArea"></div>
+      </div>
+
+      <div class="fuse-track" aria-label="진행 도화선">
+        <span>진행</span>
+        <div class="fuse-knots" id="fuseKnots"></div>
+        <span id="streakBadge">🔥 0연속</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKING-MEMORY ANCHOR MODAL -->
+  <div class="modal-backdrop" id="hintModal" hidden role="dialog" aria-modal="true" aria-labelledby="hintModalTitle">
+    <div class="memory-modal">
+      <div class="memory-head">
+        <img id="hintHostImg" alt="웅쌤 힌트" src="">
+        <div>
+          <h2 id="hintModalTitle" style="margin:0 0 4px;">💡 꼭 기억할 핵심 약속</h2>
+          <div id="hintUnitLabel" style="font-size:16px;color:#6d28d9;font-weight:800;"></div>
+        </div>
+      </div>
+      <div class="memory-rule-box" id="hintCoreRule"></div>
+      <ol class="memory-steps" id="hintRoutineList"></ol>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="speak-pill-btn" id="speakHintBtn">🔊 힌트 듣기</button>
+        <button type="button" class="next-action-btn" id="closeHintBtn">알겠어요</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER UTILITY MENU -->
+  <footer class="teacher-footer">
+    <button type="button" class="teacher-toggle" id="teacherToggleBtn" aria-expanded="false">선생님 메뉴 (학습 기록 · 초기화)</button>
+    <div class="teacher-panel" id="teacherPanel" hidden>
+      <h3 style="margin-top:0;">저장된 복습·자기점검 기록</h3>
+      <p id="teacherSummary" style="font-size:15px;color:#475569;"></p>
+      <ul class="teacher-log" id="teacherLogList"></ul>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+        <button type="button" class="pill-btn" id="exportCsvBtn">📥 CSV 내보내기</button>
+        <button type="button" class="pill-btn" id="resetProgressBtn">🔄 이 기기 진도 초기화</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script id="app-data" type="application/json">{"code": "B", "class_label": "5-1", "poses": {"깜짝놀람": "assets/char/wow.webp", "답답함": "assets/char/stuck.webp", "따봉": "assets/char/thumb.webp", "뭐지": "assets/char/hmm.webp", "소중함": "assets/char/precious.webp", "아이디어": "assets/char/idea.webp", "안녕": "assets/char/hello.webp", "안심": "assets/char/calm.webp", "여기봐": "assets/char/look.webp", "프로필 사진": "assets/char/avatar.webp", "해결안됨": "assets/char/oops.webp", "해냈다": "assets/char/cheer.webp"}, "units": [{"id": "B-08-COM", "month": 8, "domain": "의사소통", "title": "내 안경 신호등 탐험", "student_goal": "나는 안경을 썼는지와 안경이 불편한지 말이나 카드로 알릴 수 있어요.", "key_rule": "안경이 불편하면 말이나 카드로 알려요", "routine": [["시작", "내가 미션 카드를 펴고 오늘 미션을 읽어요."], ["확인", "거울을 보며 안경을 썼는지 확인해요."], ["대답", "선생님이 물으면 네 또는 아니요로 대답해요."], ["살피기", "안경이 흐리거나 눌리거나 아픈지 느껴 봐요."], ["알리기", "불편하면 불편 카드를 선생님께 보여 줘요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "답답함", "sub": "이야기로 배우기 · 안경이 불편할 때 바로 알려요", "prompt": "나는 안경을 썼는지와 안경이 불편한지 말이나 카드로 알릴 수 있어요.", "lines": ["나는 학교에서 안경을 쓰고 공부해요.", "아침에 오면 선생님이 안경을 썼는지 물어요.", "안경을 썼으면 네, 안 썼으면 아니요라고 대답해요.", "가끔 안경알이 흐려서 잘 안 보일 때가 있어요.", "안경이 코를 누르거나 귀가 아플 때도 있어요.", "불편할 때 참으면 눈과 머리가 더 아파요."], "key_rule": "안경이 불편하면 말이나 카드로 알려요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "안경이 흐리거나 아파도 수업이 끝날 때까지 혼자 참아야 해요.", "answer": "X", "reasons": ["혼자 참아야 공부가 잘되니까", "바로 알려야 눈이 편하고 잘 보이니까"], "reason_answer": 1, "explain": "바로 알려야 눈이 편하고 잘 보이니까", "clue": "바로 알려야 눈이 편하고 잘 보이니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "편안한 안경과 불편한 안경", "prompt": "'편안해요'와 '불편해요' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "편안해요", "right_head": "불편해요", "rounds": [{"text": "지문·김으로 알이 흐려요", "side": "right"}, {"text": "안경알이 맑게 보여요", "side": "left"}, {"text": "코나 얼굴이 꽉 눌려요", "side": "right"}, {"text": "코받침이 편하게 닿아요", "side": "left"}], "key_rule": "흐림, 눌림, 아픔을 잘 구분해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "안경 코받침이 콧등을 꽉 눌러서 답답해요. 어떤 카드를 보여 줄까요?", "choices": ["흐려요 카드", "눌려요 카드", "아파요 카드"], "answer": 1, "explain": "코나 얼굴이 꽉 눌려서 답답할 때는 눌려요 카드를 보여 줘요.", "clue": "코나 얼굴이 꽉 눌려서 답답할 때는 눌려요 카드를 보여 줘요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 바다의 안경 상태 카드", "prompt": "내가 바다라면 어떻게 할까요?", "choices": ["눌려요 카드를 보여 줘요", "그냥 참고 가만히 있어요", "안경을 책상에 던져요"], "answer": 0, "explain": "나라면 책상 위 카드 고리에서 눌려요 카드를 보여 줄 거예요.", "clue": "셋째 문단에서 바다가 쓴 방법을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "안경 상태를 알리는 3단계", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["살피기: 거울로 봐요", "대답하기: 네·아니요", "보여 주기: 카드를 들어요"], "key_rule": "살피고, 대답하고, 카드를 보여 줘요"}, {"kind": "bingo_pick", "medium": "console", "cmd": "빙고 톡톡", "pose": "아이디어", "sub": "활동 1. (게임) 안경 신호 빙고", "prompt": "안경이 불편하거나 안 쓴 칸에 ○ 하세요. ○가 한 줄이 되면 빙고를 외쳐요.", "cells": ["안경알이 뿌옇게 흐려요", "안경을 바르게 썼어요", "귀 뒤가 콕콕 아파요", "칠판이 맑게 보여요", "가방 안에 안경이 있어요", "코가 꽉 눌려서 답답해요", "안경알에 지문이 묻었어요", "코와 귀가 편안해요", "안경 다리가 귀를 눌러요"], "targets": [0, 2, 4, 5, 6, 8], "need": 4, "clue": "불편하거나 안경을 안 써서 알려야 하는 칸을 찾아요."}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교 직후: 거울 보고 네·아니요 답해요", "1교시 전: 흐려요 카드를 보여 줘요", "2교시 전: 불편 카드를 보여 줘요"], "checks": ["나는 안경을 썼는지 네, 아니요로 대답할 수 있어요.", "나는 흐림, 눌림, 아픔을 구분할 수 있어요.", "나는 불편 카드를 선생님께 보여 줄 수 있어요."]}]}, {"id": "B-08-IND", "month": 8, "domain": "자립생활", "title": "아침 안경 출동 점검대", "student_goal": "나는 등교할 때 안경을 가져와 상태를 살피고 바르게 쓸 수 있어요.", "key_rule": "등교하면 안경 상태를 먼저 살피고 써요", "routine": [["시작", "내가 미션 카드를 펴고 오늘 미션을 읽어요."], ["꺼내기", "가방에서 안경과 케이스를 꺼내요."], ["살피기", "안경알과 안경 다리에 이상이 없는지 살펴요."], ["쓰기", "이상이 없으면 양손으로 안경을 바르게 써요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 아침마다 안경을 살펴요", "prompt": "나는 등교할 때 안경을 가져와 상태를 살피고 바르게 쓸 수 있어요.", "lines": ["아침에 학교에 올 때 안경과 케이스를 가방에 챙겨요.", "교실에 오면 먼저 가방에서 안경 케이스를 꺼내요.", "케이스를 열어 안경알이 깨끗한지 살펴봐요.", "안경 다리가 부러지거나 헐겁지 않은지도 살펴봐요.", "이상이 있는 안경을 그대로 쓰면 눈이나 얼굴이 다칠 수 있어요.", "이상이 없으면 양손으로 안경을 잡아 바르게 써요."], "key_rule": "등교하면 안경 상태를 먼저 살피고 써요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "가방에서 꺼낸 안경은 상태를 살피지 않고 바로 써도 안전해요.", "answer": "X", "reasons": ["어제 괜찮았으니 오늘도 무조건 괜찮으니까", "금이 가거나 다리가 꺾였는지 확인해야 눈이 안전하니까"], "reason_answer": 1, "explain": "금이 가거나 다리가 꺾였는지 확인해야 눈이 안전하니까", "clue": "금이 가거나 다리가 꺾였는지 확인해야 눈이 안전하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "써도 되는 안경과 잠깐 멈출 안경", "prompt": "'써도 돼요'와 '잠깐 멈춰요' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "써도 돼요", "right_head": "잠깐 멈춰요", "rounds": [{"text": "안경알에 금이 갔어요", "side": "right"}, {"text": "안경알이 깨끗해요", "side": "left"}, {"text": "다리가 덜렁 흔들려요", "side": "right"}, {"text": "양쪽 다리가 튼튼해요", "side": "left"}], "key_rule": "이상이 없으면 쓰고, 이상이 있으면 바로 알려요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "안경 다리가 흔들려요. 어떻게 할까요?", "choices": ["그냥 바로 써요", "선생님께 바로 보여 드려요", "가방에 도로 넣어요"], "answer": 1, "explain": "이상이 있는 안경은 쓰지 않고 선생님께 보여 드려요.", "clue": "이상이 있는 안경은 쓰지 않고 선생님께 보여 드려요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 바다의 아침 안경 점검", "prompt": "등교해 안경을 꺼낸 뒤 내가 바다라면?", "choices": ["보지 않고 바로 써요", "안경알과 다리를 살펴요", "서랍에 넣어 둬요"], "answer": 1, "explain": "나라면 안경알과 다리를 먼저 살피고 양손으로 쓸 거예요.", "clue": "셋째 문단에서 바다가 한 일을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "아침 안경 출동 3단계", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["꺼내기: 안경·케이스", "살피기: 알과 다리 봐요", "쓰기: 양손으로 써요"], "key_rule": "꺼내고, 살피고, 이상 없으면 바르게 써요"}, {"kind": "bingo_pick", "medium": "console", "cmd": "빙고 톡톡", "pose": "아이디어", "sub": "활동 1. (게임) 출동 체크 빙고", "prompt": "아침에 안경을 꺼냈을 때 써도 안전한 상태에 ○ 하세요. ○가 한 줄이 되면 빙고예요.", "cells": ["안경알이 깨끗해요", "다리가 덜렁 흔들려요", "코받침이 멀쩡해요", "안경알에 금이 갔어요", "양쪽 다리가 튼튼해요", "한쪽 다리가 꺾였어요", "안경이 잘 접히고 펴져요", "안경알이 빠져 있어요", "케이스에 잘 챙겨 왔어요"], "targets": [0, 2, 4, 6, 8], "need": 4, "clue": "이상이 없고 안전하게 쓸 수 있는 칸 5개를 찾아 ○ 해요."}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교 직후: 안경과 케이스를 꺼내요", "거울 앞: 안경알과 다리를 살펴요", "착용 마무리: 양손으로 바르게 써요"], "checks": ["나는 가방에서 안경과 케이스를 꺼낼 수 있어요.", "나는 안경알과 안경 다리의 상태를 확인할 수 있어요.", "나는 이상이 없을 때 양손으로 안경을 바르게 쓸 수 있어요."]}]}, {"id": "B-09-COM", "month": 9, "domain": "의사소통", "title": "반짝 안경 부탁 대작전", "student_goal": "나는 안경이 흐리거나 불편할 때 선생님께 도움을 요청할 수 있어요.", "key_rule": "안경이 불편하면 선생님께 도움을 요청해요", "routine": [["시작", "내가 미션 카드를 펴고 오늘 미션을 읽어요."], ["알아차리기", "안경이 흐리거나 불편한지 느껴 봐요."], ["가리키기", "도움 요청 그림 카드나 AAC판을 가리켜요."], ["요청하기", "선생님 안경을 닦아 주세요, 도와주세요라고 말해요."], ["인사하기", "도움을 받은 뒤 고맙습니다라고 말해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "뭐지", "sub": "이야기로 배우기 · 도움을 받고 고맙다고 말해요", "prompt": "나는 안경이 흐리거나 불편할 때 선생님께 도움을 요청할 수 있어요.", "lines": ["공부할 때 안경알이 뿌옇게 흐려질 수 있어요.", "안경이 흘러내리거나 귀가 불편할 때도 있어요.", "불편한데 가만히 있으면 칠판 글씨가 잘 안 보여요.", "선생님은 내가 말해 주어야 도와줄 수 있어요.", "나는 그림 카드를 가리키거나 말로 부탁할 수 있어요.", "선생님, 안경을 닦아 주세요라고 말해요."], "key_rule": "안경이 불편하면 선생님께 도움을 요청해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "안경이 흐려도 가만히 있으면 선생님이 알아서 닦아 주셔요.", "answer": "X", "reasons": ["선생님은 눈빛만 봐도 다 아니까", "내가 말하거나 카드를 가리켜야 아니까"], "reason_answer": 1, "explain": "내가 말하거나 카드를 가리켜야 아니까", "clue": "내가 말하거나 카드를 가리켜야 아니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "가만히 있을 때와 도움을 요청할 때", "prompt": "'가만히 참으면'과 '도움을 요청하면' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "가만히 참으면", "right_head": "도움을 요청하면", "rounds": [{"text": "안경알이 반짝 맑아져요", "side": "right"}, {"text": "칠판 글씨가 안 보여요", "side": "left"}, {"text": "눈이 편안해져요", "side": "right"}, {"text": "눈과 머리가 피곤해요", "side": "left"}], "key_rule": "불편하면 바로 말하거나 AAC판을 가리켜요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "선생님이 안경을 깨끗하게 닦아 주셨어요. 다음에 할 알맞은 말은 무엇일까요?", "choices": ["말없이 안경만 써요", "고맙습니다라고 인사해요", "안경을 책상 위에 둬요"], "answer": 1, "explain": "도움을 받은 뒤에는 상대방을 보며 고맙습니다라고 감사 인사를 해요.", "clue": "도움을 받은 뒤에는 상대방을 보며 고맙습니다라고 감사 인사를 해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 안경을 닦아 주세요", "prompt": "수업 중 안경이 흐리면 내가 바다라면?", "choices": ["눈을 감고 고개를 숙여요", "안경을 주머니에 넣어요", "AAC판으로 도움을 청해요"], "answer": 2, "explain": "나라면 AAC판을 가리키고 안경을 닦아 달라고 말할 거예요.", "clue": "셋째 문단에서 바다가 한 일을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "안경 도움 요청 3단계", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["알아차리기: 흐림을 느껴요", "요청하기: 말·AAC판", "감사하기: 고맙습니다"], "key_rule": "느끼고, 부탁하고, 고맙습니다 인사해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 부탁 말과 감사 인사 잇기", "prompt": "'안경알이 흐려요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["선생님, 안경을 닦아 주세요", "선생님, 도와주세요"], "answer": 0, "explain": "'안경알이 흐려요'일 때는 '선생님, 안경을 닦아 주세요'라고 표현하거나 행동해요.", "clue": "안경이 불편하면 선생님께 도움을 요청해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["수업 시간: 안경을 닦아 주세요 말해요", "쉬는 시간: AAC판으로 도움을 청해요", "급식 시간: 도움 청하고 감사 인사해요"], "checks": ["나는 안경이 흐리거나 불편한 것을 알아차릴 수 있어요.", "나는 말이나 AAC판으로 선생님께 도움을 요청할 수 있어요.", "나는 도움을 받은 뒤 고맙습니다라고 인사할 수 있어요."]}]}, {"id": "B-09-IND", "month": 9, "domain": "자립생활", "title": "또렷 칠판 안경 자리 찾기", "student_goal": "나는 안경이 왜 필요한지 알고 등교와 수업 시간에 바르게 쓸 수 있어요.", "key_rule": "수업 전에 안경을 바르게 쓰면 칠판이 또렷해요", "routine": [["시작", "내가 미션 카드를 펴고 오늘 미션을 읽어요."], ["등교 확인", "등교한 뒤 안경 상태를 먼저 살펴봐요."], ["자리 확인", "내 안경 보관함 위치와 케이스를 확인해요."], ["수업 착용", "수업 시작 전에 양손으로 안경을 바르게 써요."], ["표시하기", "착용 확인판에 오늘 표시를 해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "답답함", "sub": "이야기로 배우기 · 안경을 쓰면 칠판이 잘 보여요", "prompt": "나는 안경이 왜 필요한지 알고 등교와 수업 시간에 바르게 쓸 수 있어요.", "lines": ["나는 수업 시간에 칠판과 책을 자주 봐요.", "안경을 쓰지 않으면 글씨가 흐릿해서 눈이 피곤해요.", "안경을 바르게 쓰면 칠판 글씨가 또렷하게 보여요.", "등교하면 먼저 안경 상태가 괜찮은지 살펴봐요.", "안경 케이스는 정해진 내 안경 보관함 자리에 두어요.", "수업 시작 종이 울리면 양손으로 안경을 바르게 써요."], "key_rule": "수업 전에 안경을 바르게 쓰면 칠판이 또렷해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "안경 케이스는 수업 때마다 책상이나 창틀 등 아무 데나 두어도 괜찮아요.", "answer": "X", "reasons": ["눈에 보이는 곳에 아무렇게나 두면 편하니까", "내 이름표가 붙은 안경 보관함에 두어야 바로 찾을 수 있으니까"], "reason_answer": 1, "explain": "내 이름표가 붙은 안경 보관함에 두어야 바로 찾을 수 있으니까", "clue": "내 이름표가 붙은 안경 보관함에 두어야 바로 찾을 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "안경을 바르게 쓰면과 내 보관함 약속", "prompt": "'안경을 쓰면'과 '보관함 약속' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "안경을 쓰면", "right_head": "보관함 약속", "rounds": [{"text": "내 이름표 자리를 알아요", "side": "right"}, {"text": "칠판 글씨가 또렷해요", "side": "left"}, {"text": "케이스를 제자리에 둬요", "side": "right"}, {"text": "눈이 덜 피곤해요", "side": "left"}], "key_rule": "보관함 자리를 익히고 수업 전에 바르게 써요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "수업 시작 종이 울렸어요. 안경은 어떻게 써야 바르고 안전할까요?", "choices": ["한 손으로 한쪽 다리만 잡아당겨 써요", "양손으로 안경 다리를 잡아 바르게 써요", "책상 위에 올려두고 보기만 해요"], "answer": 1, "explain": "수업 시작 전에는 양손으로 안경 다리를 잡아 천천히 바르게 써요.", "clue": "수업 시작 전에는 양손으로 안경 다리를 잡아 천천히 바르게 써요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 또렷한 칠판과 안경 자리", "prompt": "수업 시작 종이 울리면 내가 바다라면?", "choices": ["눈을 찡그리며 칠판을 봐요", "한 손으로 잡아당겨 써요", "양손으로 쓰고 확인판에 표시해요"], "answer": 2, "explain": "나라면 보관함에서 꺼내 양손으로 쓰고 확인판에 표시할 거예요.", "clue": "셋째 문단의 바다 행동을 살펴봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "수업 전 안경 착용 3단계", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["확인하기: 상태·보관함", "쓰기: 양손으로 써요", "표시하기: 확인판에 체크"], "key_rule": "확인하고, 양손으로 쓰고, 확인판에 표시해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 우리 교실 안경 자리 약속표", "prompt": "'등교 후' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["안경 상태를 확인하고 써요", "양손으로 안경을 바르게 써요"], "answer": 0, "explain": "'등교 후'일 때는 '안경 상태를 확인하고 써요'라고 표현하거나 행동해요.", "clue": "수업 전에 안경을 바르게 쓰면 칠판이 또렷해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["등교 교실: 상태 보고 케이스를 놓아요", "1교시 전: 양손으로 쓰고 표시해요", "다음 수업: 착용 확인하고 칠판 읽어요"], "checks": ["나는 등교 후 안경 상태를 확인하고 보관함 위치를 알 수 있어요.", "나는 수업 시작 전에 양손으로 안경을 바르게 쓸 수 있어요.", "나는 착용 확인판에 스스로 표시할 수 있어요."]}]}, {"id": "B-10-COM", "month": 10, "domain": "의사소통", "title": "고장 안경 바로 알리기", "student_goal": "나는 안경이 부러지거나 고장 났을 때 즉시 선생님께 알릴 수 있어요.", "key_rule": "안경이 고장 나면 숨기지 않고 바로 알려요", "routine": [["시작", "내가 미션 카드를 펴고 오늘 미션을 읽어요."], ["살피기", "안경이 부러졌거나 나사가 풀렸는지 살펴요."], ["챙기기", "고장 난 안경을 숨기지 않고 손에 들어요."], ["가기", "안경을 들고 바로 선생님께 가요."], ["말하기", "선생님, 안경이 부러졌어요라고 말해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "깜짝놀람", "sub": "이야기로 배우기 · 안경이 부러져도 숨기지 않아요", "prompt": "나는 안경이 부러지거나 고장 났을 때 즉시 선생님께 알릴 수 있어요.", "lines": ["조심해도 가끔 안경이 떨어지거나 부러질 수 있어요.", "안경 다리가 빠지거나 나사가 풀릴 때도 있어요.", "안경이 고장 나면 혼날까 봐 무섭고 속상할 수 있어요.", "하지만 고장 난 안경을 가방이나 서랍에 숨기면 고칠 수 없어요.", "선생님은 내가 바로 알려 주면 화내지 않고 함께 고쳐 줘요.", "나는 고장 난 안경을 방치하지 않고 선생님께 가져가요."], "key_rule": "안경이 고장 나면 숨기지 않고 바로 알려요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "안경이 부러지면 혼날까 봐 가방이나 서랍에 숨겨 두는 게 좋아요.", "answer": "X", "reasons": ["숨겨 두면 아무도 모르고 지나가니까", "바로 가져가 알려야 안전하게 고칠 수 있으니까"], "reason_answer": 1, "explain": "바로 가져가 알려야 안전하게 고칠 수 있으니까", "clue": "바로 가져가 알려야 안전하게 고칠 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "숨기거나 두면 vs 바로 가져가 알리면", "prompt": "'숨기거나 방치하면'과 '바로 가져가 알리면' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "숨기거나 방치하면", "right_head": "바로 가져가 알리면", "rounds": [{"text": "선생님이 안심시켜 줘요", "side": "right"}, {"text": "고장 난 채로 못 고쳐요", "side": "left"}, {"text": "안전하게 챙겨 보관해요", "side": "right"}, {"text": "부러진 부분에 다쳐요", "side": "left"}], "key_rule": "고장 난 안경은 숨기지 않고 바로 가져가요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "안경 나사가 풀려 다리가 덜렁거려요. 어떻게 행동해야 할까요?", "choices": ["책상 서랍 깊숙이 숨겨요", "그냥 두고 모른 척해요", "안경을 들고 선생님께 바로 말해요"], "answer": 2, "explain": "안경 나사가 풀리거나 부러지면 숨기지 않고 들고 선생님께 바로 말해요.", "clue": "안경 나사가 풀리거나 부러지면 숨기지 않고 들고 선생님께 바로 말해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 부러진 안경 바로 알리기", "prompt": "안경 나사가 풀리거나 부러지면 내가 바다라면?", "choices": ["가방 깊숙이 숨겨 둬요", "모른 척하고 자리에 앉아요", "안경을 들고 선생님께 바로 말해요"], "answer": 2, "explain": "나라면 안경을 숨기지 않고 들고 가서 선생님께 바로 말할 거예요.", "clue": "셋째 문단에서 바다가 한 일을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "고장 알림 3단계", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["살피기: 고장 확인해요", "가져가기: 숨기지 않아요", "말하기: 부러졌어요"], "key_rule": "살피고, 가져가고, 부러졌다고 말해요"}, {"kind": "bingo_pick", "medium": "console", "cmd": "빙고 톡톡", "pose": "아이디어", "sub": "활동 1. (게임) 고장 찾기 숨은그림", "prompt": "선생님이나 보호자께 바로 알려야 하는 고장 칸에 ○ 하세요.", "cells": ["안경 다리가 뚝 부러졌어요", "안경알이 깨끗해요", "나사가 풀려 흔들려요", "케이스에 잘 들어가요", "안경알이 테에서 빠졌어요", "양쪽 다리가 튼튼해요", "코받침이 떨어졌어요", "집에서 안경테가 휘었어요", "안경이 편안하게 맞아요"], "targets": [0, 2, 4, 6, 7], "need": 4, "clue": "부러짐, 나사 풀림, 빠짐, 휘어짐을 모두 찾아 ○ 해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 행동 시나리오 완성하기", "prompt": "'안경 다리가 부러졌어요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["안경을 들고 선생님께 가요", "안경을 바로 보여 드려요"], "answer": 0, "explain": "'안경 다리가 부러졌어요'일 때는 '안경을 들고 선생님께 가요'라고 표현하거나 행동해요.", "clue": "안경이 고장 나면 숨기지 않고 바로 알려요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["교실 책상: 풀린 안경을 바로 가져가요", "복도 이동: 숨기지 않고 바로 말해요", "특별실: 알과 테를 챙겨 상태를 알려요"], "checks": ["나는 안경이 부러지거나 나사가 풀린 것을 알아차릴 수 있어요.", "나는 고장 난 안경을 숨기지 않고 선생님께 가져갈 수 있어요.", "나는 안경이 부러졌다고 바로 말할 수 있어요."]}]}, {"id": "B-10-IND", "month": 10, "domain": "자립생활", "title": "안경의 안전한 집 만들기", "student_goal": "나는 안경을 소중히 다루고 체육과 이동 전에 케이스에 안전하게 넣을 수 있어요.", "key_rule": "안경을 벗으면 닦아서 케이스에 안전하게 넣어요", "routine": [["시작", "내가 미션 카드를 펴고 오늘 미션을 읽어요."], ["벗기", "체육이나 이동 수업 전에 양손으로 안경을 벗어요."], ["닦기", "안경 닦이로 안경알을 살살 닦아요."], ["넣기", "안경 다리를 접어 케이스에 넣고 뚜껑을 닫아요."], ["보관하기", "책상 위에 두지 않고 가방이나 보관함에 넣어요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "깜짝놀람", "sub": "이야기로 배우기 · 안경에도 안전한 집이 있어요", "prompt": "나는 안경을 소중히 다루고 체육과 이동 전에 케이스에 안전하게 넣을 수 있어요.", "lines": ["체육 시간에는 공놀이를 하거나 달릴 일이 많아요.", "다른 교실로 이동할 때는 사람들과 부딪힐 수도 있어요.", "안경을 책상 위에 그냥 두면 떨어지거나 눌려 부러질 수 있어요.", "안경 케이스는 안경을 지켜 주는 안전한 집이에요.", "안경을 벗은 뒤에는 안경 닦이로 안경알을 살살 닦아요.", "다리를 접어 케이스에 넣고 딸깍 소리 나게 닫아요."], "key_rule": "안경을 벗으면 닦아서 케이스에 안전하게 넣어요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "체육관에 잠시 다녀올 때는 안경을 책상 위에 그냥 올려두고 가도 돼요.", "answer": "X", "reasons": ["금방 교실로 돌아오니까", "책상 위에서 떨어지거나 눌려 부러질 수 있으니까"], "reason_answer": 1, "explain": "책상 위에서 떨어지거나 눌려 부러질 수 있으니까", "clue": "책상 위에서 떨어지거나 눌려 부러질 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "위험한 보관과 안전한 보관", "prompt": "'위험해요'와 '안전해요' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "위험해요", "right_head": "안전해요", "rounds": [{"text": "안경 닦이로 살살 닦아요", "side": "right"}, {"text": "책상 위에 그냥 방치해요", "side": "left"}, {"text": "케이스에 넣고 딸깍 닫아요", "side": "right"}, {"text": "옷소매로 세게 문질러요", "side": "left"}], "key_rule": "안경 닦이와 안경 케이스가 안경을 지켜 줘요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "안경알에 지문과 먼지가 묻었어요. 무엇으로 닦아야 안경알이 긁히지 않을까요?", "choices": ["입고 있는 옷소매", "전용 안경 닦이 수건", "맨손가락"], "answer": 1, "explain": "안경알은 부드러운 전용 안경 닦이 수건으로 살살 닦아야 긁히지 않아요.", "clue": "안경알은 부드러운 전용 안경 닦이 수건으로 살살 닦아야 긁히지 않아요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 안경의 안전한 집", "prompt": "체육이나 이동 수업 전에 내가 바다라면?", "choices": ["주머니에 대충 넣어요", "책상 위에 그냥 올려둬요", "닦아서 케이스에 넣어 보관해요"], "answer": 2, "explain": "나라면 안경 닦이로 닦아 케이스에 넣고 보관함에 둘 거예요.", "clue": "셋째 문단의 보관 순서를 살펴봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "안경 안전 보관 3단계", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["닦기: 안경 닦이로", "닫기: 케이스 딸깍", "보관하기: 가방·보관함"], "key_rule": "양손으로 벗어 닦고, 닫고, 보관함에 넣어요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 안전 보관 O·X 달리기", "prompt": "'체육관 나가기 전' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["O", "X"], "answer": 1, "explain": "'체육관 나가기 전'일 때는 'X'라고 표현하거나 행동해요.", "clue": "안경이 떨어지거나 긁히지 않는 행동에만 ○ 해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 안경 안전 집 3단계 정리", "prompt": "'1단계' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["양손으로 벗어 안경 닦이로 안경알을 살살 닦아요", "안경 다리를 접어 케이스에 넣고 딸깍 닫아요", "책상 위에 두지 않고 가방이나 보관함에 넣어요"], "answer": 0, "explain": "'1단계'일 때는 '양손으로 벗어 안경 닦이로 안경알을 살살 닦아요'라고 표현하거나 행동해요.", "clue": "안경을 벗으면 닦아서 케이스에 안전하게 넣어요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["체육 전 교실: 안경 닦이로 살살 닦아요", "케이스 닫기: 접어 넣고 딸깍 닫아요", "이동 전: 가방이나 보관함에 넣어요"], "checks": ["나는 체육과 이동 수업 전에 안경을 벗어 케이스에 넣을 수 있어요.", "나는 안경 닦이로 안경알을 살살 닦을 수 있어요.", "나는 안경을 책상 위에 두지 않고 가방이나 보관함에 넣을 수 있어요."]}]}, {"id": "B-11-COM", "month": 11, "domain": "의사소통", "title": "수리 카드 특급 배달부", "student_goal": "나는 안경 수리가 필요할 때 수리 요청 카드를 집으로 잘 전달할 수 있어요.", "key_rule": "수리 요청 카드는 봉투에 담아 가방에 챙겨요", "routine": [["시작", "내가 미션 카드를 펴고 오늘 미션을 읽어요."], ["받기", "선생님께 수리 요청 카드를 받아요."], ["넣기", "카드를 가정 전달 봉투에 넣고 가방에 넣어요."], ["알림장", "알림장에 적힌 전달 내용을 확인해요."], ["전달하기", "하교 후 집에 가서 보호자께 카드를 드려요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "아이디어", "sub": "이야기로 배우기 · 수리 카드를 집에 잘 전해 드려요", "prompt": "나는 안경 수리가 필요할 때 수리 요청 카드를 집으로 잘 전달할 수 있어요.", "lines": ["안경이 헐거워지거나 고장 나면 안경점에서 고쳐야 해요.", "선생님은 고칠 내용을 수리 요청 카드에 적어 주어요.", "나는 수리 요청 카드를 가정 전달 봉투에 넣어요.", "봉투가 구겨지지 않게 가방 앞주머니에 잘 넣어요.", "하교 후 집에 도착하면 가방에서 봉투를 꺼내요.", "보호자께 카드를 드리면 안경을 고칠 수 있어요."], "key_rule": "수리 요청 카드는 봉투에 담아 가방에 챙겨요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "선생님께 받은 수리 요청 카드는 책상 서랍에 넣어 두고 집에 가도 돼요.", "answer": "X", "reasons": ["교실에 두면 잃어버리지 않으니까", "가방에 넣어 집으로 전해 드려야 안경을 고칠 수 있으니까"], "reason_answer": 1, "explain": "가방에 넣어 집으로 전해 드려야 안경을 고칠 수 있으니까", "clue": "가방에 넣어 집으로 전해 드려야 안경을 고칠 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "학교에서 할 일과 집에서 할 일", "prompt": "'학교에서'와 '집에서' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "학교에서", "right_head": "집에서", "rounds": [{"text": "가방 앞주머니에서 꺼내요", "side": "right"}, {"text": "수리 요청 카드를 받아요", "side": "left"}, {"text": "보호자께 카드를 드려요", "side": "right"}, {"text": "가정 전달 봉투에 넣어요", "side": "left"}], "key_rule": "학교와 집이 카드로 소식을 주고받아요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "수리 요청 카드를 담은 가정 전달 봉투는 가방의 어디에 넣는 게 좋을까요?", "choices": ["무거운 책 맨 밑에", "잘 보이는 가방 앞주머니에", "신발주머니 안에"], "answer": 1, "explain": "가정 전달 봉투는 구겨지지 않고 바로 꺼낼 수 있게 가방 앞주머니에 넣어요.", "clue": "가정 전달 봉투는 구겨지지 않고 바로 꺼낼 수 있게 가방 앞주머니에 넣어요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 수리 카드 특급 배달", "prompt": "수리 요청 카드를 받으면 내가 바다라면?", "choices": ["책상 서랍에 두고 가요", "봉투에 넣어 앞주머니에 챙겨요", "무거운 책 맨 밑에 깔아요"], "answer": 1, "explain": "나라면 봉투에 넣어 가방 앞주머니에 챙기고 보호자께 드릴 거예요.", "clue": "셋째 문단의 전달 차례를 살펴봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "특급 배달 3단계", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["가방 넣기: 봉투·알림장", "전달하기: 보호자께 드려요", "회신 챙김: 다음 날 내요"], "key_rule": "넣고, 전해 드리고, 회신 카드를 받아와요"}, {"kind": "bingo_pick", "medium": "console", "cmd": "빙고 톡톡", "pose": "아이디어", "sub": "활동 1. (게임) 배달 가방 보물찾기", "prompt": "수리 요청 카드를 집에 잘 전하기 위해 꼭 챙길 칸에 ○ 하세요.", "cells": ["수리 요청 카드", "장난감 공", "가정 전달 봉투", "알림장 확인하기", "책상 서랍에 두고 가기", "가방 앞주머니에 넣기", "보호자께 전해 드리기", "봉투 구겨서 버리기", "다음 날 회신 카드 챙기기"], "targets": [0, 2, 3, 5, 6, 8], "need": 4, "clue": "배달할 때 꼭 필요한 물건과 행동 6개를 찾아 ○ 해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 학교·가정 카드 교환 지도", "prompt": "'첫째' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["보호자께 수리 요청 카드를 전해 드려요", "수리 요청 카드를 가정 전달 봉투에 넣어요", "알림장을 보고 가방 앞주머니에 넣어요"], "answer": 1, "explain": "'첫째'일 때는 '수리 요청 카드를 가정 전달 봉투에 넣어요'라고 표현하거나 행동해요.", "clue": "수리 요청 카드는 봉투에 담아 가방에 챙겨요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["하교 전 교실: 봉투에 넣고 알림장 봐요", "가방 챙김: 앞주머니에 넣고 닫아요", "집·등교: 카드 전하고 회신 내요"], "checks": ["나는 수리 요청 카드를 받아 가정 전달 봉투에 넣을 수 있어요.", "나는 알림장을 확인하고 가방 앞주머니에 챙길 수 있어요.", "나는 하교 후 보호자께 카드를 전하고 회신을 받아올 수 있어요."]}]}, {"id": "B-11-IND", "month": 11, "domain": "자립생활", "title": "안경 안전 지킴이 대작전", "student_goal": "나는 안경이 고장 났는지 살피고 조심스럽게 다루어 수리 봉투에 넣을 수 있어요.", "key_rule": "안경에 무리한 힘을 주지 않고 조심스럽게 다루어요", "routine": [["시작", "내가 미션 카드를 펴고 오늘 미션을 읽어요."], ["살살 잡기", "안경을 양손으로 잡고 무리한 힘을 주지 않아요."], ["살피기", "안경 다리와 나사가 부러지거나 헐겁지 않은지 살펴요."], ["기록하기", "안경 점검표에 오늘 살핀 상태를 적어요."], ["담기", "이상이 있으면 안경을 수리 봉투에 안전하게 넣어요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "해결안됨", "sub": "이야기로 배우기 · 안경은 살살 다루어요", "prompt": "나는 안경이 고장 났는지 살피고 조심스럽게 다루어 수리 봉투에 넣을 수 있어요.", "lines": ["안경 다리와 나사는 아주 작고 약한 부분이에요.", "안경을 한 손으로 잡아당기거나 세게 꺾으면 부러질 수 있어요.", "부러진 안경을 억지로 끼우려 하면 손가락이나 눈을 다쳐요.", "나는 안경에 무리한 힘을 주지 않고 양손으로 살살 다루어요.", "일주일에 한 번은 안경 다리와 나사가 헐겁지 않은지 살펴봐요.", "살핀 내용은 안경 점검표에 꼼꼼히 적어요."], "key_rule": "안경에 무리한 힘을 주지 않고 조심스럽게 다루어요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "안경 나사가 헐거워졌을 때 내가 손으로 세게 비틀어 고치면 더 빨리 해결돼요.", "answer": "X", "reasons": ["힘껏 누르면 나사가 저절로 조여지니까", "무리한 힘을 주면 더 망가지거나 다칠 수 있어 수리 봉투에 넣어야 하니까"], "reason_answer": 1, "explain": "무리한 힘을 주면 더 망가지거나 다칠 수 있어 수리 봉투에 넣어야 하니까", "clue": "무리한 힘을 주면 더 망가지거나 다칠 수 있어 수리 봉투에 넣어야 하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "안경이 다치는 행동과 지키는 행동", "prompt": "'안경이 다쳐요'와 '안경을 지켜요' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "안경이 다쳐요", "right_head": "안경을 지켜요", "rounds": [{"text": "양손으로 살살 잡아요", "side": "right"}, {"text": "한 손으로 잡아당겨요", "side": "left"}, {"text": "다리·나사 헐거움을 살펴요", "side": "right"}, {"text": "다리를 세게 꺾고 비틀어요", "side": "left"}], "key_rule": "무리한 힘은 멈추고, 이상이 있으면 수리 봉투에 담아요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "주간 안경 점검을 하다가 안경 다리 나사가 헐거운 것을 찾았어요. 어떻게 할까요?", "choices": ["손으로 다리를 힘껏 구부려 봐요", "점검표에 적고 수리 봉투에 안전하게 넣어요", "아무 말 없이 가방 바닥에 던져 둬요"], "answer": 1, "explain": "안경 다리나 나사에 이상이 있으면 억지로 만지지 않고 점검표에 적은 뒤 수리 봉투에 넣어요.", "clue": "안경 다리나 나사에 이상이 있으면 억지로 만지지 않고 점검표에 적은 뒤 수리 봉투에 넣어요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 안경은 살살 다루어요", "prompt": "안경 나사가 헐거우면 내가 바다라면?", "choices": ["손으로 다리를 세게 꺾어요", "점검표에 적고 수리 봉투에 담아요", "가방 바닥에 던져 둬요"], "answer": 1, "explain": "나라면 무리한 힘을 주지 않고 점검표에 적어 수리 봉투에 담을 거예요.", "clue": "셋째 문단에서 바다가 한 일을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "안경 안전 점검 3단계", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["살살 잡기: 무리한 힘 금지", "점검 기록: 다리·나사 체크", "봉투 담기: 수리 봉투 넣기"], "key_rule": "살살 잡고, 점검표에 적고, 이상 시 수리 봉투에 담아요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 1. (게임) 살살 손길 약속 카드", "prompt": "'안경을 쓰고 벗을 때 양손으로 살살 잡아요' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["×", "○"], "answer": 1, "explain": "'안경을 쓰고 벗을 때 양손으로 살살 잡아요'일 때는 '○'라고 표현하거나 행동해요.", "clue": "행동 중재 시각 자료의 안전 약속 네 가지를 떠올려 봐요."}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 주간 안경 점검표 적기", "prompt": "'안경 다리' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["헐거우면 수리 봉투에 넣고 알려요", "무리한 힘 안 주고 수리 봉투에 넣어요"], "answer": 1, "explain": "'안경 다리'일 때는 '무리한 힘 안 주고 수리 봉투에 넣어요'라고 표현하거나 행동해요.", "clue": "안경에 무리한 힘을 주지 않고 조심스럽게 다루어요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["교실 책상: 양손으로 다리·나사를 살펴요", "점검표 기록: 살핀 상태를 스스로 적어요", "안경점: 수리 봉투에 넣고 요청 연습해요"], "checks": ["나는 안경 다리와 나사의 파손이나 헐거움을 확인할 수 있어요.", "나는 안경에 무리한 힘을 주지 않고 조심스럽게 다룰 수 있어요.", "나는 이상이 있으면 점검표에 적고 수리 봉투에 넣을 수 있어요."]}]}, {"id": "B-12-COM", "month": 12, "domain": "의사소통", "title": "우리 마을 안경 말하기", "student_goal": "나는 안경을 잃어버리거나 고장 났을 때 장소에 맞게 말할 수 있어요.", "key_rule": "주변을 먼저 찾고 장소에 맞게 말해요", "routine": [["시작", "내가 미션 카드를 펴고 오늘 미션을 읽어요."], ["찾기", "안경이 안 보이면 먼저 내 주변을 살펴봐요."], ["부르기", "없거나 고장 나면 그곳 어른이나 선생님을 불러요."], ["말하기", "안경이 어디가 불편하고 고장 났는지 말해요."], ["참여하기", "묻는 말에 또박또박 대답하며 대화해요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "해결안됨", "sub": "이야기로 배우기 · 어디에 있어도 말할 수 있어요", "prompt": "나는 안경을 잃어버리거나 고장 났을 때 장소에 맞게 말할 수 있어요.", "lines": ["나는 교실 말고도 복도와 안경점처럼 여러 곳에 가요.", "가끔 안경이 어디 있는지 안 보일 때가 있어요.", "그럴 때는 당황하지 않고 먼저 내 주변을 찾아봐요.", "찾아도 안 보이면 선생님이나 어른께 도움을 청해요.", "안경점에 가면 안경사 선생님이 안경을 고쳐 주어요.", "안경점 안내 책자를 보며 고장 난 곳을 말할 수 있어요."], "key_rule": "주변을 먼저 찾고 장소에 맞게 말해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "안경이 보이지 않으면 주변을 찾아보지도 않고 바로 다른 사람에게 찾아 달라고 해요.", "answer": "X", "reasons": ["어른이 대신 찾는 게 더 빠르니까", "내 책상과 가방 주변을 먼저 찾아보고 도움을 청해야 하니까"], "reason_answer": 1, "explain": "내 책상과 가방 주변을 먼저 찾아보고 도움을 청해야 하니까", "clue": "내 책상과 가방 주변을 먼저 찾아보고 도움을 청해야 하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "학교·이동 장소와 동네 안경점에서", "prompt": "'학교·이동 장소'와 '동네 안경점' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "학교·이동 장소", "right_head": "동네 안경점", "rounds": [{"text": "안경사께 인사해요", "side": "right"}, {"text": "내 주변을 먼저 찾아요", "side": "left"}, {"text": "불편한 곳을 설명해요", "side": "right"}, {"text": "없으면 선생님께 청해요", "side": "left"}], "key_rule": "어느 장소에서나 예의 바르게 상태를 말해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "동네 안경점에서 안경사가 어디가 불편한가요라고 물었어요. 알맞은 대답은 무엇일까요?", "choices": ["고개를 숙이고 아무 말 안 해요", "오른쪽 안경 다리 나사가 헐거워요", "안경 케이스가 파란색이에요"], "answer": 1, "explain": "안경사 질문에 고장 나거나 불편한 곳을 정확하게 설명해요.", "clue": "안경사 질문에 고장 나거나 불편한 곳을 정확하게 설명해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 어디서나 안경 말하기", "prompt": "안경점에서 어디가 불편한지 물으면 내가 바다라면?", "choices": ["고개를 숙이고 가만히 있어요", "보호자 뒤로 숨어 버려요", "고장 난 곳을 또박또박 말해요"], "answer": 2, "explain": "나라면 안경사께 인사하고 고장 난 곳을 또박또박 설명할 거예요.", "clue": "셋째 문단에서 바다의 말을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "장소별 말하기 3단계", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["살피기: 주변·상태 봐요", "부르기: 선생님·안경사", "설명하기: 상태를 말해요"], "key_rule": "살피고, 부르고, 내 물건 상태를 설명해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 장소마다 누구에게 어떻게 말할까", "prompt": "'교실' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["안경사", "담임교사", "선생님"], "answer": 1, "explain": "'교실'일 때는 '담임교사'라고 표현하거나 행동해요.", "clue": "주변을 먼저 찾고 장소에 맞게 말해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["교실: 주변을 찾고 도움을 청해요", "복도: 불편을 장소에 맞게 말해요", "안경점: 고장 난 곳을 설명해요"], "checks": ["나는 안경이 안 보이면 주변을 먼저 찾고 도움을 청할 수 있어요.", "나는 이동 장소와 안경점에서 안경 상태를 말할 수 있어요.", "나는 물건 이야기를 할 때 스스로 참여해 대답할 수 있어요."]}]}, {"id": "B-12-IND", "month": 12, "domain": "자립생활", "title": "하교 가방 완벽 챙김단", "student_goal": "나는 하교할 때 안경과 내 물건을 챙겨 집까지 안전하게 가져갈 수 있어요.", "key_rule": "하교 전에 안경과 케이스를 챙기고 기록해요", "routine": [["시작", "내가 미션 카드를 펴고 오늘 미션을 읽어요."], ["챙기기", "하교 전에 안경과 케이스를 개인 물품 가방에 넣어요."], ["기록하기", "알림장과 하교 점검표에 안경을 챙겼다고 적어요."], ["짝 확인", "친구와 서로 가방을 잘 챙겼는지 확인해요."], ["집 확인", "집에 도착하면 보호자께 안경 상태를 보여 드려요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "깜짝놀람", "sub": "이야기로 배우기 · 집에 갈 때도 안경과 함께 가요", "prompt": "나는 하교할 때 안경과 내 물건을 챙겨 집까지 안전하게 가져갈 수 있어요.", "lines": ["수업이 끝나고 집에 갈 시간이 되었어요.", "서둘러 나가다 보면 안경이나 케이스를 교실에 두고 갈 수 있어요.", "안경을 두고 가면 집에서 불편하고 다음 날도 못 써요.", "하교 전에는 안경과 케이스를 꼭 개인 물품 가방에 챙겨요.", "알림장과 하교 점검표에도 챙겼는지 표시해요.", "친구와 함께 서로 빠진 물건이 없는지 확인해요."], "key_rule": "하교 전에 안경과 케이스를 챙기고 기록해요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "하교 종이 울리면 안경과 케이스는 확인하지 않고 가방만 메고 바로 나가도 돼요.", "answer": "X", "reasons": ["집에 빨리 가는 게 제일 중요하니까", "안경과 케이스를 두고 가면 집에서도 못 쓰고 다음 날도 불편하니까"], "reason_answer": 1, "explain": "안경과 케이스를 두고 가면 집에서도 못 쓰고 다음 날도 불편하니까", "clue": "안경과 케이스를 두고 가면 집에서도 못 쓰고 다음 날도 불편하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "빠뜨린 가방과 완벽한 하교 가방", "prompt": "'빠뜨린 가방'과 '완벽한 가방' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "빠뜨린 가방", "right_head": "완벽한 가방", "rounds": [{"text": "안경·케이스를 가방에 넣어요", "side": "right"}, {"text": "케이스가 사물함에 남아요", "side": "left"}, {"text": "알림장·하교 점검표 기록해요", "side": "right"}, {"text": "알림장·점검표를 안 써요", "side": "left"}], "key_rule": "챙기고, 기록하고, 집에서 함께 확인해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "하교 전에 안경과 케이스를 개인 물품 가방에 챙겨 넣었어요. 다음에 할 일은 무엇일까요?", "choices": ["그대로 교실을 뛰어 나가요", "알림장과 하교 점검표에 지참 여부를 적어요", "케이스를 다시 사물함에 올려둬요"], "answer": 1, "explain": "안경과 케이스를 챙긴 뒤 알림장과 하교 점검표에 지참 여부를 기록하고 짝과 확인해요.", "clue": "안경과 케이스를 챙긴 뒤 알림장과 하교 점검표에 지참 여부를 기록하고 짝과 확인해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하교 가방 완벽 챙김", "prompt": "하교 전에 가방을 다 싼 뒤 내가 바다라면?", "choices": ["안경 케이스는 사물함에 둬요", "가방만 메고 바로 뛰어 나가요", "알림장에 적고 친구와 확인해요"], "answer": 2, "explain": "나라면 가방에 안경과 케이스를 챙기고 알림장에 적어 확인할 거예요.", "clue": "셋째 문단의 하교 차례를 살펴봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "하교 안전 지참 3단계", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["챙기기: 가방에 넣어요", "기록·확인: 알림장·짝꿍", "집 확인: 보호자께 보여요"], "key_rule": "챙기고, 기록·짝 확인하고, 보호자께 보여 드려요"}, {"kind": "bingo_pick", "medium": "console", "cmd": "빙고 톡톡", "pose": "아이디어", "sub": "활동 1. (게임) 하교 짝꿍 보물 점검", "prompt": "하교할 때 가방에 챙기거나 꼭 확인해야 하는 보물 칸에 ○ 하세요.", "cells": ["내 안경", "교실 분필", "안경 케이스", "알림장 지참 기록", "하교 점검표 표시", "사물함에 두고 가기", "또래 짝과 가방 확인", "필통과 개인 물품", "집에서 보호자께 보여 드리기"], "targets": [0, 2, 3, 4, 6, 7, 8], "need": 4, "clue": "하교 전 챙길 물건과 기록·확인 행동 7개를 찾아 ○ 해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "짝꿍 톡", "pose": "아이디어", "sub": "활동 2. 하교 기록과 짝 확인 순서표", "prompt": "'1단계' 상황이에요. 알맞은 말이나 행동은 무엇일까요?", "choices": ["안경, 케이스, 개인 물품 챙김", "알림장·하교 점검표 표시, 친구와 확인", "보호자께 안경 상태 보여 드림"], "answer": 0, "explain": "'1단계'일 때는 '안경, 케이스, 개인 물품 챙김'라고 표현하거나 행동해요.", "clue": "하교 전에 안경과 케이스를 챙기고 기록해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["하교 교실: 안경·케이스를 가방에 챙겨요", "기록·짝 확인: 알림장 적고 짝과 확인해요", "집 도착 후: 보호자께 안경을 보여 드려요"], "checks": ["나는 하교 전에 안경과 케이스를 개인 물품 가방에 챙길 수 있어요.", "나는 알림장과 하교 점검표에 지참 여부를 기록할 수 있어요.", "나는 집에 도착해 보호자께 안경 상태를 보여 드릴 수 있어요."]}]}, {"id": "B-01-COM", "month": 1, "domain": "의사소통", "title": "내 물건 척척 알림 대장", "student_goal": "나는 일상에서 물건에 문제가 생기면 스스로 알리고 설명할 수 있어요.", "key_rule": "일상에서 물건에 문제가 생기면 스스로 알려요", "routine": [["시작", "내가 미션 카드를 펴고 오늘 미션을 읽어요."], ["알아차리기", "안경이나 내 물건에 이상이 있는지 살펴요."], ["알리기", "문제가 생기면 바로 선생님이나 보호자께 알려요."], ["설명하기", "어디가 어떻게 불편하고 고장 났는지 설명해요."], ["돌아보기", "자기 표현 점검표로 한 학기 말하기를 살펴봐요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "따봉", "sub": "이야기로 배우기 · 스스로 설명하는 바다", "prompt": "나는 일상에서 물건에 문제가 생기면 스스로 알리고 설명할 수 있어요.", "lines": ["수업 시간에 바다가 필통을 열려 했어요.", "그런데 필통 지퍼가 걸려 열리지 않았어요.", "바다는 연필을 못 꺼내 답답했어요.", "안경이 아니라서 말해도 될지 망설였어요.", "하지만 내 모든 물건도 고장 나면 알려야 해요.", "바다는 누구의 도움도 없이 선생님께 갔어요."], "key_rule": "일상에서 물건에 문제가 생기면 스스로 알려요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "안경 말고 필통 지퍼나 물통 뚜껑이 고장 났을 때도 선생님이나 보호자께 바로 알릴 수 있어요.", "answer": "O", "reasons": ["모든 내 물건은 이상이 생기면 바로 설명해야 고칠 수 있으니까", "안경만 알리고 다른 물건은 그냥 써야 하니까"], "reason_answer": 0, "explain": "모든 내 물건은 이상이 생기면 바로 설명해야 고칠 수 있으니까", "clue": "모든 내 물건은 이상이 생기면 바로 설명해야 고칠 수 있으니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "안경과 내 다른 물건 알리기", "prompt": "'안경에 이상이 생기면'과 '다른 물건에 이상이 생기면' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "안경에 이상이 생기면", "right_head": "다른 물건에 이상이 생기면", "rounds": [{"text": "필통 지퍼 고장 말해요", "side": "right"}, {"text": "흐림·눌림 바로 말해요", "side": "left"}, {"text": "물통 뚜껑 샘 설명해요", "side": "right"}, {"text": "부러짐·나사 풀림 알려요", "side": "left"}], "key_rule": "어디가 어떻게 불편한지 스스로 설명해요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "급식 전 물통 뚜껑에서 물이 조금씩 새어 나와요. 어떻게 말하면 좋을까요?", "choices": ["몰래 휴지로 닦고 가방에 넣어요", "선생님, 물통 뚜껑에서 물이 새요", "아무 말 없이 물통을 두고 가요"], "answer": 1, "explain": "어느 물건의 어디가 어떻게 이상한지 선생님이나 보호자께 바로 설명해요.", "clue": "어느 물건의 어디가 어떻게 이상한지 선생님이나 보호자께 바로 설명해요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 내 물건 척척 알림 대장", "prompt": "물통에서 물이 새거나 필통이 고장 나면?", "choices": ["몰래 가방에 숨겨 둬요", "어디가 이상한지 스스로 설명해요", "아무 말 없이 그대로 써요"], "answer": 1, "explain": "나라면 선생님이나 보호자께 어디가 고장 났는지 바로 설명할 거예요.", "clue": "셋째 문단에서 바다가 한 일을 봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "스스로 알림 대장 3단계", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["발견하기: 이상 살피기", "설명하기: 상태 말해요", "점검하기: 스티커 붙여요"], "key_rule": "발견하고, 설명하고, 자기 점검표에 표시해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["교실: 물건 이상을 바로 설명해요", "급식실: 불편하면 스스로 알려요", "집·마을: 보호자께 상태를 설명해요"], "checks": ["나는 물건에 이상이 생기면 촉구 없이 바로 알릴 수 있어요.", "나는 내 물건이 어떤 상태인지 스스로 설명할 수 있어요.", "나는 한 학기 의사소통 목표 달성도를 스스로 점검할 수 있어요."]}]}, {"id": "B-01-IND", "month": 1, "domain": "자립생활", "title": "하루 종일 안경 자립왕", "student_goal": "나는 학교와 집의 하루 일과에서 안경 관리와 챙기기를 스스로 이어 갈 수 있어요.", "key_rule": "학교와 집에서 안경 관리와 지참을 스스로 이어 가요", "routine": [["시작", "내가 미션 카드를 펴고 오늘 미션을 읽어요."], ["하루 관리", "등교, 수업, 하교와 집 일과마다 안경을 관리해요."], ["알리기", "정비나 수리가 필요하면 선생님이나 보호자께 알려요."], ["종합 점검", "하루 안경 자기 점검표로 한 학기 기술을 살펴요."], ["점검", "스스로 점검표에 표시해요."]], "games": [{"kind": "story_cue", "medium": "crayon", "cmd": "기억 쏙", "pose": "따봉", "sub": "이야기로 배우기 · 학교와 집에서 안경 지키기", "prompt": "나는 학교와 집의 하루 일과에서 안경 관리와 챙기기를 스스로 이어 갈 수 있어요.", "lines": ["방학을 앞둔 날 바다가 학교에 왔어요.", "바다는 아침에 안경을 살펴 양손으로 썼어요.", "체육 전에는 닦아서 케이스에 보관했어요.", "하교할 때 가방을 싸다 나사 헐거움을 찾았어요.", "방학이라서 그냥 넘길까 잠시 고민했어요.", "하지만 집과 방학에도 안경 관리는 이어 가요."], "key_rule": "학교와 집에서 안경 관리와 지참을 스스로 이어 가요"}, {"kind": "ox_quiz", "medium": "pixel", "cmd": "O·X 팡", "pose": "뭐지", "sub": "슬라이드 확인 문제", "prompt": "방학이 되어 학교에 가지 않으면 안경을 케이스에 넣지 않고 아무 데나 두어도 괜찮아요.", "answer": "X", "reasons": ["집에서는 수업이 없으니 안경 관리가 필요 없으니까", "집과 방학에도 케이스에 보관하고 이상 시 바로 알려야 안경이 안전하니까"], "reason_answer": 1, "explain": "집과 방학에도 케이스에 보관하고 이상 시 바로 알려야 안경이 안전하니까", "clue": "집과 방학에도 케이스에 보관하고 이상 시 바로 알려야 안경이 안전하니까"}, {"kind": "compare_pick", "medium": "swiss", "cmd": "분류 팡", "pose": "아이디어", "sub": "학교 일과와 가정·방학 안경 관리", "prompt": "'학교 일과에서'와 '가정·방학에서' 가운데 알맞은 쪽을 눌러 보세요.", "left_head": "학교 일과에서", "right_head": "가정·방학에서", "rounds": [{"text": "외출 전 안경·케이스 챙김", "side": "right"}, {"text": "등교 확인과 수업 전 착용", "side": "left"}, {"text": "세수·취침 전 케이스 보관", "side": "right"}, {"text": "체육·이동 전 닦고 케이스 보관", "side": "left"}], "key_rule": "학교와 집 어디서나 같은 차례로 스스로 지켜요"}, {"kind": "choice_card", "medium": "riso", "cmd": "골라 봐", "pose": "여기봐", "sub": "상황 선택 퀴즈", "prompt": "방학에 집에서 안경을 살피다가 나사가 헐거운 것을 찾았어요. 어떻게 할까요?", "choices": ["손으로 세게 비틀어 고쳐 봐요", "수리 봉투에 넣고 보호자께 바로 알려요", "서랍 구석에 넣어 두고 잊어버려요"], "answer": 1, "explain": "정비나 수리가 필요하면 무리한 힘을 주지 않고 수리 봉투에 넣어 교사나 보호자께 바로 알려요.", "clue": "정비나 수리가 필요하면 무리한 힘을 주지 않고 수리 봉투에 넣어 교사나 보호자께 바로 알려요."}, {"kind": "choice_card", "medium": "riso", "cmd": "나라면", "pose": "아이디어", "sub": "이야기 복습 · 하루 종일 안경 자립왕", "prompt": "방학에 집에서 안경을 관리할 때 내가 바다라면?", "choices": ["아무 데나 올려두고 자요", "케이스에 보관하고 점검해요", "나사가 풀려도 서랍에 숨겨요"], "answer": 1, "explain": "나라면 집에서도 케이스에 보관하고 이상이 있으면 바로 알릴 거예요.", "clue": "셋째 문단의 바다 생각을 찾아봐요."}, {"kind": "step_order", "medium": "blueprint", "cmd": "순서 착착", "pose": "여기봐", "sub": "안경 자립왕 3단계", "prompt": "배운 행동 순서대로 카드를 하나씩 눌러 조립해 보세요.", "steps": ["하루 관리: 일과마다 실천", "바로 알림: 이상 즉시 보고", "자율 점검: 점검표에 체크"], "key_rule": "스스로 관리하고, 이상을 알리고, 점검표로 확인해요"}, {"kind": "mission_check", "medium": "console", "cmd": "실전 미션", "pose": "따봉", "sub": "나의 하루 실전 미션과 점검", "prompt": "오늘 학교와 집에서 실천할 미션을 약속하고 스스로 점검해요.", "missions": ["학교: 착용·닦기·보관을 스스로 해요", "하교: 가방 지참과 알림장 기록", "집: 안경 관리를 이어 가요"], "checks": ["나는 등교, 수업, 하교, 가정 일과에서 안경 관리를 스스로 할 수 있어요.", "나는 정비나 수리가 필요할 때 선생님이나 보호자께 바로 알릴 수 있어요.", "나는 한 학기 자립생활 기술을 스스로 종합 점검할 수 있어요."]}]}]}</script>
+<script>
+(() => {
+  "use strict";
+  const DATA = JSON.parse(document.getElementById("app-data").textContent);
+  const STORAGE_KEY = "iep_frenzy_v1_" + DATA.code;
+  const MONTHS = [8, 9, 10, 11, 12, 1];
+  const MEDIUM_LABELS = {
+    crayon: "크레용 그림책",
+    pixel: "16비트 픽셀 오락실",
+    swiss: "짝꿍 분류 보드",
+    riso: "리소그래프 카드",
+    blueprint: "청사진 조립소",
+    console: "실전 미션 콘솔"
+  };
+
+  let state = loadState();
+  let selectedMonth = 8;
+  let autoVoice = true;
+  let sfxOn = true;
+  let audioCtx = null;
+
+  // Active play session
+  let session = null; // { title, unit, queue: [...games], idx, streak, firstTryHits }
+  let currentSpokenText = "";
+
+  const el = (id) => document.getElementById(id);
+
+  function poseSrc(poseName) {
+    return DATA.poses[poseName] || DATA.poses["안녕"] || "";
+  }
+
+  function loadState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      return {
+        stars: raw.stars || {},      // unitId -> 1..3
+        plays: raw.plays || {},      // unitId -> count
+        lastPlayed: raw.lastPlayed || {},
+        logs: Array.isArray(raw.logs) ? raw.logs : []
+      };
+    } catch (_) {
+      return { stars: {}, plays: {}, lastPlayed: {}, logs: [] };
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+    updateScoreboard();
+  }
+
+  function unlockAudio() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  function playTone(kind) {
+    if (!sfxOn) return;
+    unlockAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const notes = {
+      slam: [[261.6, 0.08, "sawtooth"], [329.6, 0.08, "sawtooth"], [523.2, 0.16, "triangle"]],
+      good: [[523.2, 0.09, "triangle"], [659.2, 0.12, "triangle"], [783.9, 0.18, "sine"]],
+      tap: [[440, 0.06, "sine"]],
+      clue: [[330, 0.11, "sine"], [293.6, 0.14, "sine"]],
+      fanfare: [[523.2, 0.1, "triangle"], [659.2, 0.1, "triangle"], [783.9, 0.12, "triangle"], [1046.5, 0.28, "sine"]]
+    }[kind] || [[440, 0.05, "sine"]];
+
+    let offset = 0;
+    for (const [freq, dur, type] of notes) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now + offset);
+      gain.gain.setValueAtTime(0.11, now + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + offset);
+      osc.stop(now + offset + dur + 0.02);
+      offset += dur * 0.85;
+    }
+  }
+
+  function speak(text, force = false) {
+    currentSpokenText = text || "";
+    if (!text) return;
+    if (!autoVoice && !force) return;
+    if (!("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace(/[⭕❌★●▲⚡💡🔊]/g, " "));
+      u.lang = "ko-KR";
+      u.rate = 0.94;
+      u.pitch = 1.04;
+      const box = el("promptBox");
+      u.onstart = () => box && box.classList.add("speaking-glow");
+      u.onend = () => box && box.classList.remove("speaking-glow");
+      u.onerror = () => box && box.classList.remove("speaking-glow");
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function updateScoreboard() {
+    const total = Object.values(state.stars).reduce((a, b) => a + (Number(b) || 0), 0);
+    el("totalStars").textContent = `${total} / ${DATA.units.length * 3}`;
+  }
+
+  /* ================= HOME STAGE ================= */
+  function renderHome() {
+    el("homeHostImg").src = poseSrc("안녕");
+    updateScoreboard();
+
+    const bar = el("monthBar");
+    bar.replaceChildren();
+    for (const m of MONTHS) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "month-btn";
+      btn.setAttribute("aria-pressed", String(m === selectedMonth));
+      const mUnits = DATA.units.filter((u) => u.month === m);
+      const earned = mUnits.reduce((acc, u) => acc + (state.stars[u.id] || 0), 0);
+      btn.innerHTML = `${m}월<span class="month-dot">★ ${earned}/6</span>`;
+      btn.addEventListener("click", () => {
+        playTone("tap");
+        selectedMonth = m;
+        renderHome();
+      });
+      bar.appendChild(btn);
+    }
+
+    const grid = el("cartridgeGrid");
+    grid.replaceChildren();
+    for (const dom of ["의사소통", "자립생활"]) {
+      const unit = DATA.units.find((u) => u.month === selectedMonth && u.domain === dom);
+      if (!unit) continue;
+      const earned = state.stars[unit.id] || 0;
+      const plays = state.plays[unit.id] || 0;
+      const card = document.createElement("article");
+      card.className = "cartridge " + (dom === "의사소통" ? "dom-com" : "dom-ind");
+
+      let starsHtml = "";
+      for (let i = 1; i <= 3; i++) {
+        starsHtml += `<span class="${i <= earned ? "lit" : ""}">★</span>`;
+      }
+
+      card.innerHTML = `
+        <div>
+          <div class="cart-top">
+            <span class="dom-tag">${dom === "의사소통" ? "💬 의사소통" : "🌱 자립생활"} · ${unit.month}월</span>
+            <span class="cart-stars" aria-label="별 ${earned}개">${starsHtml}</span>
+          </div>
+          <h3 class="cart-title">${escapeHtml(unit.title)}</h3>
+          <p class="cart-goal">${escapeHtml(unit.student_goal)}</p>
+          <div style="margin-top:8px;font-size:14px;color:#475569;font-family:var(--font-body);font-weight:700;">
+            핵심 약속: ${escapeHtml(unit.key_rule)} ${plays ? `· 복습 ${plays}회` : "· 새 스테이지"}
+          </div>
+        </div>
+        <div class="cart-actions">
+          <button type="button" class="play-btn primary" data-mode="full">🎬 처음부터 배우기</button>
+          <button type="button" class="play-btn secondary" data-mode="review">🎮 게임만 복습</button>
+        </div>
+      `;
+      card.querySelector('[data-mode="full"]').addEventListener("click", () => startUnitSession(unit, false));
+      card.querySelector('[data-mode="review"]').addEventListener("click", () => startUnitSession(unit, true));
+      grid.appendChild(card);
+    }
+  }
+
+  /* ================= SESSION LAUNCHERS ================= */
+  function startUnitSession(unit, reviewOnly) {
+    unlockAudio();
+    const games = reviewOnly
+      ? unit.games.filter((g) => g.kind !== "story_cue")
+      : unit.games.slice();
+    session = {
+      mode: reviewOnly ? "unit_review" : "unit_full",
+      title: `${unit.month}월 ${unit.domain} · ${unit.title}`,
+      unit,
+      queue: games.map((g) => ({ ...g, _unit: unit })),
+      idx: 0,
+      streak: 0,
+      cleanHits: 0
+    };
+    el("homeView").hidden = true;
+    el("tvView").hidden = false;
+    runCurrentMicrogame();
+  }
+
+  function startQuickFrenzy() {
+    unlockAudio();
+    // Prioritize unplayed or lowest-star units across domains for short working-memory spaced review
+    const pool = [];
+    const sortedUnits = DATA.units.slice().sort((a, b) => {
+      const sa = state.stars[a.id] || 0;
+      const sb = state.stars[b.id] || 0;
+      if (sa !== sb) return sa - sb;
+      return (state.lastPlayed[a.id] || 0) - (state.lastPlayed[b.id] || 0);
+    });
+    for (const u of sortedUnits) {
+      const candidates = u.games.filter((g) => ["ox_quiz", "choice_card", "compare_pick", "step_order", "bingo_pick"].includes(g.kind));
+      if (candidates.length) {
+        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+        pool.push({ ...pick, _unit: u });
+      }
+      if (pool.length >= 5) break;
+    }
+    session = {
+      mode: "quick_frenzy",
+      title: "⚡ 오늘의 반짝 복습 5판 쇼",
+      unit: pool[0] ? pool[0]._unit : DATA.units[0],
+      queue: pool,
+      idx: 0,
+      streak: 0,
+      cleanHits: 0
+    };
+    el("homeView").hidden = true;
+    el("tvView").hidden = false;
+    runCurrentMicrogame();
+  }
+
+  /* ================= MICROGAME ENGINE ================= */
+  function renderFuse() {
+    const knots = el("fuseKnots");
+    knots.replaceChildren();
+    session.queue.forEach((_, i) => {
+      const k = document.createElement("span");
+      k.className = "fuse-knot" + (i < session.idx ? " done" : i === session.idx ? " active" : "");
+      knots.appendChild(k);
+    });
+    el("streakBadge").textContent = `🔥 ${session.streak}연속`;
+  }
+
+  function triggerCommandSlam(cmdText) {
+    const banner = el("cmdBanner");
+    banner.textContent = cmdText;
+    banner.classList.remove("slamming");
+    void banner.offsetWidth;
+    banner.classList.add("slamming");
+    playTone("slam");
+    setTimeout(() => {
+      banner.classList.remove("slamming");
+    }, 760);
+  }
+
+  function runCurrentMicrogame() {
+    if (!session) return;
+    if (session.idx >= session.queue.length) {
+      renderFinale();
+      return;
+    }
+    const game = session.queue[session.idx];
+    session.unit = game._unit || session.unit;
+    game._hadMistake = false;
+
+    el("tvUnitTitle").textContent = `${session.unit.month}월 ${session.unit.domain} · ${session.unit.title}`;
+    el("tvRoundCounter").textContent = `${session.idx + 1} / ${session.queue.length}`;
+    el("tvScreen").setAttribute("data-medium", game.medium || "crayon");
+    el("mediumTag").textContent = MEDIUM_LABELS[game.medium] || "마이크로게임";
+    el("gameHostRow").hidden = false;
+    el("gameHostImg").src = poseSrc(game.pose || "여기봐");
+    el("promptSub").textContent = game.sub || session.unit.title;
+    el("promptMain").textContent = game.prompt || "";
+    el("feedbackArea").replaceChildren();
+    el("gameBody").replaceChildren();
+
+    renderFuse();
+    triggerCommandSlam(game.cmd || "출발");
+
+    const builders = {
+      story_cue: buildStoryCue,
+      ox_quiz: buildOxQuiz,
+      compare_pick: buildComparePick,
+      choice_card: buildChoiceCard,
+      step_order: buildStepOrder,
+      bingo_pick: buildBingoPick,
+      mission_check: buildMissionCheck
+    };
+    (builders[game.kind] || buildStoryCue)(game);
+  }
+
+  function showFeedback(isGood, message, poseName, onNextLabel, onNext) {
+    const area = el("feedbackArea");
+    area.replaceChildren();
+    el("gameHostImg").src = poseSrc(poseName || (isGood ? "따봉" : "안심"));
+    if (isGood) {
+      playTone("good");
+    } else {
+      playTone("clue");
+    }
+    const card = document.createElement("div");
+    card.className = "feedback-card " + (isGood ? "good" : "clue");
+    card.innerHTML = `<div class="feedback-text">${escapeHtml(message)}</div>`;
+    if (onNext) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "next-action-btn";
+      btn.textContent = onNextLabel || "다음 ▶";
+      btn.addEventListener("click", () => {
+        playTone("tap");
+        onNext();
+      });
+      card.appendChild(btn);
+    }
+    area.appendChild(card);
+    speak(message);
+  }
+
+  function completeGame(game) {
+    if (!game._hadMistake) session.cleanHits += 1;
+    session.streak += 1;
+    renderFuse();
+  }
+
+  function advanceGame() {
+    session.idx += 1;
+    runCurrentMicrogame();
+  }
+
+  /* 1. CRAYON STORY & MEMORY CUE */
+  function buildStoryCue(game) {
+    const body = el("gameBody");
+    let lineIdx = 0;
+    const lines = game.lines && game.lines.length ? game.lines : [session.unit.student_goal];
+
+    function drawLine() {
+      body.replaceChildren();
+      const card = document.createElement("div");
+      card.className = "story-card";
+      card.innerHTML = `
+        <span class="story-step-badge">이야기 카드 ${lineIdx + 1} / ${lines.length}</span>
+        <p class="story-sentence">${escapeHtml(lines[lineIdx])}</p>
+        <div class="key-rule-banner">⭐ 핵심 약속: ${escapeHtml(game.key_rule || session.unit.key_rule)}</div>
+        <div class="story-nav">
+          ${lineIdx > 0 ? '<button type="button" class="pill-btn" id="prevStoryBtn">◀ 이전</button>' : ""}
+          <button type="button" class="pill-btn" id="listenStoryBtn">🔊 이 문장 듣기</button>
+          <button type="button" class="next-action-btn" id="nextStoryBtn">${lineIdx < lines.length - 1 ? "다음 문장 ▶" : "기억 완료 ▶"}</button>
+        </div>
+      `;
+      body.appendChild(card);
+      speak(lines[lineIdx]);
+
+      const prevB = card.querySelector("#prevStoryBtn");
+      if (prevB) prevB.addEventListener("click", () => { playTone("tap"); lineIdx--; drawLine(); });
+      card.querySelector("#listenStoryBtn").addEventListener("click", () => speak(lines[lineIdx], true));
+      card.querySelector("#nextStoryBtn").addEventListener("click", () => {
+        playTone("tap");
+        if (lineIdx < lines.length - 1) {
+          lineIdx++;
+          drawLine();
+        } else {
+          completeGame(game);
+          advanceGame();
+        }
+      });
+    }
+    setTimeout(drawLine, 220);
+  }
+
+  /* 2. PIXEL ARCADE O/X (+ OPTIONAL WHY BONUS) */
+  function buildOxQuiz(game) {
+    const body = el("gameBody");
+    const grid = document.createElement("div");
+    grid.className = "ox-grid";
+    grid.innerHTML = `
+      <button type="button" class="ox-btn btn-o" data-val="O">⭕<span class="sub">맞아요 (참)</span></button>
+      <button type="button" class="ox-btn btn-x" data-val="X">❌<span class="sub">아니에요 (거짓)</span></button>
+    `;
+    body.appendChild(grid);
+    setTimeout(() => speak(`${game.prompt} 맞으면 동그라미, 아니면 엑스를 눌러 보세요.`), 250);
+
+    grid.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pick = btn.dataset.val;
+        if (pick === game.answer) {
+          grid.querySelectorAll("button").forEach((b) => (b.disabled = true));
+          if (game.reasons && game.reasons.length >= 2) {
+            showReasonStep(game);
+          } else {
+            completeGame(game);
+            showFeedback(true, `정답이에요. ${game.explain || ""}`, "따봉", "다음 게임 ▶", advanceGame);
+          }
+        } else {
+          game._hadMistake = true;
+          session.streak = 0;
+          renderFuse();
+          showFeedback(false, `잠깐 힌트! ${game.clue || game.explain || "핵심 약속을 떠올리며 반대쪽 버튼을 눌러 봐요."}`, "안심");
+        }
+      });
+    });
+  }
+
+  function showReasonStep(game) {
+    playTone("good");
+    const body = el("gameBody");
+    body.replaceChildren();
+    el("promptSub").textContent = "보너스 이유 찾기";
+    el("promptMain").textContent = "맞았어요! 왜 그럴까요?";
+    const list = document.createElement("div");
+    list.className = "choice-list";
+    game.reasons.forEach((rText, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice-btn";
+      b.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${escapeHtml(rText)}</span>`;
+      b.addEventListener("click", () => {
+        if (idx === game.reason_answer) {
+          b.classList.add("correct");
+          list.querySelectorAll("button").forEach((x) => (x.disabled = true));
+          completeGame(game);
+          showFeedback(true, `맞아요. ${rText}`, "해냈다", "다음 게임 ▶", advanceGame);
+        } else {
+          b.classList.add("wrong");
+          game._hadMistake = true;
+          showFeedback(false, `다른 이유 카드를 읽어 볼까요? ${game.explain || ""}`, "아이디어");
+        }
+      });
+      list.appendChild(b);
+    });
+    body.appendChild(list);
+    speak("맞았어요. 왜 그런지 이유도 골라 볼까요?");
+  }
+
+  /* 3. SWISS SPLIT-BUCKET COMPARE SORT */
+  function buildComparePick(game) {
+    const body = el("gameBody");
+    let itemIdx = 0;
+    const rounds = game.rounds || [];
+
+    function drawRound() {
+      body.replaceChildren();
+      el("feedbackArea").replaceChildren();
+      const cur = rounds[itemIdx];
+      const target = document.createElement("div");
+      target.className = "bucket-target-card";
+      target.innerHTML = `<div style="font-size:15px;color:#6d28d9;margin-bottom:4px;">카드 ${itemIdx + 1} / ${rounds.length}</div>${escapeHtml(cur.text)}`;
+      const bGrid = document.createElement("div");
+      bGrid.className = "bucket-grid";
+      bGrid.innerHTML = `
+        <button type="button" class="bucket-btn b-left" data-side="left">${escapeHtml(game.left_head)}</button>
+        <button type="button" class="bucket-btn b-right" data-side="right">${escapeHtml(game.right_head)}</button>
+      `;
+      body.appendChild(target);
+      body.appendChild(bGrid);
+      speak(`${cur.text}. 어느 쪽일까요?`);
+
+      bGrid.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.side === cur.side) {
+            bGrid.querySelectorAll("button").forEach((x) => (x.disabled = true));
+            if (itemIdx < rounds.length - 1) {
+              playTone("good");
+              itemIdx++;
+              setTimeout(drawRound, 380);
+            } else {
+              completeGame(game);
+              showFeedback(true, `짝꿍 분류 성공! ${game.key_rule || ""}`, "따봉", "다음 게임 ▶", advanceGame);
+            }
+          } else {
+            game._hadMistake = true;
+            session.streak = 0;
+            renderFuse();
+            showFeedback(false, `다시 살펴봐요. '${cur.side === "left" ? game.left_head : game.right_head}' 쪽에 어울리는 행동이에요.`, "안심");
+          }
+        });
+      });
+    }
+    setTimeout(drawRound, 240);
+  }
+
+  /* 4. RISOGRAPH CHOICE CARD */
+  function buildChoiceCard(game) {
+    const body = el("gameBody");
+    const list = document.createElement("div");
+    list.className = "choice-list";
+    game.choices.forEach((cText, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${escapeHtml(cText)}</span>`;
+      btn.addEventListener("click", () => {
+        if (idx === game.answer) {
+          btn.classList.add("correct");
+          list.querySelectorAll("button").forEach((b) => (b.disabled = true));
+          completeGame(game);
+          showFeedback(true, `참 잘 골랐어요. ${game.explain || cText}`, "따봉", "다음 게임 ▶", advanceGame);
+        } else {
+          btn.classList.add("wrong");
+          game._hadMistake = true;
+          session.streak = 0;
+          renderFuse();
+          showFeedback(false, `힌트 카드! ${game.clue || game.explain || "핵심 약속에 맞는 행동을 골라 봐요."}`, "아이디어");
+        }
+      });
+      list.appendChild(btn);
+    });
+    body.appendChild(list);
+    setTimeout(() => speak(game.prompt), 240);
+  }
+
+  /* 5. BLUEPRINT TAP-TO-ORDER ROUTINE */
+  function buildStepOrder(game) {
+    const body = el("gameBody");
+    const correctSteps = game.steps;
+    const picked = [];
+    // Deterministic shuffle that isn't already sorted
+    const indexed = correctSteps.map((text, idx) => ({ text, idx }));
+    const shuffled = indexed.slice().sort((a, b) => ((a.idx * 7 + 3) % 5) - ((b.idx * 7 + 3) % 5));
+    if (shuffled.every((x, i) => x.idx === i) && shuffled.length > 1) {
+      shuffled.reverse();
+    }
+
+    function drawOrder() {
+      body.replaceChildren();
+      const slotsRow = document.createElement("div");
+      slotsRow.className = "slots-row";
+      correctSteps.forEach((_, i) => {
+        const slot = document.createElement("div");
+        const val = picked[i];
+        slot.className = "order-slot" + (val ? " filled" : "");
+        slot.innerHTML = `<span class="slot-idx">${i + 1}단계</span><span>${val ? escapeHtml(val.text) : "아래 카드를 탭해요"}</span>`;
+        slotsRow.appendChild(slot);
+      });
+
+      const pool = document.createElement("div");
+      pool.className = "chips-pool";
+      shuffled.forEach((item) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "step-chip";
+        chip.disabled = picked.some((p) => p.idx === item.idx);
+        chip.textContent = item.text;
+        chip.addEventListener("click", () => {
+          const expectedIdx = picked.length;
+          if (item.idx === expectedIdx) {
+            playTone("good");
+            picked.push(item);
+            el("feedbackArea").replaceChildren();
+            drawOrder();
+            if (picked.length === correctSteps.length) {
+              completeGame(game);
+              showFeedback(true, `순서 조립 완성! ${correctSteps.join(" → ")}`, "해냈다", "다음 게임 ▶", advanceGame);
+            }
+          } else {
+            game._hadMistake = true;
+            session.streak = 0;
+            renderFuse();
+            showFeedback(false, `${expectedIdx + 1}단계에 먼저 할 일은 '${correctSteps[expectedIdx]}'예요. 그 카드를 찾아 눌러 봐요.`, "아이디어");
+          }
+        });
+        pool.appendChild(chip);
+      });
+
+      body.appendChild(slotsRow);
+      body.appendChild(pool);
+    }
+    drawOrder();
+    setTimeout(() => speak(game.prompt), 240);
+  }
+
+  /* 6. GAME SHOW SIGNAL BINGO / TARGET PICK */
+  function buildBingoPick(game) {
+    const body = el("gameBody");
+    const goodSet = new Set(game.targets);
+    const found = new Set();
+    const needed = Math.min(goodSet.size, game.need || goodSet.size);
+
+    const status = document.createElement("div");
+    status.style.cssText = "font-size:18px;font-weight:800;text-align:center;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;";
+    const updateStatus = () => {
+      status.textContent = `알맞은 칸 찾기: ${found.size} / ${needed}개 찾았어요`;
+    };
+    updateStatus();
+
+    const grid = document.createElement("div");
+    grid.className = "bingo-grid";
+    game.cells.forEach((cellText, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bingo-cell";
+      btn.textContent = cellText;
+      btn.addEventListener("click", () => {
+        if (found.has(idx)) return;
+        if (goodSet.has(idx)) {
+          found.add(idx);
+          btn.classList.add("picked-good");
+          updateStatus();
+          if (found.size >= needed) {
+            grid.querySelectorAll("button").forEach((b) => (b.disabled = true));
+            completeGame(game);
+            showFeedback(true, `빙고 성공! 알맞은 장면을 모두 찾았어요.`, "해냈다", "다음 게임 ▶", advanceGame);
+          } else {
+            playTone("good");
+          }
+        } else {
+          btn.classList.add("picked-nope");
+          game._hadMistake = true;
+          showFeedback(false, `잠깐! ${game.clue || "오늘 목표에 맞는 칸만 골라 눌러 봐요."}`, "뭐지");
+        }
+      });
+      grid.appendChild(btn);
+    });
+
+    body.appendChild(status);
+    body.appendChild(grid);
+    setTimeout(() => speak(game.prompt), 240);
+  }
+
+  /* 7. REAL-LIFE MISSION & 3-STAR SELF-CHECK CONSOLE */
+  function buildMissionCheck(game) {
+    const body = el("gameBody");
+    const checkedMissions = new Set();
+    const ratings = new Array(game.checks.length).fill("");
+
+    const wrap = document.createElement("div");
+    wrap.className = "mission-box";
+
+    const mTitle = document.createElement("h3");
+    mTitle.style.margin = "0 0 8px";
+    mTitle.textContent = "🏃 오늘 내 하루에서 실천할 미션 (눌러서 약속해요)";
+    wrap.appendChild(mTitle);
+
+    game.missions.forEach((mText, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "mission-item";
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML = `<span>${escapeHtml(mText)}</span><span class="m-mark">⬜</span>`;
+      b.addEventListener("click", () => {
+        playTone("tap");
+        if (checkedMissions.has(idx)) {
+          checkedMissions.delete(idx);
+          b.setAttribute("aria-pressed", "false");
+          b.querySelector(".m-mark").textContent = "⬜";
+        } else {
+          checkedMissions.add(idx);
+          b.setAttribute("aria-pressed", "true");
+          b.querySelector(".m-mark").textContent = "✅";
+          speak(mText);
+        }
+      });
+      wrap.appendChild(b);
+    });
+
+    const scBox = document.createElement("div");
+    scBox.style.marginTop = "14px";
+    const scHead = document.createElement("h3");
+    scHead.style.margin = "0 0 6px";
+    scHead.textContent = "⭐ 스스로 점검표";
+    scBox.appendChild(scHead);
+
+    const opts = ["혼자 할 수 있어요", "도움 받아 해요", "더 연습할래요"];
+    game.checks.forEach((qText, qi) => {
+      const row = document.createElement("div");
+      row.className = "self-check-row";
+      row.innerHTML = `<p class="self-check-q">${escapeHtml(qText)}</p><div class="self-check-opts"></div>`;
+      const optWrap = row.querySelector(".self-check-opts");
+      opts.forEach((label) => {
+        const ob = document.createElement("button");
+        ob.type = "button";
+        ob.className = "sc-btn";
+        ob.setAttribute("aria-pressed", "false");
+        ob.textContent = label;
+        ob.addEventListener("click", () => {
+          playTone("tap");
+          ratings[qi] = label;
+          optWrap.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+          ob.setAttribute("aria-pressed", "true");
+        });
+        optWrap.appendChild(ob);
+      });
+      scBox.appendChild(row);
+    });
+    wrap.appendChild(scBox);
+
+    const finishBtn = document.createElement("button");
+    finishBtn.type = "button";
+    finishBtn.className = "next-action-btn";
+    finishBtn.style.cssText = "width:100%;margin-top:14px;";
+    finishBtn.textContent = "🏆 미션 점검 완료하고 별 받기";
+    finishBtn.addEventListener("click", () => {
+      if (checkedMissions.size === 0 || ratings.some((r) => !r)) {
+        showFeedback(false, "실전 미션을 한 개 이상 고르고, 스스로 점검표 세 줄에 모두 표시해 주세요.", "여기봐");
+        return;
+      }
+      session.selfCheckResult = ratings.slice();
+      completeGame(game);
+      advanceGame();
+    });
+    wrap.appendChild(finishBtn);
+    body.appendChild(wrap);
+    setTimeout(() => speak("오늘 내 하루에서 실천할 미션을 고르고 스스로 점검표에 표시해 보세요."), 240);
+  }
+
+  /* ================= FINALE CELEBRATION ================= */
+  function renderFinale() {
+    playTone("fanfare");
+    el("tvScreen").setAttribute("data-medium", "console");
+    el("cmdBanner").textContent = "참 잘했어요";
+    el("mediumTag").textContent = "스테이지 클리어";
+    el("gameHostRow").hidden = true;
+    el("feedbackArea").replaceChildren();
+
+    const ratio = session.queue.length ? session.cleanHits / session.queue.length : 1;
+    const earnedStars = ratio >= 0.75 ? 3 : ratio >= 0.4 ? 2 : 1;
+
+    if (session.mode !== "quick_frenzy" && session.unit) {
+      const uid = session.unit.id;
+      state.stars[uid] = Math.max(state.stars[uid] || 0, earnedStars);
+      state.plays[uid] = (state.plays[uid] || 0) + 1;
+      state.lastPlayed[uid] = Date.now();
+    } else {
+      // Quick frenzy awards at least 1-2 stars or logs review across sampled units
+      session.queue.forEach((g) => {
+        if (g._unit) {
+          const uid = g._unit.id;
+          state.plays[uid] = (state.plays[uid] || 0) + 1;
+          state.lastPlayed[uid] = Date.now();
+          state.stars[uid] = Math.max(state.stars[uid] || 0, 2);
+        }
+      });
+    }
+
+    state.logs.unshift({
+      time: new Date().toISOString().slice(0, 16).replace("T", " "),
+      title: session.title,
+      stars: earnedStars,
+      checks: session.selfCheckResult ? session.selfCheckResult.join(" / ") : "복습 완료"
+    });
+    state.logs = state.logs.slice(0, 60);
+    saveState();
+    renderTeacherLog();
+
+    const body = el("gameBody");
+    body.replaceChildren();
+    const card = document.createElement("div");
+    card.className = "finale-card";
+    card.innerHTML = `
+      <img src="${poseSrc("해냈다")}" alt="해냈다 웅쌤">
+      <div class="finale-stars">${"★".repeat(earnedStars)}${"☆".repeat(3 - earnedStars)}</div>
+      <h2 style="font-size:30px;margin:4px 0 8px;">멋져요! 끝까지 해냈어요</h2>
+      <p style="font-family:var(--font-body);font-weight:700;font-size:18px;margin:0 0 16px;">
+        <strong>${escapeHtml(session.unit.key_rule)}</strong><br>
+        오늘 익힌 약속을 학교와 집에서도 꼭 실천해 봐요.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+        <button type="button" class="play-btn secondary" id="replayStageBtn" style="padding:10px 20px;">🔁 게임 다시 복습</button>
+        <button type="button" class="next-action-btn" id="returnHomeBtn">🏠 무대로 돌아가기</button>
+      </div>
+    `;
+    body.appendChild(card);
+    speak(`멋져요. 끝까지 해냈어요. ${session.unit.key_rule}`);
+
+    card.querySelector("#replayStageBtn").addEventListener("click", () => {
+      playTone("tap");
+      if (session.mode === "quick_frenzy") startQuickFrenzy();
+      else startUnitSession(session.unit, true);
+    });
+    card.querySelector("#returnHomeBtn").addEventListener("click", closeTvToHome);
+  }
+
+  function closeTvToHome() {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    el("tvView").hidden = true;
+    el("homeView").hidden = false;
+    session = null;
+    renderHome();
+  }
+
+  /* ================= WORKING-MEMORY HINT MODAL ================= */
+  function openHintModal() {
+    if (!session || !session.unit) return;
+    playTone("tap");
+    const u = session.unit;
+    el("hintHostImg").src = poseSrc("아이디어");
+    el("hintUnitLabel").textContent = `${u.month}월 ${u.domain} · ${u.title}`;
+    el("hintCoreRule").textContent = u.key_rule || u.student_goal;
+    const list = el("hintRoutineList");
+    list.replaceChildren();
+    (u.routine || []).forEach((step) => {
+      const li = document.createElement("li");
+      li.textContent = `${step[0]}: ${step[1]}`;
+      list.appendChild(li);
+    });
+    el("hintModal").hidden = false;
+    speak(`핵심 약속. ${u.key_rule || u.student_goal}`, true);
+  }
+
+  /* ================= TEACHER PANEL ================= */
+  function renderTeacherLog() {
+    const completed = Object.keys(state.stars).length;
+    el("teacherSummary").textContent = `완료 단원: ${completed} / ${DATA.units.length}개 · 누적 기록: ${state.logs.length}건`;
+    const ul = el("teacherLogList");
+    ul.replaceChildren();
+    if (!state.logs.length) {
+      const li = document.createElement("li");
+      li.textContent = "아직 저장된 기록이 없습니다.";
+      ul.appendChild(li);
+      return;
+    }
+    state.logs.forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = `[${item.time}] ${item.title} (★${item.stars}) - ${item.checks}`;
+      ul.appendChild(li);
+    });
+  }
+
+  function exportCsv() {
+    const rows = [["시각", "단원", "별점", "점검결과"]];
+    state.logs.forEach((l) => rows.push([l.time, l.title, String(l.stars), l.checks]));
+    const csv = "\uFEFF" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${DATA.class_label}_복습기록.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* ================= EVENT WIRING ================= */
+  el("voiceToggle").addEventListener("click", () => {
+    autoVoice = !autoVoice;
+    el("voiceToggle").setAttribute("aria-pressed", String(autoVoice));
+    el("voiceToggle").textContent = autoVoice ? "🗣️ 자동 읽기 켜짐" : "🗣️ 자동 읽기 꺼짐";
+    if (!autoVoice && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  });
+  el("sfxToggle").addEventListener("click", () => {
+    sfxOn = !sfxOn;
+    el("sfxToggle").setAttribute("aria-pressed", String(sfxOn));
+    el("sfxToggle").textContent = sfxOn ? "🔊 효과음 켜짐" : "🔇 효과음 꺼짐";
+  });
+  el("quickFrenzyBtn").addEventListener("click", startQuickFrenzy);
+  el("backToStageBtn").addEventListener("click", closeTvToHome);
+  el("openHintBtn").addEventListener("click", openHintModal);
+  el("closeHintBtn").addEventListener("click", () => { el("hintModal").hidden = true; });
+  el("speakHintBtn").addEventListener("click", () => {
+    if (session && session.unit) speak(`${session.unit.key_rule}. ${(session.unit.routine || []).map((r) => r[1]).join(" ")}`, true);
+  });
+  el("replayVoiceBtn").addEventListener("click", () => speak(currentSpokenText || el("promptMain").textContent, true));
+
+  el("teacherToggleBtn").addEventListener("click", () => {
+    const p = el("teacherPanel");
+    p.hidden = !p.hidden;
+    el("teacherToggleBtn").setAttribute("aria-expanded", String(!p.hidden));
+    if (!p.hidden) renderTeacherLog();
+  });
+  el("exportCsvBtn").addEventListener("click", exportCsv);
+  el("resetProgressBtn").addEventListener("click", () => {
+    if (window.confirm("이 기기에 저장된 별점과 복습 기록을 모두 초기화할까요?")) {
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      renderHome();
+      renderTeacherLog();
+    }
+  });
+
+  renderHome();
+})();
+</script>
+</body>
+</html>

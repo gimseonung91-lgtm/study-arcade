@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반짝 학습 오락실 · 학생별 학습 앱 포털</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff2e88'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23ffc928'%3E★%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #260d54;
+  --ray: #361475;
+  --ink: #1a1030;
+  --gold: #ffc928;
+  --magenta: #ff2e88;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Jua", "Malgun Gothic", sans-serif;
+  color: var(--ink);
+  background: repeating-conic-gradient(from 0deg at 50% 25%, var(--bg) 0deg 15deg, var(--ray) 15deg 30deg);
+  padding: 24px 16px 56px;
+}
+.wrap { max-width: 960px; margin: 0 auto; }
+.hero {
+  background: linear-gradient(180deg, #ff3e96 0%, #d81b72 100%);
+  border: 6px solid var(--ink);
+  border-radius: 28px;
+  padding: 22px 24px;
+  box-shadow: 8px 8px 0 var(--ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.hero img {
+  width: 92px;
+  height: 92px;
+  border-radius: 22px;
+  background: var(--gold);
+  border: 4px solid var(--ink);
+  object-fit: contain;
+}
+.hero h1 {
+  font-family: "Black Han Sans", "Jua", sans-serif;
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 0 0 6px;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+.hero p { margin: 0; font-size: 18px; opacity: 0.96; }
+.grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.portal-card {
+  background: #fff;
+  border: 6px solid var(--ink);
+  border-radius: 26px;
+  padding: 20px;
+  box-shadow: 8px 8px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.badge {
+  align-self: flex-start;
+  background: var(--accent);
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  padding: 4px 14px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.portal-card h2 {
+  font-family: "Black Han Sans", "Jua", sans-serif;
+  font-size: 28px;
+  margin: 4px 0;
+}
+.portal-card p {
+  margin: 0;
+  font-family: "Malgun Gothic", sans-serif;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.5;
+}
+.btn-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+.enter-btn, .copy-btn {
+  min-height: 54px;
+  border-radius: 16px;
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.enter-btn { background: var(--gold); }
+.copy-btn { background: #f1f5f9; }
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--gold);
+  border: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 10px 20px;
+  font-size: 17px;
+}
+@media (max-width: 680px) {
+  .grid { grid-template-columns: 1fr; }
+  .btn-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <img src="assets/char/hello.webp" alt="웅쌤 환영 캐릭터">
+    <div>
+      <h1>★ 반짝 학습 오락실 ★</h1>
+      <p>내 학년·반 오락실 버튼을 눌러 오늘의 복습과 스스로 학습 미션을 시작해요.</p>
+    </div>
+  </header>
+  <main class="grid">
+    
+        <article class="portal-card" style="--accent:#1fd1d1">
+          <div class="badge">4학년 · 4-3 전용</div>
+          <h2>4-3 반짝 학습 오락실</h2>
+          <p>듣기 탐험과 약속 지키기<br><small>2학기 의사소통 · 자립생활 12스테이지</small></p>
+          <div class="btn-row">
+            <a class="enter-btn" href="4-3.html">🎮 오락실 입장하기</a>
+            <button type="button" class="copy-btn" data-file="4-3.html">🔗 학생 주소 복사</button>
+          </div>
+        </article>
+        
+        <article class="portal-card" style="--accent:#ffc928">
+          <div class="badge">5학년 · 5-1 전용</div>
+          <h2>5-1 반짝 학습 오락실</h2>
+          <p>내 안경 신호와 물건 챙기기<br><small>2학기 의사소통 · 자립생활 12스테이지</small></p>
+          <div class="btn-row">
+            <a class="enter-btn" href="5-1.html">🎮 오락실 입장하기</a>
+            <button type="button" class="copy-btn" data-file="5-1.html">🔗 학생 주소 복사</button>
+          </div>
+        </article>
+        
+        <article class="portal-card" style="--accent:#ff7eb6">
+          <div class="badge">5학년 · 5-3 전용</div>
+          <h2>5-3 반짝 학습 오락실</h2>
+          <p>도움 카드와 건강한 하루<br><small>2학기 의사소통 · 자립생활 12스테이지</small></p>
+          <div class="btn-row">
+            <a class="enter-btn" href="5-3.html">🎮 오락실 입장하기</a>
+            <button type="button" class="copy-btn" data-file="5-3.html">🔗 학생 주소 복사</button>
+          </div>
+        </article>
+        
+        <article class="portal-card" style="--accent:#a7f3d0">
+          <div class="badge">6학년 · 6-1 전용</div>
+          <h2>6-1 반짝 학습 오락실</h2>
+          <p>또렷한 표현과 새 학교 준비<br><small>2학기 의사소통 · 자립생활 12스테이지</small></p>
+          <div class="btn-row">
+            <a class="enter-btn" href="6-1.html">🎮 오락실 입장하기</a>
+            <button type="button" class="copy-btn" data-file="6-1.html">🔗 학생 주소 복사</button>
+          </div>
+        </article>
+        
+  </main>
+</div>
+<div class="toast" id="copyToast" hidden>학생 접속 주소를 복사했어요</div>
+<script>
+document.querySelectorAll(".copy-btn").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const url = new URL(btn.dataset.file, window.location.href).href;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch (_) {
+      window.prompt("아래 주소를 복사해 학생에게 전달하세요.", url);
+      return;
+    }
+    const t = document.getElementById("copyToast");
+    t.textContent = "복사 완료: " + url;
+    t.hidden = false;
+    setTimeout(() => { t.hidden = true; }, 2400);
+  });
+});
+</script>
+</body>
+</html>
